@@ -1,0 +1,7 @@
+<template>
+    <template if:true={showFlow}>
+        <lightning-card title="Hero Premium">
+            <lightning-flow flow-api-name="Upselling_Portal" onstatuschange={handleFlowStatusChange}></lightning-flow>
+        </lightning-card>
+    </template>
+</template>

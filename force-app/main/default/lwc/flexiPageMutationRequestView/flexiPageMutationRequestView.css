@@ -1,0 +1,11 @@
+.new-value {
+    background-color: #abeebb;
+}
+
+.old-value {
+    background-color: #ffceca;
+}
+
+.hidden {
+    display: none;
+}

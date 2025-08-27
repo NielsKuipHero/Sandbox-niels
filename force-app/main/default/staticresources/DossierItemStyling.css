@@ -1,0 +1,3 @@
+.toggle-without-check .slds-checkbox_toggle [type=checkbox]:checked+.slds-checkbox_faux_container .slds-checkbox_faux:after {
+    display: none;
+}

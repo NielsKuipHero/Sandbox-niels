@@ -1,0 +1,137 @@
+<template>
+    <!-- SECTIONS -->
+    <template lwc:if={loaded}>
+        <template lwc:if={asSections}>
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{error}</h2>
+                    </div>
+                    <div class="slds-notify__close slds-float_right">
+                        <button class="slds-button slds-button_icon slds-button_icon-inverse slds-button_icon-x-small" title="Dismiss" onclick={handleDismiss}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="x-small"></lightning-icon>
+                            <span class="slds-assistive-text">Dismiss</span>
+                        </button>
+                    </div>
+                </div>
+            </template>
+            <template for:each={sections} for:item="section">
+                <section key={section.sectionId} class={section.class}>
+                    <div class="slds-section__title">
+                        <button 
+                            aria-expanded={section.isOpen} 
+                            class="slds-button slds-section__title-action"
+                            data-name={section.sectionName} 
+                            onclick={toggleSection}>
+                            <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left"
+                                aria-hidden="true">
+                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                            </svg>
+                            <span class="slds-truncate" title={section.sectionName}>{section.sectionName}</span>
+                        </button>
+                    </div>
+                    <div class="slds-section__content slds-m-left_small slds-m-right_small">
+                        <!-- body -->
+                        <c-flexi-page-field-display-template 
+                            onfieldchange={handleFieldChange}
+                            section={section}
+                            section-id={section.sectionId}
+                            read-only={readOnly}
+                            record-id={recordId}
+                            object-api-name={objectApiName}>
+                        </c-flexi-page-field-display-template>
+                    </div>
+                </section>
+            </template>
+        </template>
+
+        <!-- FIELDS -->
+
+        <template lwc:elseif={asFields}>
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{error}</h2>
+                    </div>
+                    <div class="slds-notify__close slds-float_right">
+                        <button class="slds-button slds-button_icon slds-button_icon-inverse slds-button_icon-x-small" title="Dismiss" onclick={handleDismiss}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="x-small"></lightning-icon>
+                            <span class="slds-assistive-text">Dismiss</span>
+                        </button>
+                    </div>
+                </div>
+            </template>
+            <div class="slds-m-left_small slds-m-right_small">
+                <template for:each={sections} for:item="section">
+                    <c-flexi-page-field-display-template
+                        key={section.sectionId}
+                        onfieldchange={handleFieldChange}
+                        section={section}
+                        section-id={section.sectionId}
+                        read-only={readOnly}
+                        record-id={recordId}
+                        object-api-name={objectApiName}>
+                    </c-flexi-page-field-display-template>
+                </template>
+            </div>
+        </template>
+
+        <!-- TABS -->
+        <template lwc:elseif={asTabs}>
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_alert-texture slds-theme_error" role="alert">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <span class="slds-assistive-text">Error</span>
+                        <h2>{error}</h2>
+                    </div>
+                    <div class="slds-notify__close slds-float_right">
+                        <button class="slds-button slds-button_icon slds-button_icon-inverse slds-button_icon-x-small" title="Dismiss" onclick={handleDismiss}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close" size="x-small"></lightning-icon>
+                            <span class="slds-assistive-text">Dismiss</span>
+                        </button>
+                    </div>
+                </div>
+            </template>
+            <lightning-tabset>
+                <template for:each={sections} for:item="section">
+                    <lightning-tab label={section.sectionName} key={section.sectionId} class={section.class}>
+                        <div class="slds-section__title">
+                            <button 
+                                aria-expanded={section.isOpen} 
+                                class="slds-button slds-section__title-action"
+                                data-name={section.sectionName} 
+                                onclick={toggleSection}>
+                                <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left"
+                                    aria-hidden="true">
+                                    <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                                </svg>
+                                <span class="slds-truncate" title={section.sectionName}>{section.sectionName}</span>
+                            </button>
+                        </div>
+                        <div class="slds-section__content slds-m-left_small slds-m-right_small">
+                            <!-- body -->
+                            <c-flexi-page-field-display-template 
+                                onfieldchange={handleFieldChange}
+                                section={section}
+                                section-id={section.sectionId}
+                                read-only={readOnly}
+                                record-id={recordId}
+                                object-api-name={objectApiName}>
+                            </c-flexi-page-field-display-template>
+                        </div>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+    </template>
+    
+    <template lwc:else>
+        <div class="slds-spinner_container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>
+
+<!-- // ... rest of the template ... -->

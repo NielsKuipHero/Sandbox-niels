@@ -1,0 +1,76 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-card__body_inner">
+            <div class="slds-path {pathClass}">
+                <div class="slds-grid slds-path__track">
+                    <div class="slds-grid slds-path__scroller-container">
+                        <div class="slds-path__scroller">
+                            <div class="slds-path__scroller_inner">
+                                <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal" aria-labelledby="slds-path__stage-name">
+                                    <template for:each={phases} for:item="phase">
+                                        <li key={phase.label} class={phase.itemClass} role="presentation">
+                                            <a aria-selected={phase.isCurrent} 
+                                            class="slds-path__link" 
+                                            role="option" 
+                                            tabindex="-1" 
+                                            data-stage={phase.label}
+                                            onclick={handleStageClick}>
+                                                <span class="slds-path__stage">
+                                                    <lightning-icon icon-name="utility:check" 
+                                                                size="x-small" 
+                                                                class="complete-icon"
+                                                                if:true={phase.isComplete}>
+                                                    </lightning-icon>
+                                                    <span class="slds-assistive-text">
+                                                        {phase.assistiveText}
+                                                    </span>
+                                                </span>
+                                                <span class="slds-path__title">{phase.label}</span>
+                                            </a>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="status-container slds-m-top_small">
+                <div class="slds-grid slds-grid_align-spread">
+                    <ul class="slds-list_horizontal slds-has-dividers_left status-list">
+                        <template for:each={statusses} for:item="status">
+                            <li key={status.value} class="slds-item">
+                                <span lwc:if={status.isActive} class="slds-text-heading_small active">
+                                    {status.label}
+                                </span>
+                                <span lwc:else class="inactive">
+                                    {status.label}
+                                </span>
+                            </li>
+                        </template>
+                    </ul>
+                    <div class="slds-grid slds-grid_align-end slds-grid_vertical-align-center" data-is-paused={isPaused}>
+                        <lightning-button 
+                            label={negotiationButtonLabel}
+                            variant="brand"
+                            class="negotiation-button"
+                            onclick={handleNegotiationClick}>
+                        </lightning-button>
+
+                        <template if:true={isPaused}>
+                            <div class="slds-m-left_small">
+                                <lightning-combobox
+                                    label=""
+                                    value={onHoldReason}
+                                    options={onHoldReasonOptions}
+                                    onchange={handleOnHoldReasonChange}
+                                    disabled={isLoading}>
+                                </lightning-combobox>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

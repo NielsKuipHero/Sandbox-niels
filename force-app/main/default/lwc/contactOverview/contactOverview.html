@@ -1,0 +1,125 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+              <div class="slds-media__body">
+                <h2 class="slds-card__header-title">
+                    <span>Contact overzicht</span>
+                </h2>
+              </div>
+            </header>
+          </div>
+        <div class="slds-card__body slds-card__body_inner">
+            <ul class="slds-timeline">
+                <template if:true={activities}>
+                    <template for:each={activities} for:item="activity">
+                        <li key={activity.id}>
+                            <div class="slds-timeline__item_expandable slds-timeline__item">
+                                <div class="slds-media">
+                                    <template if:true={activity.isGesprekTelefoon}>
+                                        <div class="slds-media__figure">
+                                            <button class="slds-button slds-button_icon" onclick={handleOpen} id={activity.id} title="Open">
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <div class="slds-icon_container slds-icon-standard-voice_call slds-timeline__icon" title="call">
+                                                <lightning-icon icon-name="standard:voice_call" size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template if:true={activity.isGesprekLunch}>
+                                        <div class="slds-media__figure">
+                                            <button class="slds-button slds-button_icon" onclick={handleOpen} id={activity.id} title="Open">
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <div class="slds-icon_container slds-icon-utility-food_and_drink slds-timeline__icon" title="call">
+                                                <lightning-icon icon-name="utility:food_and_drink" size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template if:true={activity.isGesprekLocatie}>
+                                        <div class="slds-media__figure">
+                                            <button class="slds-button slds-button_icon" onclick={handleOpen} id={activity.id} title="Open">
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <div class="slds-icon_container slds-icon-standard-address slds-timeline__icon" title="call">
+                                                <lightning-icon icon-name="standard:address" size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template if:true={activity.isGesprekChat}>
+                                        <div class="slds-media__figure">
+                                            <button class="slds-button slds-button_icon" onclick={handleOpen} id={activity.id} title="Open">
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <div class="slds-icon_container slds-icon-standard-feedback slds-timeline__icon" title="call">
+                                                <lightning-icon icon-name="standard:feedback" size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template if:true={activity.isGesprekMail}>
+                                        <div class="slds-media__figure">
+                                            <button class="slds-button slds-button_icon" onclick={handleOpen} id={activity.id} title="Open">
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <div class="slds-icon_container slds-icon-standard-email slds-timeline__icon" title="call">
+                                                <lightning-icon icon-name="standard:email" size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template if:true={activity.isDefault}>
+                                        <div class="slds-media__figure">
+                                            <button class="slds-button slds-button_icon" onclick={handleOpen} id={activity.id} title="Open">
+                                                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                                            </button>
+                                            <div class="slds-icon_container slds-icon-standard-feedback slds-timeline__icon" title="call">
+                                                <lightning-icon icon-name="standard:feedback" size="small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    
+                                    <div class="slds-media__body">
+                                        <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                        <div class="slds-grid slds-grid_vertical-align-center slds-truncate_container_75 slds-no-space">
+                                            <h3 class="slds-truncate" title="Open">
+                                                <a href={activity.linkToItem}>
+                                                <strong>{activity.name}</strong>
+                                                </a>
+                                            </h3>
+                                        </div>
+                                        <div class="slds-timeline__actions_inline">
+                                            <p class="slds-timeline__date">{activity.itemDateTimeFormatted}</p>
+                                        </div>
+                                        </div>
+                                        <p class="slds-m-horizontal_xx-small">
+                                         {activity.subtext}
+                                        </p>
+                                        <article class="slds-box slds-is-open slds-timeline__item_details slds-theme_shade slds-m-top_x-small slds-m-horizontal_xx-small" data-id={activity.articleId}>
+                                        <div class="slds-grid slds-grid_vertical">
+                                            <div class="slds-col slds-p-bottom_small">
+                                                <span class="slds-text-title"><b>Titel</b></span>
+                                                <p class="slds-p-top_x-small">{activity.name}</p>
+                                            </div>
+                                            <div  class="slds-col slds-p-bottom_small">
+                                                <span class="slds-text-title"><b>Omschrijving</b></span>
+                                                <p class="slds-p-top_x-small">{activity.description}</p>
+                                            </div>
+                                            <div  class="slds-col">
+                                                <span class="slds-text-title"><b>Datum/tijd</b></span>
+                                                <p class="slds-p-top_x-small">{activity.itemDateTimeDescriptionFormatted}</p>
+                                            </div>
+                                        </div>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </template>
+            </ul>
+
+            <!--Gelimiteerd op 10 contactpunten. Voor alle contactpunten, ga naar Gerelateerd > Gespreksverslagen. -->
+        </div>
+    </div>
+</template>

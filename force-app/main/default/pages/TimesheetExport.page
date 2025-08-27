@@ -1,0 +1,303 @@
+<apex:page id="TimesheetExport" controller="TimesheetExportController" renderAs="pdf" language="nl-NL" title="{!pdfTitle}">
+	<apex:stylesheet value="{!$Resource.timesheetExport}" />
+
+	<html>
+		<body>
+			<!-- <div id="headerFirstPage" class="headerFirstPage">
+				<apex:image width="150" height="150" url="https://herovms.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068Vk000003coF5&operationContext=DELIVERY&contentId=05TVk000004lrfN&page=0&d=/a/Vk000000nTnF/6NaG49bBowQVmHdBCECS6GXKva86qACvtpcFmzs2Xts&oid=00D06000001c7Of&dpt=null&viewId=" />
+			</div> -->
+
+			<div id="header" class="header">
+				<apex:image width="80" height="80" value="{!$Resource.TimesheetLogo}" />
+			</div>
+
+			<div class="timesheet-export">
+				<h1>{! $Label.Timesheet_summary }</h1>
+
+				<table class="table">
+					<tbody>
+						<tr>
+							<td style="width: 120px"><strong>{! $Label.Professional }</strong></td>
+							<td>{! professional }</td>
+						</tr>
+
+						<tr>
+							<td><strong>{! $Label.Client }</strong></td>
+							<td>{! employer }</td>
+						</tr>
+
+						<tr>
+							<td><strong>{! $Label.Position }</strong></td>
+							<td>{! job }</td>
+						</tr>
+
+						<tr>
+							<td><strong>{! $Label.Status }</strong></td>
+							<td>{! approvalStatus }</td>
+						</tr>
+					</tbody>
+				</table>
+
+				<h2>{! $Label.Totals }</h2>
+
+				<table class="table data-table">
+					<!-- HOURS -->
+
+					<tr class="table-header">
+						<th colspan="4">{! $Label.Hours }</th>
+					</tr>
+
+					<tr class="table-subheader no-border">
+						<td>{! $Label.Rate_percentage }</td>
+						<td></td>
+						<td></td>
+						<td class="align-right">{! $Label.Hours }</td>
+					</tr>
+
+					<apex:repeat value="{!hoursGrouped}" var="hours">
+						<tr>
+							<td>{! hours.ratePercentageName }</td>
+							<td></td>
+							<td></td>
+							<td class="align-right">{! hours.totalHoursFormatted }</td>
+						</tr>
+					</apex:repeat>
+
+					<tr class="total">
+						<td>{! $Label.Total_hours }</td>
+						<td></td>
+						<td></td>
+						<td class="align-right">{! timesheetHours.totalHoursFormatted }</td>
+					</tr>
+
+					<tr class="no-border">
+						<td colspan="4">&nbsp;</td>
+					</tr>
+
+					<!-- END HOURS -->
+
+					<!-- ON-CALL SERVICES -->
+
+					<apex:outputPanel rendered="{!if(onCallServiceEnabled == true, true, false)}" layout="none">
+						<apex:outputPanel rendered="{!if(anyOnCallServicesMade == true, true, false)}" layout="none">
+							<tr class="table-header">
+								<th colspan="4">{! $Label.On_call_services }</th>
+							</tr>
+
+							<tr class="table-subheader no-border">
+								<td>{! $Label.Specification }</td>
+								<td></td>
+								<td></td>
+								<td class="align-right">{! $Label.AmountTally }</td>
+							</tr>
+
+							<apex:repeat value="{! onCallServicesWrapper.services }" var="service">
+								<tr>
+									<td>{! service.name }</td>
+									<td></td>
+									<td></td>
+									<td class="align-right">{! service.total }</td>
+								</tr>
+							</apex:repeat>
+
+							<tr class="total">
+								<td>{! $Label.Total }</td>
+								<td></td>
+								<td></td>
+								<td class="align-right">{! onCallServicesWrapper.total }</td>
+							</tr>
+
+							<tr class="no-border">
+								<td colspan="4">&nbsp;</td>
+							</tr>
+						</apex:outputPanel>
+					</apex:outputPanel>
+
+					<!-- END ON-CALL SERVICES -->
+
+					<!-- COSTS -->
+
+					<apex:outputPanel rendered="{!if(showCosts == true, true, false)}" layout="none">
+						<tr class="table-header">
+							<th colspan="4">{! $Label.Costs }</th>
+						</tr>
+					</apex:outputPanel>
+
+					<!-- TRAVEL EXPENSES -->
+
+					<apex:outputPanel rendered="{!if(anyTravelCostMade == true, true, false)}" layout="none">
+						<tr class="table-headerdef no-border">
+							<td colspan="4">{! $Label.Travel_expenses }</td>
+						</tr>
+
+						<tr class="table-subheader no-border">
+							<td>{! $Label.Number_of_days }</td>
+							<td class="align-right">{! $Label.Km_day }</td>
+							<td class="align-right" style="white-space: nowrap;">{! $Label.Total_kms }</td>
+							<td class="align-right">{! $Label.Compensation_km }</td>
+						</tr>
+						
+						<tr>
+							<td>{! travelCost.numDays }</td>
+							<td class="align-right">{! travelCost.kilometersPerDayFormatted }</td>
+							<td class="align-right">{! travelCost.totalKilometersFormatted }</td>
+							<td class="align-right">&euro; {! travelCost.compensationPerKilometerFormatted }</td>
+						</tr>
+
+						<tr class="subtotal">
+							<td>{! $Label.Subtotal }</td>
+							<td></td>
+							<td></td>
+							<td class="align-right">&euro; {! travelCost.totalCompensationFormatted }</td>
+						</tr>
+
+						<tr class="no-border">
+							<td colspan="4">&nbsp;</td>
+						</tr>
+					</apex:outputPanel>
+
+					<!-- END TRAVEL EXPENSES -->
+
+					<!-- EXPENSES -->
+
+					<apex:outputPanel rendered="{!if(anyExpensesMade == true, true, false)}" layout="none">
+						<tr class="table-headerdef no-border">
+							<td colspan="4">{! $Label.Expenses }</td>
+						</tr>
+
+						<tr class="table-subheader no-border">
+							<td>{! $Label.Type }</td>
+							<td></td>
+							<td></td>
+							<td class="align-right">{! $Label.Amount }</td>
+						</tr>
+
+						<apex:repeat value="{!expensesGrouped}" var="expense">
+							<tr>
+								<td>{! expense.expenseType }</td>
+								<td></td>
+								<td></td>
+								<td class="align-right">&euro; {! expense.totalExpensesFormatted }</td>
+							</tr>
+						</apex:repeat>
+
+						<tr class="subtotal">
+							<td>{! $Label.Subtotal }</td>
+							<td></td>
+							<td></td>
+							<td class="align-right">&euro; {! timesheetExpenses.totalExpensesFormatted }</td>
+						</tr>
+
+						<tr class="no-border">
+							<td colspan="4">&nbsp;</td>
+						</tr>
+					</apex:outputPanel>
+
+					<!-- END EXPENSES -->
+
+					<apex:outputPanel rendered="{!if(showCosts == true, true, false)}" layout="none">
+						<tr class="total">
+							<td>{! $Label.Total }</td>
+							<td></td>
+							<td></td>
+							<td class="align-right">&euro; {! timesheetSummary.totalFormatted }</td>
+						</tr>
+					</apex:outputPanel>
+
+					<!-- END COSTS -->
+				</table>
+				
+				<table class="table data-table">
+					<!-- ENTRIES -->
+					
+					<tr>
+						<td colspan="{! colspanTableHeader }" class="padding-left-none"><h2>{! $Label.Entries }</h2></td>
+					</tr>
+
+					<tr class="table-header">
+						<td style="width: 1px">{! $Label.Date }</td>
+						<td class="align-right">{! $Label.Hours }</td>
+						<td class="align-right">{! $Label.Minutes }</td>
+						<td>{! $Label.Rate_percentage }</td>
+
+						<apex:outputPanel rendered="{!if(entrySpecificationPossible == true, true, false)}" layout="none">
+							<td>{! $Label.Code }</td>
+						</apex:outputPanel>
+
+						<td class="border-right-none"></td>
+					</tr>
+
+					<apex:repeat value="{!entries}" var="day">
+						<apex:repeat value="{!day.timelogs}" var="entry">
+							<tr>
+								<td style="white-space: nowrap;">{! day.dayFormatted }</td>
+								<td class="align-right">{! entry.Duration_Hours__c }</td>
+								<td class="align-right">{! entry.Duration_Minutes__c }</td>
+								<td>{! entry.Rate_percentage__r.Name }</td>
+								
+								<apex:outputPanel rendered="{!if(entrySpecificationPossible == true, true, false)}" layout="none">
+									<td>{! entry.Timesheet_entry_specification__r.Name }</td>
+								</apex:outputPanel>
+
+								<td></td>
+							</tr>
+						</apex:repeat>
+					</apex:repeat>
+
+					<!-- ON-CALL SERVICES -->
+
+					<apex:outputPanel rendered="{!if(onCallServiceEnabled == true, true, false)}" layout="none">
+						<apex:outputPanel rendered="{!if(anyOnCallServicesMade == true, true, false)}" layout="none">
+							<tr>
+								<td colspan="{! colspanTableHeader }" class="padding-left-none"><h2>{! $Label.On_call_services }</h2></td>
+							</tr>
+
+							<tr class="table-header">
+								<td style="width: 1px" colspan="{! colspanOnCall }">{! $Label.Date }</td>
+								<td>{! $Label.Specification }</td>
+								<td>{! $Label.Comment }</td>
+							</tr>
+
+							<apex:repeat value="{!entries}" var="day">
+								<apex:repeat value="{!day.oncallservices}" var="service">
+									<tr>
+										<td colspan="{! colspanOnCall }" style="white-space: nowrap;">{! day.dayFormatted }</td>
+										<td>{! service.On_call_service_specification__c }</td>
+										<td>{! service.Comment__c }</td>
+									</tr>
+								</apex:repeat>
+							</apex:repeat>
+						</apex:outputPanel>
+					</apex:outputPanel>
+
+					<!-- EXPENSES -->
+
+					<apex:outputPanel rendered="{!if(anyExpensesMade == true, true, false)}" layout="none">
+						<tr>
+							<td colspan="{! colspanTableHeader }" class="padding-left-none"><h2>{! $Label.Expenses }</h2></td>
+						</tr>
+
+						
+						<tr class="table-header">
+							<td style="width: 1px">{! $Label.Date }</td>
+							<td class="align-right" colspan="{! colspanExpenses }">{! $Label.Amount }</td>
+							<td>{! $Label.Type }</td>
+							<td>{! $Label.Comment }</td>
+						</tr>
+
+						<apex:repeat value="{!entries}" var="day">
+							<apex:repeat value="{!day.expenses}" var="expense">
+								<tr>
+									<td style="white-space: nowrap;">{! day.dayFormatted }</td>
+									<td class="align-right" colspan="{! colspanExpenses }"><apex:outputField value="{! expense.Amount__c }" /></td>
+									<td>{! expense.Expense_type__c }</td>
+									<td>{! expense.Comment__c }</td>
+								</tr>
+							</apex:repeat>
+						</apex:repeat>
+					</apex:outputPanel>
+				</table>
+			</div>
+		</body>
+	</html>
+</apex:page>

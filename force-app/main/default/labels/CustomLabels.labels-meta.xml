@@ -1,0 +1,3278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Actions</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Actions</shortDescription>
+        <value>Actions</value>
+    </labels>
+    <labels>
+        <fullName>Activate_portal_user</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Activate portal user</shortDescription>
+        <value>Activate portal user</value>
+    </labels>
+    <labels>
+        <fullName>Activate_user</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Activate user</shortDescription>
+        <value>Activate user</value>
+    </labels>
+    <labels>
+        <fullName>Active</fullName>
+        <categories>placementAgreementDisplay</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Active</shortDescription>
+        <value>Active</value>
+    </labels>
+    <labels>
+        <fullName>Add_new</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Add new</shortDescription>
+        <value>Add new</value>
+    </labels>
+    <labels>
+        <fullName>Amount</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Amount</shortDescription>
+        <value>Amount</value>
+    </labels>
+    <labels>
+        <fullName>AmountTally</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>AmountTally</shortDescription>
+        <value>Amount</value>
+    </labels>
+    <labels>
+        <fullName>Applicable</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Applicable</shortDescription>
+        <value>Applicable</value>
+    </labels>
+    <labels>
+        <fullName>Applications_sent_successfully</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Applications sent successfully</shortDescription>
+        <value>Applications sent successfully</value>
+    </labels>
+    <labels>
+        <fullName>Approvals_Flow_Recall_Confirmation_Message</fullName>
+        <categories>Approvals</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approvals - Flow - Recall Confirmation Message</shortDescription>
+        <value>Do you really want to recall the approval for this record?</value>
+    </labels>
+    <labels>
+        <fullName>Approvals_Flow_Recall_No_Approvals_Message</fullName>
+        <categories>Approvals</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approvals - Flow - Recall No Approvals Message</shortDescription>
+        <value>We could not find active Approvals for this record. Please contact your Administrator for more information.</value>
+    </labels>
+    <labels>
+        <fullName>Approvals_Flow_Recall_Submitter_Error_Message</fullName>
+        <categories>Approvals</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approvals Flow Recall Submitter Error Message</shortDescription>
+        <value>You are not the user that submitted this Timesheet, thus you cannot recall this record</value>
+    </labels>
+    <labels>
+        <fullName>Approve</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approve</shortDescription>
+        <value>Approve</value>
+    </labels>
+    <labels>
+        <fullName>Approved</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approved</shortDescription>
+        <value>Approved</value>
+    </labels>
+    <labels>
+        <fullName>Approved_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approved by</shortDescription>
+        <value>Approved by</value>
+    </labels>
+    <labels>
+        <fullName>Approved_items</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Approved items</shortDescription>
+        <value>Approved items</value>
+    </labels>
+    <labels>
+        <fullName>Approved_on</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Approved on</shortDescription>
+        <value>Approved on</value>
+    </labels>
+    <labels>
+        <fullName>Attention</fullName>
+        <categories>LWC, dossierItemComponent</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Attention</shortDescription>
+        <value>Attention</value>
+    </labels>
+    <labels>
+        <fullName>Available</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Available</shortDescription>
+        <value>Available</value>
+    </labels>
+    <labels>
+        <fullName>Back</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Back</shortDescription>
+        <value>Back</value>
+    </labels>
+    <labels>
+        <fullName>Back_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Back</shortDescription>
+        <value>Back</value>
+    </labels>
+    <labels>
+        <fullName>Back_To_Selection_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Back to selection</shortDescription>
+        <value>Back to Selection</value>
+    </labels>
+    <labels>
+        <fullName>Broker</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Broker</shortDescription>
+        <value>Broker</value>
+    </labels>
+    <labels>
+        <fullName>By_clicking_you_will_not_submit_dossier_items</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>By clicking you will not submit dossier items</shortDescription>
+        <value>By clicking on &quot;submit&quot; you will &lt;strong&gt;not&lt;/strong&gt; submit these dossier items</value>
+    </labels>
+    <labels>
+        <fullName>Cancel</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>Cancelled_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancelled by</shortDescription>
+        <value>Cancelled by</value>
+    </labels>
+    <labels>
+        <fullName>Cancelled_items</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cancelled items</shortDescription>
+        <value>Cancelled items</value>
+    </labels>
+    <labels>
+        <fullName>Candidate</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Candidate</shortDescription>
+        <value>Candidate</value>
+    </labels>
+    <labels>
+        <fullName>Candidate_already_has_access_to_portal</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Candidate already has access to portal</shortDescription>
+        <value>Candidate already has access to portal</value>
+    </labels>
+    <labels>
+        <fullName>Candidate_email_is_required</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Candidate email is required</shortDescription>
+        <value>Candidate email is required</value>
+    </labels>
+    <labels>
+        <fullName>Candidate_is_required</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Candidate is required</shortDescription>
+        <value>Candidate is required</value>
+    </labels>
+    <labels>
+        <fullName>Candidate_notes</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Candidate_notes</shortDescription>
+        <value>Notes</value>
+    </labels>
+    <labels>
+        <fullName>Cannot_be_cancelled</fullName>
+        <categories>Flow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cannot be cancelled</shortDescription>
+        <value>This item is required and can not be cancelled</value>
+    </labels>
+    <labels>
+        <fullName>Cannot_modify_relationship_fields_on_placement</fullName>
+        <categories>General, Apex, Trigger</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cannot modify relationship fields on placement</shortDescription>
+        <value>Can&apos;t change relationship fields on placement dossier items have been generated for. Please contact support!</value>
+    </labels>
+    <labels>
+        <fullName>Choose_an_option</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Choose an option</shortDescription>
+        <value>Choose an option</value>
+    </labels>
+    <labels>
+        <fullName>City</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>City</shortDescription>
+        <value>City</value>
+    </labels>
+    <labels>
+        <fullName>Client</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Client</shortDescription>
+        <value>Client</value>
+    </labels>
+    <labels>
+        <fullName>Close</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Close</shortDescription>
+        <value>Close</value>
+    </labels>
+    <labels>
+        <fullName>Code</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Code</shortDescription>
+        <value>Code</value>
+    </labels>
+    <labels>
+        <fullName>Collapse_all</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Collapse all</shortDescription>
+        <value>Collapse all</value>
+    </labels>
+    <labels>
+        <fullName>Column_Description</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column Description</shortDescription>
+        <value>Description</value>
+    </labels>
+    <labels>
+        <fullName>Column_Name</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column Name</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>Column_Price</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Column Price</shortDescription>
+        <value>Price</value>
+    </labels>
+    <labels>
+        <fullName>Comment</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Comment</shortDescription>
+        <value>Comment</value>
+    </labels>
+    <labels>
+        <fullName>Commutes</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Commutes</shortDescription>
+        <value>Commutes</value>
+    </labels>
+    <labels>
+        <fullName>Company_information</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Company information</shortDescription>
+        <value>Company information</value>
+    </labels>
+    <labels>
+        <fullName>Compensation_km</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Compensation k/m</shortDescription>
+        <value>Compensation/km</value>
+    </labels>
+    <labels>
+        <fullName>Complete_this_field</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Complete this field</shortDescription>
+        <value>Complete this field</value>
+    </labels>
+    <labels>
+        <fullName>Completed_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Completed by</shortDescription>
+        <value>Completed by</value>
+    </labels>
+    <labels>
+        <fullName>Completed_items</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Completed items</shortDescription>
+        <value>Completed items</value>
+    </labels>
+    <labels>
+        <fullName>Confirm</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm</shortDescription>
+        <value>Confirm</value>
+    </labels>
+    <labels>
+        <fullName>Confirm_Place_Order_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm and place order</shortDescription>
+        <value>Confirm &amp; Place Order</value>
+    </labels>
+    <labels>
+        <fullName>Confirm_selection</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Confirm selection</shortDescription>
+        <value>Confirm selection</value>
+    </labels>
+    <labels>
+        <fullName>Continue_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Continue</shortDescription>
+        <value>Continue</value>
+    </labels>
+    <labels>
+        <fullName>Contract_name</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contract name</shortDescription>
+        <value>Contract name</value>
+    </labels>
+    <labels>
+        <fullName>Contracting</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Contracting</shortDescription>
+        <value>Contracting</value>
+    </labels>
+    <labels>
+        <fullName>Cost_center</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Cost center</shortDescription>
+        <value>Cost center</value>
+    </labels>
+    <labels>
+        <fullName>Costs</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Costs</shortDescription>
+        <value>Costs</value>
+    </labels>
+    <labels>
+        <fullName>Country</fullName>
+        <categories>general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Country</shortDescription>
+        <value>Country</value>
+    </labels>
+    <labels>
+        <fullName>Create</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Create</shortDescription>
+        <value>Create</value>
+    </labels>
+    <labels>
+        <fullName>Created_date</fullName>
+        <categories>placementAgreementDisplay</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Created date</shortDescription>
+        <value>Created date</value>
+    </labels>
+    <labels>
+        <fullName>Customer</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Customer</shortDescription>
+        <value>Customer</value>
+    </labels>
+    <labels>
+        <fullName>Customer_specific_terms</fullName>
+        <categories>General, contracts</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Customer specific terms</shortDescription>
+        <value>Customer specific terms</value>
+    </labels>
+    <labels>
+        <fullName>Date</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date</shortDescription>
+        <value>Date</value>
+    </labels>
+    <labels>
+        <fullName>Date_Apr</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Apr</shortDescription>
+        <value>apr</value>
+    </labels>
+    <labels>
+        <fullName>Date_April</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date April</shortDescription>
+        <value>april</value>
+    </labels>
+    <labels>
+        <fullName>Date_Aug</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Aug</shortDescription>
+        <value>aug</value>
+    </labels>
+    <labels>
+        <fullName>Date_August</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date August</shortDescription>
+        <value>august</value>
+    </labels>
+    <labels>
+        <fullName>Date_Dec</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Dec</shortDescription>
+        <value>dec</value>
+    </labels>
+    <labels>
+        <fullName>Date_December</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date December</shortDescription>
+        <value>december</value>
+    </labels>
+    <labels>
+        <fullName>Date_Feb</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Feb</shortDescription>
+        <value>feb</value>
+    </labels>
+    <labels>
+        <fullName>Date_February</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date February</shortDescription>
+        <value>february</value>
+    </labels>
+    <labels>
+        <fullName>Date_Fri</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Fri</shortDescription>
+        <value>fri</value>
+    </labels>
+    <labels>
+        <fullName>Date_Friday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Friday</shortDescription>
+        <value>friday</value>
+    </labels>
+    <labels>
+        <fullName>Date_Jan</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Jan</shortDescription>
+        <value>jan</value>
+    </labels>
+    <labels>
+        <fullName>Date_January</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date January</shortDescription>
+        <value>january</value>
+    </labels>
+    <labels>
+        <fullName>Date_Jul</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Jul</shortDescription>
+        <value>jul</value>
+    </labels>
+    <labels>
+        <fullName>Date_July</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date July</shortDescription>
+        <value>july</value>
+    </labels>
+    <labels>
+        <fullName>Date_Jun</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Jun</shortDescription>
+        <value>jun</value>
+    </labels>
+    <labels>
+        <fullName>Date_June</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date June</shortDescription>
+        <value>june</value>
+    </labels>
+    <labels>
+        <fullName>Date_Mar</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Mar</shortDescription>
+        <value>mar</value>
+    </labels>
+    <labels>
+        <fullName>Date_March</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date March</shortDescription>
+        <value>march</value>
+    </labels>
+    <labels>
+        <fullName>Date_May</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date May</shortDescription>
+        <value>may</value>
+    </labels>
+    <labels>
+        <fullName>Date_Mon</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Mon</shortDescription>
+        <value>mon</value>
+    </labels>
+    <labels>
+        <fullName>Date_Monday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Monday</shortDescription>
+        <value>monday</value>
+    </labels>
+    <labels>
+        <fullName>Date_Nov</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Nov</shortDescription>
+        <value>nov</value>
+    </labels>
+    <labels>
+        <fullName>Date_November</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date November</shortDescription>
+        <value>november</value>
+    </labels>
+    <labels>
+        <fullName>Date_Oct</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Oct</shortDescription>
+        <value>oct</value>
+    </labels>
+    <labels>
+        <fullName>Date_October</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date October</shortDescription>
+        <value>october</value>
+    </labels>
+    <labels>
+        <fullName>Date_Sat</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Sat</shortDescription>
+        <value>sat</value>
+    </labels>
+    <labels>
+        <fullName>Date_Saturday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Saturday</shortDescription>
+        <value>saturday</value>
+    </labels>
+    <labels>
+        <fullName>Date_Sep</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Sep</shortDescription>
+        <value>sep</value>
+    </labels>
+    <labels>
+        <fullName>Date_September</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date September</shortDescription>
+        <value>september</value>
+    </labels>
+    <labels>
+        <fullName>Date_Sun</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Sun</shortDescription>
+        <value>sun</value>
+    </labels>
+    <labels>
+        <fullName>Date_Sunday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Sunday</shortDescription>
+        <value>sunday</value>
+    </labels>
+    <labels>
+        <fullName>Date_Thu</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Thu</shortDescription>
+        <value>thu</value>
+    </labels>
+    <labels>
+        <fullName>Date_Thursday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Thursday</shortDescription>
+        <value>thursday</value>
+    </labels>
+    <labels>
+        <fullName>Date_Tue</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Tue</shortDescription>
+        <value>tue</value>
+    </labels>
+    <labels>
+        <fullName>Date_Tuesday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Tuesday</shortDescription>
+        <value>tuesday</value>
+    </labels>
+    <labels>
+        <fullName>Date_Wed</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Wed</shortDescription>
+        <value>wed</value>
+    </labels>
+    <labels>
+        <fullName>Date_Wednesday</fullName>
+        <categories>Date localization</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Date Wednesday</shortDescription>
+        <value>wednesday</value>
+    </labels>
+    <labels>
+        <fullName>Days</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Number of days</shortDescription>
+        <value>Days</value>
+    </labels>
+    <labels>
+        <fullName>Declaration_on_truthfulness_is_required</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Declaration on truthfulness is required</shortDescription>
+        <value>This field is required</value>
+    </labels>
+    <labels>
+        <fullName>Declare_dossier_item_not_applicable</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Declare dossier item not applicable</shortDescription>
+        <value>Declare not applicable</value>
+    </labels>
+    <labels>
+        <fullName>Declared_not_applicable_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Declared not applicable by</shortDescription>
+        <value>Declared not applicable by</value>
+    </labels>
+    <labels>
+        <fullName>Delete_file</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Delete file</shortDescription>
+        <value>Delete file</value>
+    </labels>
+    <labels>
+        <fullName>Details</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Details</shortDescription>
+        <value>Details</value>
+    </labels>
+    <labels>
+        <fullName>Disclaimer_pending_specification</fullName>
+        <categories>LWC, dossierComponent</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Disclaimer pending specification</shortDescription>
+        <value>We&apos;re still gathering the specifics for what we need from you! As soon as those become available, this item will appear as &quot;open&quot; for you as well.</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_component</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier component</shortDescription>
+        <value>Dossier component</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_item</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier item</shortDescription>
+        <value>Dossier item</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_item_approval_component_title</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier item approval component title</shortDescription>
+        <value>Dossier item</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_item_approved</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Dossier item approved</shortDescription>
+        <value>Dossier item approved</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_item_not_assigned</fullName>
+        <categories>LWC, Error</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier item not assigned</shortDescription>
+        <value>Dossier item is not assigned</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_item_rejected</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Dossier item rejected</shortDescription>
+        <value>Dossier item rejected</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_item_review_screen_title</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier item review screen title</shortDescription>
+        <value>Review dossier</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_items_created</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Dossier items created</shortDescription>
+        <value>Dossier items created</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_items_to_send_reminder_emails_for</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier items to send reminder emails for</shortDescription>
+        <value>Dossier items to send reminder emails for</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_items_were_generated</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Dossier items were generated</shortDescription>
+        <value>Dossier items were generated</value>
+    </labels>
+    <labels>
+        <fullName>Dossier_list</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Dossier list</shortDescription>
+        <value>Dossier list</value>
+    </labels>
+    <labels>
+        <fullName>Download</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Download</shortDescription>
+        <value>Download</value>
+    </labels>
+    <labels>
+        <fullName>Duplicate_contacts_found</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate contacts found</shortDescription>
+        <value>Duplicate contacts found for candidate. Please select which one corresponds to the candidate below.</value>
+    </labels>
+    <labels>
+        <fullName>Edit</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Edit</shortDescription>
+        <value>Edit</value>
+    </labels>
+    <labels>
+        <fullName>Email</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Email</shortDescription>
+        <value>Email</value>
+    </labels>
+    <labels>
+        <fullName>End_date</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>End date</shortDescription>
+        <value>End date</value>
+    </labels>
+    <labels>
+        <fullName>Enter_the_verification_code</fullName>
+        <categories>Login</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Enter the verification code</shortDescription>
+        <value>Enter the verification code we&apos;ve sent to:</value>
+    </labels>
+    <labels>
+        <fullName>Entries</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Entries</shortDescription>
+        <value>Entries</value>
+    </labels>
+    <labels>
+        <fullName>Error</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error</shortDescription>
+        <value>Error</value>
+    </labels>
+    <labels>
+        <fullName>Error_SNA_required_if_25_percent</fullName>
+        <categories>Error, dossierItems, portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error SNA required if 25 percent</shortDescription>
+        <value>G-account percentage 25% is only available for SNA-certified vendors</value>
+    </labels>
+    <labels>
+        <fullName>Error_occurred_while_approving_dossier_item</fullName>
+        <categories>Doss</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Error occurred while approving dossier item</shortDescription>
+        <value>Error occurred while approving dossier item</value>
+    </labels>
+    <labels>
+        <fullName>Error_occurred_while_rejecting_dossier_item</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Error occurred while rejecting dossier item</shortDescription>
+        <value>Error occurred while rejecting dossier item</value>
+    </labels>
+    <labels>
+        <fullName>Expand_all</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expand all</shortDescription>
+        <value>Expand all</value>
+    </labels>
+    <labels>
+        <fullName>Expected_end_date</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expected end date</shortDescription>
+        <value>Expected end date</value>
+    </labels>
+    <labels>
+        <fullName>Expenses</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Expenses</shortDescription>
+        <value>Expenses</value>
+    </labels>
+    <labels>
+        <fullName>Featured_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Featured badge</shortDescription>
+        <value>Featured</value>
+    </labels>
+    <labels>
+        <fullName>File_is_too_large</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>File is too large</shortDescription>
+        <value>File is too large</value>
+    </labels>
+    <labels>
+        <fullName>Files</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Files</shortDescription>
+        <value>Files</value>
+    </labels>
+    <labels>
+        <fullName>Filled_fields</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Filled fields</shortDescription>
+        <value>Filled fields</value>
+    </labels>
+    <labels>
+        <fullName>Finished</fullName>
+        <categories>placementAgreementDisplay</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Finished</shortDescription>
+        <value>Finished</value>
+    </labels>
+    <labels>
+        <fullName>Finished_contracts</fullName>
+        <categories>Layout</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Finished contracts</shortDescription>
+        <value>Finished contracts</value>
+    </labels>
+    <labels>
+        <fullName>G_account</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>G_account</shortDescription>
+        <value>Invalid G account</value>
+    </labels>
+    <labels>
+        <fullName>Generate</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Generate</shortDescription>
+        <value>Generate</value>
+    </labels>
+    <labels>
+        <fullName>Generate2</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Generate2</shortDescription>
+        <value>Generate</value>
+    </labels>
+    <labels>
+        <fullName>Generate_agreements</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generate agreements</shortDescription>
+        <value>Generate agreements</value>
+    </labels>
+    <labels>
+        <fullName>Generate_dossier_items</fullName>
+        <categories>Dossier items</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Generate dossier items</shortDescription>
+        <value>Generate dossier items</value>
+    </labels>
+    <labels>
+        <fullName>Generate_extensions</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generate extensions</shortDescription>
+        <value>Generate extensions</value>
+    </labels>
+    <labels>
+        <fullName>Generate_selected_agreements</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generate selected agreements</shortDescription>
+        <value>Generate selected agreements</value>
+    </labels>
+    <labels>
+        <fullName>Generate_selected_extensions</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Generate selected extensions</shortDescription>
+        <value>Generate selected extensions</value>
+    </labels>
+    <labels>
+        <fullName>Get_next_timesheet</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Get next timesheet</shortDescription>
+        <value>Get next timesheet</value>
+    </labels>
+    <labels>
+        <fullName>Get_previous_timesheet</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Get previous timesheet</shortDescription>
+        <value>Get previous timesheet</value>
+    </labels>
+    <labels>
+        <fullName>Guest</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Guest</shortDescription>
+        <value>Guest</value>
+    </labels>
+    <labels>
+        <fullName>Hero_Premium_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hero premium title</shortDescription>
+        <value>Hero Premium</value>
+    </labels>
+    <labels>
+        <fullName>Hero_premium_clause_bundle_id</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hero_premium_clause_bundle_id</shortDescription>
+        <value>a4dAZ00000004XtYAI</value>
+    </labels>
+    <labels>
+        <fullName>History</fullName>
+        <categories>Tab, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>History</shortDescription>
+        <value>History</value>
+    </labels>
+    <labels>
+        <fullName>Hourly_rate</fullName>
+        <categories>LWC, timesheetHoursTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hourly rate</shortDescription>
+        <value>Hourly rate</value>
+    </labels>
+    <labels>
+        <fullName>Hours</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hours</shortDescription>
+        <value>Hours</value>
+    </labels>
+    <labels>
+        <fullName>Hours_per_week</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Hours per week</shortDescription>
+        <value>Hours per week</value>
+    </labels>
+    <labels>
+        <fullName>Iban_format</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Iban_format</shortDescription>
+        <value>Invalid IBAN format</value>
+    </labels>
+    <labels>
+        <fullName>Incident_coverage_required</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Incident coverage required</shortDescription>
+        <value>Incident coverage required</value>
+    </labels>
+    <labels>
+        <fullName>Included_Services</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Included services</shortDescription>
+        <value>Included Services</value>
+    </labels>
+    <labels>
+        <fullName>Information</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Information</shortDescription>
+        <value>Information</value>
+    </labels>
+    <labels>
+        <fullName>Inherited_from</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Inherited from</shortDescription>
+        <value>Inherited from</value>
+    </labels>
+    <labels>
+        <fullName>Instructions</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Instructions</shortDescription>
+        <value>Instructions</value>
+    </labels>
+    <labels>
+        <fullName>Invoicing</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Invoicing</shortDescription>
+        <value>Invoicing</value>
+    </labels>
+    <labels>
+        <fullName>Items_pending_specification</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Items pending specification</shortDescription>
+        <value>Items pending specification</value>
+    </labels>
+    <labels>
+        <fullName>JobBeschikbaarMailAdres</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>JobBeschikbaarMailAdres</shortDescription>
+        <value>aanvragen@hero.eu</value>
+    </labels>
+    <labels>
+        <fullName>Km_day</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Km/day</shortDescription>
+        <value>Km/day</value>
+    </labels>
+    <labels>
+        <fullName>Loading</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Loading</shortDescription>
+        <value>Loading</value>
+    </labels>
+    <labels>
+        <fullName>Logout</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Logout</shortDescription>
+        <value>Logout</value>
+    </labels>
+    <labels>
+        <fullName>Manage_expenses</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Manage expenses</shortDescription>
+        <value>Manage expenses</value>
+    </labels>
+    <labels>
+        <fullName>Margin_only_agreement</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Margin only agreement</shortDescription>
+        <value>Margin only agreement</value>
+    </labels>
+    <labels>
+        <fullName>Maximum_file_size_is</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Maximum file size is</shortDescription>
+        <value>Maximum file size is</value>
+    </labels>
+    <labels>
+        <fullName>Message</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Message</shortDescription>
+        <value>Message</value>
+    </labels>
+    <labels>
+        <fullName>Minutes</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Minutes</shortDescription>
+        <value>Minutes</value>
+    </labels>
+    <labels>
+        <fullName>Mobility_candidate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Mobility candidate</shortDescription>
+        <value>Employee (currently without position)</value>
+    </labels>
+    <labels>
+        <fullName>Name</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Name</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>Next_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Next</shortDescription>
+        <value>Next</value>
+    </labels>
+    <labels>
+        <fullName>Next_week</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Next week</shortDescription>
+        <value>Next week</value>
+    </labels>
+    <labels>
+        <fullName>No</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No</shortDescription>
+        <value>No</value>
+    </labels>
+    <labels>
+        <fullName>No_applicable_items_to_generate</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No applicable items to generate</shortDescription>
+        <value>No applicable items to generate</value>
+    </labels>
+    <labels>
+        <fullName>No_dossier_items_found</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No dossier items found</shortDescription>
+        <value>No dossier items found</value>
+    </labels>
+    <labels>
+        <fullName>No_dossier_items_to_review</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No dossier items to review</shortDescription>
+        <value>No dossier items to review</value>
+    </labels>
+    <labels>
+        <fullName>No_entries_found</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No entries found</shortDescription>
+        <value>No entries found for this period. Click on the &quot;Add new&quot; button to get started.</value>
+    </labels>
+    <labels>
+        <fullName>No_existing_agreements_found</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No existing agreements found</shortDescription>
+        <value>No existing agreements found</value>
+    </labels>
+    <labels>
+        <fullName>No_licenses_available</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No licenses available</shortDescription>
+        <value>No licences available</value>
+    </labels>
+    <labels>
+        <fullName>No_other_items_to_generate</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No other items to generate</shortDescription>
+        <value>No other items to generate</value>
+    </labels>
+    <labels>
+        <fullName>No_preview</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No preview available</shortDescription>
+        <value>No preview available</value>
+    </labels>
+    <labels>
+        <fullName>No_timesheets_found</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No timesheets found</shortDescription>
+        <value>No timesheets found for this period.</value>
+    </labels>
+    <labels>
+        <fullName>No_timesheets_found_no_summary</fullName>
+        <categories>Timesheet registration</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>No timesheets found no summary</shortDescription>
+        <value>Summary cannot be displayed because there is no timesheet found.</value>
+    </labels>
+    <labels>
+        <fullName>Non_applicable</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Non applicable</shortDescription>
+        <value>Non-applicable</value>
+    </labels>
+    <labels>
+        <fullName>NoordwestZiekenhuisSyncUserId</fullName>
+        <categories>ID</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>NoordwestZiekenhuisSyncUserId</shortDescription>
+        <value>0056700000AyuCT</value>
+    </labels>
+    <labels>
+        <fullName>Not_Interested_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not Interested</shortDescription>
+        <value>Not Interested</value>
+    </labels>
+    <labels>
+        <fullName>Not_applicable_items</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not applicable items</shortDescription>
+        <value>Not applicable items</value>
+    </labels>
+    <labels>
+        <fullName>Not_interested</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Not interested</shortDescription>
+        <value>Not interested</value>
+    </labels>
+    <labels>
+        <fullName>Nothing_to_see_here</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Nothing to see here</shortDescription>
+        <value>Nothing to see here</value>
+    </labels>
+    <labels>
+        <fullName>Number_of_days</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Number of days</shortDescription>
+        <value>Days</value>
+    </labels>
+    <labels>
+        <fullName>On</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>On</shortDescription>
+        <value>On</value>
+    </labels>
+    <labels>
+        <fullName>On_call_service</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>On-call service</shortDescription>
+        <value>On-call service</value>
+    </labels>
+    <labels>
+        <fullName>On_call_services</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>On-call services</shortDescription>
+        <value>On-call services</value>
+    </labels>
+    <labels>
+        <fullName>On_demand</fullName>
+        <categories>Placement, Agreement, Hours_text__c</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>On demand</shortDescription>
+        <value>On demand</value>
+    </labels>
+    <labels>
+        <fullName>On_the_right_side_you_can_switch_periods</fullName>
+        <categories>Timesheet registration</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>On the right side you can switch periods</shortDescription>
+        <value>On the right side you can switch between periods</value>
+    </labels>
+    <labels>
+        <fullName>Open_actions</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open actions</shortDescription>
+        <value>Open actions</value>
+    </labels>
+    <labels>
+        <fullName>Open_link</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open link</shortDescription>
+        <value>Open link</value>
+    </labels>
+    <labels>
+        <fullName>Open_menu</fullName>
+        <categories>Timesheet registration</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open menu</shortDescription>
+        <value>Open menu</value>
+    </labels>
+    <labels>
+        <fullName>Open_review_site</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Open review site</shortDescription>
+        <value>Open review site</value>
+    </labels>
+    <labels>
+        <fullName>Optional</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Optional</shortDescription>
+        <value>Optional</value>
+    </labels>
+    <labels>
+        <fullName>OrgWideEmailAanvragen</fullName>
+        <categories>ID</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrgWideEmailAanvragen</shortDescription>
+        <value>0D20X000000Cdbm</value>
+    </labels>
+    <labels>
+        <fullName>OrgWideEmailContracts</fullName>
+        <categories>ID</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrgWideEmailContracts</shortDescription>
+        <value>0D20X000000L1qB</value>
+    </labels>
+    <labels>
+        <fullName>OrgWideEmailICT</fullName>
+        <categories>ID</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrgWideEmailICT</shortDescription>
+        <value>0D267000000CdjM</value>
+    </labels>
+    <labels>
+        <fullName>OrgWideEmailRecruitment</fullName>
+        <categories>ID</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>OrgWideEmailRecruitment</shortDescription>
+        <value>0D20X000000Cdaj</value>
+    </labels>
+    <labels>
+        <fullName>Other</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Other</shortDescription>
+        <value>Other</value>
+    </labels>
+    <labels>
+        <fullName>Other_items</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Other items</shortDescription>
+        <value>Other items</value>
+    </labels>
+    <labels>
+        <fullName>Outstanding_dossier_items</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Outstanding dossier items</shortDescription>
+        <value>Outstanding dossier items</value>
+    </labels>
+    <labels>
+        <fullName>Overview</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Overview</shortDescription>
+        <value>Overview</value>
+    </labels>
+    <labels>
+        <fullName>Package_Summary_Pricing</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Package summary &amp; pricing</shortDescription>
+        <value>Package Summary &amp; Pricing</value>
+    </labels>
+    <labels>
+        <fullName>Per_week</fullName>
+        <categories>Placement, Agreement, Hours_text__c</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Per week</shortDescription>
+        <value>Per week</value>
+    </labels>
+    <labels>
+        <fullName>Percentage</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Percentage</shortDescription>
+        <value>Percentage</value>
+    </labels>
+    <labels>
+        <fullName>Period_details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Period details</shortDescription>
+        <value>Period details</value>
+    </labels>
+    <labels>
+        <fullName>Phase</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Phase</shortDescription>
+        <value>Phase</value>
+    </labels>
+    <labels>
+        <fullName>Placement</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Placement</shortDescription>
+        <value>Placement</value>
+    </labels>
+    <labels>
+        <fullName>Please_mind_that_this_item_is_shared_with_the_customer</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Please mind that this item is shared with the customer</shortDescription>
+        <value>Please mind that this item is shared with the customer</value>
+    </labels>
+    <labels>
+        <fullName>PortalRecordTypeJob</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>PortalRecordTypeJob</shortDescription>
+        <value>0120X000000QecEQAS</value>
+    </labels>
+    <labels>
+        <fullName>Position</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position</shortDescription>
+        <value>Position</value>
+    </labels>
+    <labels>
+        <fullName>Position_portal_basic_information</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position portal basic information</shortDescription>
+        <value>Martijn! Deze moet je nog invullen ;)</value>
+    </labels>
+    <labels>
+        <fullName>Position_portal_contract_types</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position portal contract types</shortDescription>
+        <value>Martijn, deze ook graag.</value>
+    </labels>
+    <labels>
+        <fullName>Position_portal_financial_details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position portal financial details</shortDescription>
+        <value>Martijn. Nog een label die gevuld moet worden.</value>
+    </labels>
+    <labels>
+        <fullName>Position_portal_period_of_hire</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position portal period of hire</shortDescription>
+        <value>Martijn, ook deze moet nog.</value>
+    </labels>
+    <labels>
+        <fullName>Position_portal_position_details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position portal position details</shortDescription>
+        <value>Martijn, ook deze nog!</value>
+    </labels>
+    <labels>
+        <fullName>Position_portal_preferred_candidate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Position portal preferred candidate</shortDescription>
+        <value>Martijn, ook deze moet nog.</value>
+    </labels>
+    <labels>
+        <fullName>Postal_code</fullName>
+        <categories>general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Postal code</shortDescription>
+        <value>Postal code</value>
+    </labels>
+    <labels>
+        <fullName>Preference</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Preference</shortDescription>
+        <value>Preference</value>
+    </labels>
+    <labels>
+        <fullName>Premium_Services</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Premium services</shortDescription>
+        <value>Premium Services</value>
+    </labels>
+    <labels>
+        <fullName>Preview</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Preview</shortDescription>
+        <value>Preview</value>
+    </labels>
+    <labels>
+        <fullName>Preview_screen</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Preview screen</shortDescription>
+        <value>Preview screen</value>
+    </labels>
+    <labels>
+        <fullName>Previous_week</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Previous week</shortDescription>
+        <value>Previous week</value>
+    </labels>
+    <labels>
+        <fullName>Professional</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Professional</shortDescription>
+        <value>Professional</value>
+    </labels>
+    <labels>
+        <fullName>Proposed_rate</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Proposed rate</shortDescription>
+        <value>Proposed rate</value>
+    </labels>
+    <labels>
+        <fullName>Province</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Province</shortDescription>
+        <value>Province</value>
+    </labels>
+    <labels>
+        <fullName>Purchase_agreement</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Purchase agreement</shortDescription>
+        <value>Purchase agreement</value>
+    </labels>
+    <labels>
+        <fullName>Purchase_rate</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Purchase rate</shortDescription>
+        <value>Purchase rate</value>
+    </labels>
+    <labels>
+        <fullName>Put_on_hold</fullName>
+        <categories>customPath</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Put on hold</shortDescription>
+        <value>Put on hold</value>
+    </labels>
+    <labels>
+        <fullName>Rate</fullName>
+        <categories>LWC, timesheetHoursTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Rate</shortDescription>
+        <value>Rate</value>
+    </labels>
+    <labels>
+        <fullName>Rate_percentage</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Rate percentage</shortDescription>
+        <value>Rate percentage</value>
+    </labels>
+    <labels>
+        <fullName>Rate_percentages</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Rate percentages</shortDescription>
+        <value>Rate percentages</value>
+    </labels>
+    <labels>
+        <fullName>Ready</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ready</shortDescription>
+        <value>Ready</value>
+    </labels>
+    <labels>
+        <fullName>Ready_for_contracting</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ready for contracting</shortDescription>
+        <value>Ready for contracting</value>
+    </labels>
+    <labels>
+        <fullName>Ready_for_invoicing</fullName>
+        <categories>Placement</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ready for invoicing</shortDescription>
+        <value>Ready for invoicing</value>
+    </labels>
+    <labels>
+        <fullName>Ready_for_other</fullName>
+        <categories>Placement</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Ready for other</shortDescription>
+        <value>Ready for other</value>
+    </labels>
+    <labels>
+        <fullName>Reason_cancelled</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason cancelled</shortDescription>
+        <value>Reason cancelled</value>
+    </labels>
+    <labels>
+        <fullName>Reason_cancelled_other</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason cancelled other</shortDescription>
+        <value>Reason cancelled other</value>
+    </labels>
+    <labels>
+        <fullName>Reason_not_applicable</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason not applicable</shortDescription>
+        <value>Reason not applicable</value>
+    </labels>
+    <labels>
+        <fullName>Reason_not_applicable_other</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason not applicable (other)</shortDescription>
+        <value>Reason not applicable (other)</value>
+    </labels>
+    <labels>
+        <fullName>Reason_rejection</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason rejection</shortDescription>
+        <value>Reason rejection</value>
+    </labels>
+    <labels>
+        <fullName>Reason_requested</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reason requested</shortDescription>
+        <value>Reason requested</value>
+    </labels>
+    <labels>
+        <fullName>Recall</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Recall</shortDescription>
+        <value>Recall</value>
+    </labels>
+    <labels>
+        <fullName>References</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>References</shortDescription>
+        <value>References</value>
+    </labels>
+    <labels>
+        <fullName>Reject</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reject</shortDescription>
+        <value>Reject</value>
+    </labels>
+    <labels>
+        <fullName>Rejected</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Rejected</shortDescription>
+        <value>Rejected</value>
+    </labels>
+    <labels>
+        <fullName>Rejected_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Rejected by</shortDescription>
+        <value>Rejected by</value>
+    </labels>
+    <labels>
+        <fullName>Remaining_applicable_items</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Remaining applicable items</shortDescription>
+        <value>Remaining applicable items</value>
+    </labels>
+    <labels>
+        <fullName>Reopen</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reopen</shortDescription>
+        <value>Reopen</value>
+    </labels>
+    <labels>
+        <fullName>Reopened</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Reopened</shortDescription>
+        <value>Reopened</value>
+    </labels>
+    <labels>
+        <fullName>Requested</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested</shortDescription>
+        <value>Requested</value>
+    </labels>
+    <labels>
+        <fullName>Requested_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requested by</shortDescription>
+        <value>Requested by</value>
+    </labels>
+    <labels>
+        <fullName>Requirements</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Requirements</shortDescription>
+        <value>Requirements</value>
+    </labels>
+    <labels>
+        <fullName>Resume</fullName>
+        <categories>customPath</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Resume</shortDescription>
+        <value>Resume</value>
+    </labels>
+    <labels>
+        <fullName>Review_dossier</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Review dossier</shortDescription>
+        <value>Review dossier</value>
+    </labels>
+    <labels>
+        <fullName>Sales_agreement</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sales agreement</shortDescription>
+        <value>Sales agreement</value>
+    </labels>
+    <labels>
+        <fullName>Sales_rate</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sales rate</shortDescription>
+        <value>Sales rate</value>
+    </labels>
+    <labels>
+        <fullName>SalesgesprekBereikenLabel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SalesgesprekBereikenLabel</shortDescription>
+        <value>&lt;div class=&quot;slds-text-heading_small&quot;&gt;&lt;b&gt;Wat wil je dit gesprek bereiken?&lt;/b&gt;&lt;/div&gt;</value>
+    </labels>
+    <labels>
+        <fullName>SalesgesprekDMULabel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SalesgesprekDMULabel</shortDescription>
+        <value>&lt;div class=&quot;slds-text-heading_small&quot;&gt;&lt;b&gt;Decision making unit&lt;/b&gt;&lt;/div&gt;&lt;br&gt;
+&lt;ul class=&quot;slds-list_dotted&quot;&gt;
+&lt;li&gt;Naast jijzelf, wie hebben er nog meer invloed op het besluit dit te doen?&lt;/li&gt;
+&lt;li&gt;Wie nog meer? &lt;/li&gt;
+&lt;li&gt;Wie heeft welke invloed?&lt;/li&gt;
+&lt;/ul&gt;</value>
+    </labels>
+    <labels>
+        <fullName>SalesgesprekProbleemDefinitieLabel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SalesgesprekProbleemDefinitieLabel</shortDescription>
+        <value>&lt;div class=&quot;slds-text-heading_small&quot;&gt;&lt;b&gt;Probleem definitie (Critical Business Issues)&lt;/b&gt;&lt;/div&gt;&lt;br&gt;
+&lt;ul class=&quot;slds-list_dotted&quot;&gt;
+&lt;li&gt;Wat heb je allemaal bereikt binnen de afdeling?&lt;/li&gt;
+&lt;li&gt;Wat zou je nog willen bereiken? &lt;/li&gt;
+&lt;li&gt;Wat houd je tegen om deze doelen te bereiken&lt;/li&gt;
+&lt;li&gt;Waar kunnen wij de meeste waarde toevoegen?&lt;/li&gt;
+&lt;/ul&gt;</value>
+    </labels>
+    <labels>
+        <fullName>SalesgesprekWITYLabel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SalesgesprekWITYLabel</shortDescription>
+        <value>&lt;div class=&quot;slds-text-heading_small&quot;&gt;&lt;b&gt;What&apos;s Important To You&lt;/b&gt;&lt;/div&gt;&lt;br&gt;
+Om geen dingen te bespreken / voor te stellen die voor jou niet relevant zijn, en niets over te slaan wat voor jou belangrijk is, wil ik vragen om deze lijst met criteria door te nemen en de 5 belangrijkste criteria te selecteren.</value>
+    </labels>
+    <labels>
+        <fullName>SalesgesprekWITYVelden</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>SalesgesprekWITYVelden</shortDescription>
+        <value>Kostenbesparingen,Kwaliteit externe verhogen,Schaalbare oplossingen,Vergroten flexibiliteit,Grip op contracten,Uniformiteit,Dashboarding,1 facturatiestroom,Aantrekken professionals,Compliancy,Tijdbesparen,Single point of contact,Benchmark,Kennispartner,Managementrapportages,Vrijwaring,Productiviteit eigen medewerkers,Uitbetalingen,Talentmanagement,Transparantie,Uniformiteit,Zorgeloos inhuren,Outsourcen</value>
+    </labels>
+    <labels>
+        <fullName>Save</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Save</shortDescription>
+        <value>Save</value>
+    </labels>
+    <labels>
+        <fullName>Save_Label</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Save label</shortDescription>
+        <value>Save</value>
+    </labels>
+    <labels>
+        <fullName>Search</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Search</shortDescription>
+        <value>Search</value>
+    </labels>
+    <labels>
+        <fullName>Search_ellipsis</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Search ellipsis</shortDescription>
+        <value>Search...</value>
+    </labels>
+    <labels>
+        <fullName>Select_Placements_Review_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select placements and review</shortDescription>
+        <value>Select Placements &amp; Review</value>
+    </labels>
+    <labels>
+        <fullName>Select_Premium_Package</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select premium package</shortDescription>
+        <value>Select Your Premium Package</value>
+    </labels>
+    <labels>
+        <fullName>Select_Services_Title</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select services</shortDescription>
+        <value>Select Your Services</value>
+    </labels>
+    <labels>
+        <fullName>Select_a_contract_type_to_add</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select a contract type to add</shortDescription>
+        <value>Select a contract type to add</value>
+    </labels>
+    <labels>
+        <fullName>Select_an_item_to_view</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select an item to view</shortDescription>
+        <value>Select an item to view it&apos;s contents</value>
+    </labels>
+    <labels>
+        <fullName>Select_date</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select date</shortDescription>
+        <value>Select date</value>
+    </labels>
+    <labels>
+        <fullName>Select_options</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select options</shortDescription>
+        <value>Select options</value>
+    </labels>
+    <labels>
+        <fullName>Select_placement</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Select placement</shortDescription>
+        <value>Select placement</value>
+    </labels>
+    <labels>
+        <fullName>Selected</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected</shortDescription>
+        <value>Selected</value>
+    </labels>
+    <labels>
+        <fullName>Selected_Package</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected package</shortDescription>
+        <value>Selected Package</value>
+    </labels>
+    <labels>
+        <fullName>Selected_applicable_items</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected applicable items</shortDescription>
+        <value>Selected applicable items</value>
+    </labels>
+    <labels>
+        <fullName>Selected_other_items</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected other items</shortDescription>
+        <value>Selected other items</value>
+    </labels>
+    <labels>
+        <fullName>Selected_renewable_items</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Selected renewable items</shortDescription>
+        <value>Selected renewable items</value>
+    </labels>
+    <labels>
+        <fullName>Set_start_and_end_date</fullName>
+        <categories>General, lwc</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Set start and end date</shortDescription>
+        <value>Set start and end date</value>
+    </labels>
+    <labels>
+        <fullName>Share_with_customer</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Share with customer</shortDescription>
+        <value>Share with customer</value>
+    </labels>
+    <labels>
+        <fullName>Shared_with_customer</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared with customer</shortDescription>
+        <value>Shared with customer</value>
+    </labels>
+    <labels>
+        <fullName>Show_less</fullName>
+        <categories>placementAgreementDisplay</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Show less</shortDescription>
+        <value>Show less</value>
+    </labels>
+    <labels>
+        <fullName>Show_more</fullName>
+        <categories>placementAgreementDisplay</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Show more</shortDescription>
+        <value>Show more</value>
+    </labels>
+    <labels>
+        <fullName>Some_dossier_items_no_files</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Some dossier items no files</shortDescription>
+        <value>Some dossier items do not have files</value>
+    </labels>
+    <labels>
+        <fullName>Some_items_cannot_be_recalled_because_they_were_submitted_by_Hero</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Some items cannot be recalled because they were submitted by Hero</shortDescription>
+        <value>Some items cannot be recalled because they were submitted by Hero</value>
+    </labels>
+    <labels>
+        <fullName>Something_went_wrong</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Something went wrong</shortDescription>
+        <value>Something went wrong</value>
+    </labels>
+    <labels>
+        <fullName>Specification</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Specification</shortDescription>
+        <value>Specification</value>
+    </labels>
+    <labels>
+        <fullName>StandardModelOvereenkomst</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>StandardModelOvereenkomst</shortDescription>
+        <value>a4dAZ00000001AqYAI</value>
+    </labels>
+    <labels>
+        <fullName>StandardRaamovereenkomstInkoop</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>StandardRaamovereenkomstInkoop</shortDescription>
+        <value>a4dAZ00000001JsYAI</value>
+    </labels>
+    <labels>
+        <fullName>StandardRaamovereenkomstVerkoop</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>StandardRaamovereenkomstVerkoop</shortDescription>
+        <value>a4dAZ00000001JxYAI</value>
+    </labels>
+    <labels>
+        <fullName>Start_date</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Start date</shortDescription>
+        <value>Start date</value>
+    </labels>
+    <labels>
+        <fullName>Status</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Step_details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Step details</shortDescription>
+        <value>Step details</value>
+    </labels>
+    <labels>
+        <fullName>Street_address</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Street address</shortDescription>
+        <value>Street address</value>
+    </labels>
+    <labels>
+        <fullName>Student</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Student</shortDescription>
+        <value>Student</value>
+    </labels>
+    <labels>
+        <fullName>Subject</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Subject</shortDescription>
+        <value>Subject</value>
+    </labels>
+    <labels>
+        <fullName>Submit</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submit</shortDescription>
+        <value>Submit</value>
+    </labels>
+    <labels>
+        <fullName>Submit_all</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submit all</shortDescription>
+        <value>Submit all</value>
+    </labels>
+    <labels>
+        <fullName>Submitted</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitted</shortDescription>
+        <value>Submitted</value>
+    </labels>
+    <labels>
+        <fullName>Submitted_by</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitted by</shortDescription>
+        <value>Submitted by</value>
+    </labels>
+    <labels>
+        <fullName>Submitted_on</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Submitted on</shortDescription>
+        <value>Submitted on</value>
+    </labels>
+    <labels>
+        <fullName>Subtotal</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Subtotal</shortDescription>
+        <value>Subtotal</value>
+    </labels>
+    <labels>
+        <fullName>Success</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Success</shortDescription>
+        <value>Success</value>
+    </labels>
+    <labels>
+        <fullName>Success_Message_Registered</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Success registered</shortDescription>
+        <value>We have successfully registered your premium service selection.</value>
+    </labels>
+    <labels>
+        <fullName>Summary</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Summary</shortDescription>
+        <value>Summary</value>
+    </labels>
+    <labels>
+        <fullName>Switch_timesheet</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Switch timesheet</shortDescription>
+        <value>Switch timesheet</value>
+    </labels>
+    <labels>
+        <fullName>TeamsMailAlkmaar</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TeamsMailAlkmaar</shortDescription>
+        <value>20d476b5.hero.eu@emea.teams.ms</value>
+    </labels>
+    <labels>
+        <fullName>TeamsMailHoorn</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TeamsMailHoorn</shortDescription>
+        <value>9cb6a3ce.hero.eu@emea.teams.ms</value>
+    </labels>
+    <labels>
+        <fullName>TeamsMailWognum</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>TeamsMailWognum</shortDescription>
+        <value>mirjam.jelsma@hero.eu</value>
+    </labels>
+    <labels>
+        <fullName>Thank_You</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Thank you</shortDescription>
+        <value>Thank You!</value>
+    </labels>
+    <labels>
+        <fullName>The_following_dossier_items_no_files</fullName>
+        <categories>Dossier items</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>The following dossier items no files</shortDescription>
+        <value>The following dossier items do not have files uploaded</value>
+    </labels>
+    <labels>
+        <fullName>The_following_fields_are_missing</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>The following fields are missing:</shortDescription>
+        <value>The following fields are missing:</value>
+    </labels>
+    <labels>
+        <fullName>There_was_a_problem_processing_authorization</fullName>
+        <categories>Signicat</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>There_was_a_problem_processing_authorization</shortDescription>
+        <value>There was a problem processing authorization</value>
+    </labels>
+    <labels>
+        <fullName>There_was_a_problem_retrieving_authorization</fullName>
+        <categories>Signicat</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>There_was_a_problem_retrieving_authorization</shortDescription>
+        <value>There_was_a_problem_retrieving authorization</value>
+    </labels>
+    <labels>
+        <fullName>There_was_a_problem_starting_authorization</fullName>
+        <categories>Signicat</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>There_was_a_problem_starting_authorization</shortDescription>
+        <value>There was a problem starting the authorization</value>
+    </labels>
+    <labels>
+        <fullName>Third_party_agreement_approver</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Third party agreement approver</shortDescription>
+        <value>Third party agreement approver</value>
+    </labels>
+    <labels>
+        <fullName>Third_party_entity</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Third party</shortDescription>
+        <value>Third party</value>
+    </labels>
+    <labels>
+        <fullName>Third_party_signatory</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Third party signatory</shortDescription>
+        <value>Third party signatory</value>
+    </labels>
+    <labels>
+        <fullName>This_request_is_already_processed</fullName>
+        <categories>Signicat</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>This request is already processed</shortDescription>
+        <value>This request is already processed</value>
+    </labels>
+    <labels>
+        <fullName>This_week</fullName>
+        <categories>Timesheet registration</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>This week</shortDescription>
+        <value>This week</value>
+    </labels>
+    <labels>
+        <fullName>Time</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Time</shortDescription>
+        <value>Time</value>
+    </labels>
+    <labels>
+        <fullName>Timesheet_details</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Timesheet details</shortDescription>
+        <value>Timesheet details</value>
+    </labels>
+    <labels>
+        <fullName>Timesheet_entry_specifications</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Timesheet entry specifications</shortDescription>
+        <value>Timesheet entry specifications</value>
+    </labels>
+    <labels>
+        <fullName>Timesheet_status</fullName>
+        <categories>Timesheet registration</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Timesheet status</shortDescription>
+        <value>Timesheet status</value>
+    </labels>
+    <labels>
+        <fullName>Timesheet_summary</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Timesheet summary</shortDescription>
+        <value>Timesheet summary</value>
+    </labels>
+    <labels>
+        <fullName>To_be_determined</fullName>
+        <categories>Field, NPlacement, Formula</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>To be determined</shortDescription>
+        <value>To be determined</value>
+    </labels>
+    <labels>
+        <fullName>Today</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Today</shortDescription>
+        <value>Today</value>
+    </labels>
+    <labels>
+        <fullName>Total</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total</shortDescription>
+        <value>Total</value>
+    </labels>
+    <labels>
+        <fullName>Total_Per_Hour</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total per hour</shortDescription>
+        <value>Total per hour</value>
+    </labels>
+    <labels>
+        <fullName>Total_Selected_Per_Hour</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total selected per hour</shortDescription>
+        <value>Total selected per hour</value>
+    </labels>
+    <labels>
+        <fullName>Total_hours</fullName>
+        <categories>LWC, timesheetHoursTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total hours</shortDescription>
+        <value>Total hours</value>
+    </labels>
+    <labels>
+        <fullName>Total_km</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total km</shortDescription>
+        <value>Total km</value>
+    </labels>
+    <labels>
+        <fullName>Total_kms</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Total km</shortDescription>
+        <value>Total km</value>
+    </labels>
+    <labels>
+        <fullName>Totals</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Totals</shortDescription>
+        <value>Totals</value>
+    </labels>
+    <labels>
+        <fullName>Travel_compensation</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Travel compensation</shortDescription>
+        <value>Travel compensation</value>
+    </labels>
+    <labels>
+        <fullName>Travel_expenses</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Travel expenses</shortDescription>
+        <value>Travel expenses</value>
+    </labels>
+    <labels>
+        <fullName>Type</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Type</shortDescription>
+        <value>Type</value>
+    </labels>
+    <labels>
+        <fullName>Unable_to_generate_agreements</fullName>
+        <categories>GenerateAgreements</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unable to generate agreements</shortDescription>
+        <value>Unable to generate agreements</value>
+    </labels>
+    <labels>
+        <fullName>Unsaved_changes</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Unsaved changes</shortDescription>
+        <value>You&apos;ve got unsaved changes</value>
+    </labels>
+    <labels>
+        <fullName>Upload_mode</fullName>
+        <categories>General</categories>
+        <language>nl_NL</language>
+        <protected>false</protected>
+        <shortDescription>Upload mode</shortDescription>
+        <value>Upload mode</value>
+    </labels>
+    <labels>
+        <fullName>Uploaded</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Uploaded</shortDescription>
+        <value>Uploaded</value>
+    </labels>
+    <labels>
+        <fullName>Uploaded_files</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Uploaded files</shortDescription>
+        <value>Uploaded files</value>
+    </labels>
+    <labels>
+        <fullName>User_created_successfully</fullName>
+        <categories>LWC, userCreation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>User created successfully</shortDescription>
+        <value>User created successfully!</value>
+    </labels>
+    <labels>
+        <fullName>Validation_rule_portal_invalid_phone</fullName>
+        <categories>LWC, validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Validation rule portal invalid phone</shortDescription>
+        <value>Please enter a valid phone number</value>
+    </labels>
+    <labels>
+        <fullName>Vendor</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor</shortDescription>
+        <value>Vendor</value>
+    </labels>
+    <labels>
+        <fullName>Vendor_contact</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor contact</shortDescription>
+        <value>Vendor contact</value>
+    </labels>
+    <labels>
+        <fullName>Vendor_is_not_an_independent_contractor</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor is not an independent contractor</shortDescription>
+        <value>Vendor is not an independent contractor</value>
+    </labels>
+    <labels>
+        <fullName>Vendor_is_required</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Vendor is required</shortDescription>
+        <value>Vendor is required</value>
+    </labels>
+    <labels>
+        <fullName>Verification_code</fullName>
+        <categories>Login</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Verification code</shortDescription>
+        <value>Verification code</value>
+    </labels>
+    <labels>
+        <fullName>Verification_code_hero_portal</fullName>
+        <categories>Login</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Verification code hero portal</shortDescription>
+        <value>Your verification code for the Hero Portal</value>
+    </labels>
+    <labels>
+        <fullName>Version</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Version</shortDescription>
+        <value>Version</value>
+    </labels>
+    <labels>
+        <fullName>View_fields</fullName>
+        <categories>LWC, dossierItems</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>View fields</shortDescription>
+        <value>View fields</value>
+    </labels>
+    <labels>
+        <fullName>View_item</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>View item</shortDescription>
+        <value>View item</value>
+    </labels>
+    <labels>
+        <fullName>Yearly_coverage_required</fullName>
+        <categories>LWC, dossierItem</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Yearly coverage required</shortDescription>
+        <value>Yearly coverage required</value>
+    </labels>
+    <labels>
+        <fullName>Yes</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Yes</shortDescription>
+        <value>Yes</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Amount</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Amount</shortDescription>
+        <value>Amount</value>
+    </labels>
+    <labels>
+        <fullName>lbl_BusinessCentralInformation</fullName>
+        <categories>Layout</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_BusinessCentralInformation</shortDescription>
+        <value>Business Central information</value>
+    </labels>
+    <labels>
+        <fullName>lbl_CancelDI</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_CancelDI</shortDescription>
+        <value>Cancel dossier item</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Code</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Code</shortDescription>
+        <value>Code</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Comment</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Comment</shortDescription>
+        <value>Comment</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Costs</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Costs</shortDescription>
+        <value>Costs</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Customerandvendorinformation</fullName>
+        <categories>Layout</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_Customerandvendorinformation</shortDescription>
+        <value>Customer and vendor information</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Date</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Date</shortDescription>
+        <value>Date</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Entries</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Entries</shortDescription>
+        <value>Entries</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Expenses</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Expenses</shortDescription>
+        <value>Expenses</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Minutes</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Minutes</shortDescription>
+        <value>Minutes</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Placementinformation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_Placementinformation</shortDescription>
+        <value>Placement information</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Position</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Position</shortDescription>
+        <value>Position</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Professional</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Professional</shortDescription>
+        <value>Professional</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Rate_Percentage</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Rate Percentage</shortDescription>
+        <value>Rate percentage</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Timesheet_summary</fullName>
+        <categories>Visualforce TimesheetExport</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Timesheet summary</shortDescription>
+        <value>Timesheet summary</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Totals</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Totals</shortDescription>
+        <value>Totals</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Travel_expenses</fullName>
+        <categories>LWC timesheetRegistration</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Travel expenses</shortDescription>
+        <value>Travel expenses</value>
+    </labels>
+    <labels>
+        <fullName>lbl_Type</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl Type</shortDescription>
+        <value>Type</value>
+    </labels>
+    <labels>
+        <fullName>lbl_activecontracts</fullName>
+        <categories>Layout</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_activecontracts</shortDescription>
+        <value>Active contracts</value>
+    </labels>
+    <labels>
+        <fullName>lbl_cancel</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_cancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>lbl_cancelreasonother</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_cancelreasonother</shortDescription>
+        <value>What is the other reason?</value>
+    </labels>
+    <labels>
+        <fullName>lbl_cannotbecancelled</fullName>
+        <categories>Flow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_cannotbecancelled</shortDescription>
+        <value>This item is required and can not be cancelled</value>
+    </labels>
+    <labels>
+        <fullName>lbl_client</fullName>
+        <categories>Tab</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_client</shortDescription>
+        <value>Client</value>
+    </labels>
+    <labels>
+        <fullName>lbl_compensation_km</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_compensation_km</shortDescription>
+        <value>Compensation/km</value>
+    </labels>
+    <labels>
+        <fullName>lbl_finishedcontracts</fullName>
+        <categories>Layout</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_finishedcontracts</shortDescription>
+        <value>Finished contracts</value>
+    </labels>
+    <labels>
+        <fullName>lbl_forgotpassword</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_forgotpassword</shortDescription>
+        <value>Forgot password?</value>
+    </labels>
+    <labels>
+        <fullName>lbl_general</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_general</shortDescription>
+        <value>General</value>
+    </labels>
+    <labels>
+        <fullName>lbl_generatecontracts</fullName>
+        <categories>Button label</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_generatecontracts</shortDescription>
+        <value>Generate contracts</value>
+    </labels>
+    <labels>
+        <fullName>lbl_hours</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_hours</shortDescription>
+        <value>Hours</value>
+    </labels>
+    <labels>
+        <fullName>lbl_km_day</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_km_day</shortDescription>
+        <value>Km/day</value>
+    </labels>
+    <labels>
+        <fullName>lbl_mailssendon</fullName>
+        <categories>Layout</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_mailssendon</shortDescription>
+        <value>Mails send on</value>
+    </labels>
+    <labels>
+        <fullName>lbl_myaccount</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_myaccount</shortDescription>
+        <value>My account</value>
+    </labels>
+    <labels>
+        <fullName>lbl_num_days</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_num_days</shortDescription>
+        <value>Days</value>
+    </labels>
+    <labels>
+        <fullName>lbl_password</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_password</shortDescription>
+        <value>Password</value>
+    </labels>
+    <labels>
+        <fullName>lbl_placement</fullName>
+        <categories>Tab</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_placement</shortDescription>
+        <value>Placement</value>
+    </labels>
+    <labels>
+        <fullName>lbl_question</fullName>
+        <categories>Flow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_question</shortDescription>
+        <value>Question</value>
+    </labels>
+    <labels>
+        <fullName>lbl_reasoncancelation</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_reasoncancelation</shortDescription>
+        <value>What is the reason for canceling?</value>
+    </labels>
+    <labels>
+        <fullName>lbl_status</fullName>
+        <categories>General</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_status</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>lbl_subject</fullName>
+        <categories>Flow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_subject</shortDescription>
+        <value>Subject</value>
+    </labels>
+    <labels>
+        <fullName>lbl_subtotal</fullName>
+        <categories>LWC</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_subtotal</shortDescription>
+        <value>Subtotal</value>
+    </labels>
+    <labels>
+        <fullName>lbl_succesSupport</fullName>
+        <categories>Flow</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_succesSupport</shortDescription>
+        <value>Your question has been succesfully submitted.
+
+Thank you for contacting Hero.
+We strive to answer your question as soon as possible</value>
+    </labels>
+    <labels>
+        <fullName>lbl_toresetpassword</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_toresetpassword</shortDescription>
+        <value>To reset your password, enter your username. We&apos;ll send a reset-password link to the email address associated with your account.</value>
+    </labels>
+    <labels>
+        <fullName>lbl_total</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_total</shortDescription>
+        <value>Total</value>
+    </labels>
+    <labels>
+        <fullName>lbl_total_hours</fullName>
+        <categories>LWC, general</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_total_hours</shortDescription>
+        <value>Total hours</value>
+    </labels>
+    <labels>
+        <fullName>lbl_total_kms</fullName>
+        <categories>LWC, travelCostTotal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_total_kms</shortDescription>
+        <value>Total km</value>
+    </labels>
+    <labels>
+        <fullName>lbl_username</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_username</shortDescription>
+        <value>Username</value>
+    </labels>
+    <labels>
+        <fullName>lbl_vendor</fullName>
+        <categories>Tab</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>lbl_vendor</shortDescription>
+        <value>Vendor</value>
+    </labels>
+    <labels>
+        <fullName>new</fullName>
+        <categories>placementAgreementDisplay</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>new</shortDescription>
+        <value>New</value>
+    </labels>
+</CustomLabels>

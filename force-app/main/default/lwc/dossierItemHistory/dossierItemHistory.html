@@ -1,0 +1,129 @@
+<template>
+    <div class="slds-grid">
+        <div class="slds-col slds-size_3-of-12 slds-p-right_medium">
+            <div class="slds-p-top_medium">
+                <nav class="slds-nav-vertical" aria-label="Sub page">
+                    <div class="slds-nav-vertical__section">
+                        <h2 id="entity-header" class="slds-nav-vertical__title">{itemName}</h2>
+                        <ul aria-describedby="entity-header">
+                            <template for:each={dossierItemHistory} for:item="item">
+                                <li key={item.Id} class={item.computedClass} data-id={item.Id}>
+                                    <a href="javascript:void(0);"
+                                        onclick={handleSelect}
+                                        data-id={item.Id} 
+                                        class="slds-nav-vertical__action slds-grid slds-grid_vertical slds-grid_align-start slds-size_1-of-1">
+                                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-size_1-of-1">
+                                            <div>{labels.version} {item.Version}</div>
+                                            <lightning-badge class={item.badgeClass} label={item.StatusLabel}></lightning-badge>
+                                        </div>
+                                        <div class="slds-grid slds-grid_vertical-align-center slds-size_1-of-1 slds-text-body_small slds-text-color_weak slds-text-align_left">
+                                            <lightning-formatted-date-time 
+                                                value={item.createdAt}
+                                                year="numeric"
+                                                month="long"
+                                                day="2-digit"
+                                                hour="2-digit"
+                                                minute="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </div>
+                                    </a>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        
+        <div class="slds-col slds-size_9-of-12">
+            <div>
+                <template if:true={selectedItem}>
+                    <div class="slds-p-around_medium">
+                        <article class="slds-tile">
+                            <div class="slds-tile__detail">
+                                <div class="slds-grid slds-gutters ">
+                                    <dl class="slds-list_horizontal slds-wrap slds-col">
+                                        <dt class="slds-item_label slds-text-color_weak slds-p-right_small">
+                                            {labels.requestedBy}:
+                                        </dt>
+                                        <dd class="slds-item_detail">
+                                            {selectedItem.createdBy}
+                                        </dd>
+                                        <dt class="slds-item_label slds-text-color_weak slds-p-right_small">
+                                            {labels.on}:
+                                        </dt>
+                                        <dd class="slds-item_detail">
+                                            <lightning-formatted-date-time 
+                                                value={selectedItem.createdAt}
+                                                year="numeric"
+                                                month="long"
+                                                day="2-digit"
+                                                hour="2-digit"
+                                                minute="2-digit">
+                                            </lightning-formatted-date-time>
+                                        </dd>
+                                    </dl>
+                                    <template lwc:if={selectedItem.isNotOpen}>
+                                        <dl class="slds-list_horizontal slds-wrap slds-col">
+                                            <dt class="slds-item_label slds-text-color_weak slds-p-right_small">
+                                                {selectedItem.Precursor}:
+                                            </dt>
+                                            <dd class="slds-item_detail">
+                                                {selectedItem.LastActionBy}
+                                            </dd>
+                                            <dt class="slds-item_label slds-text-color_weak slds-p-right_small">
+                                                {labels.on}:
+                                            </dt>
+                                            <dd class="slds-item_detail">
+                                                <lightning-formatted-date-time 
+                                                    value={selectedItem.LastActionAt}
+                                                    year="numeric"
+                                                    month="long"
+                                                    day="2-digit"
+                                                    hour="2-digit"
+                                                    minute="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </dd>
+                                        </dl>
+                                    </template>
+                                </div>
+                                <template lwc:if={selectedItem.isCancelled}>
+                                    <h3 class="slds-text-heading_small slds-p-top_medium">{labels.details}</h3>
+                                    <dl class="slds-list_horizontal slds-wrap slds-p-top_small">
+                                        <dt class="slds-item_label slds-text-color_weak slds-p-right_small">{labels.reasonCancelled}:</dt>
+                                        <dd class="slds-item_detail">{selectedItem.cancelReason}</dd>
+                                        <template if:true={selectedItem.otherCancelReason}>
+                                            <dt class="slds-item_label slds-text-color_weak slds-p-right_small">{labels.otherReasonCancelled}:</dt>
+                                            <dd class="slds-item_detail">{selectedItem.otherCancelReason}</dd>
+                                        </template>
+                                    </dl>
+                                </template>
+                                <template if:true={selectedItem.isDeclaredNotApplicable}>
+                                    <h3 class="slds-text-heading_small slds-p-top_medium">{labels.details}</h3>
+                                    <dl class="slds-list_horizontal slds-wrap slds-p-top_small">
+                                        <dt class="slds-item_label slds-text-color_weak slds-p-right_small">{labels.notApplicableReason}:</dt>
+                                        <dd class="slds-item_detail">{selectedItem.reasonNotApplicable}</dd>
+                                        <template if:true={selectedItem.otherReasonNotApplicable}>
+                                            <dt class="slds-item_label slds-text-color_weak slds-p-right_small">{labels.notApplicableReasonOther}:</dt>
+                                            <dd class="slds-item_detail">{selectedItem.otherReasonNotApplicable}</dd>
+                                        </template>
+                                    </dl>
+                                </template>
+                                <div lwc:if={selectedItem.showNavigation} class="slds-p-top_medium">
+                                    <lightning-button 
+                                        variant="brand"
+                                        label={labels.viewItem}
+                                        onclick={handleOpenItem}
+                                        data-id={selectedDossierItemId}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </template>
+            </div>
+            <hr class="slds-m-vertical_medium">
+            <c-related-files-fullscreen-viewer record-id={selectedDossierItemId}></c-related-files-fullscreen-viewer>
+        </div>
+    </div>
+</template>

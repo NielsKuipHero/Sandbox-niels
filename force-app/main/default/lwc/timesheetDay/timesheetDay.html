@@ -1,0 +1,90 @@
+<template>
+    <!-- Modal version -->
+    <template if:true={isModal}>
+        <div if:true={isOpen} class="modal-backdrop" onclick={handleBackdropClick}>
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h2 class="slds-text-heading_medium">
+                        Day Registration - {dayData.dayName} {dayData.dayNumber}
+                    </h2>
+                    <lightning-button-icon 
+                        icon-name="utility:close" 
+                        alternative-text="Close" 
+                        variant="bare" 
+                        onclick={handleClose}
+                        class="close-button">
+                    </lightning-button-icon>
+                </div>
+                <div class="modal-body">
+                    <!-- List of registrations for this day -->
+                    <div class="slds-p-around_medium">
+                        <template if:true={registrations.length}>
+                            <ul class="slds-has-dividers_bottom-space">
+                                <template for:each={registrations} for:item="registration" for:index="index">
+                                    <li key={registration.id} class="slds-item registration-item" data-index={index} onclick={handleRegistrationClick}>
+                                        <div class="slds-grid slds-gutters">
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <p>{registration.costCenter}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <p>{registration.type}</p>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-3">
+                                                <p>{registration.hours} hours</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        
+                        <template if:false={registrations.length}>
+                            <div class="slds-text-align_center slds-p-around_medium">
+                                <p>No registrations for this day yet.</p>
+                            </div>
+                        </template>
+                        
+                        <div class="slds-text-align_center slds-m-top_medium">
+                            <lightning-button 
+                                label="Add Registration" 
+                                icon-name="utility:add" 
+                                onclick={handleAddRegistration}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <lightning-button 
+                        label="Cancel" 
+                        onclick={handleClose} 
+                        class="slds-m-right_x-small">
+                    </lightning-button>
+                    <lightning-button 
+                        label="Save" 
+                        variant="brand" 
+                        onclick={handleSave}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <!-- Regular component version -->
+    <template if:false={isModal}>
+        <div class="day-container">
+            <div class="day-header">
+                <h3>{dayData.dayName} {dayData.dayNumber}</h3>
+            </div>
+            <div class="day-content">
+                <!-- Summary of registrations for this day -->
+                <template if:true={registrations.length}>
+                    <p>{registrations.length} registrations</p>
+                    <p>Total: {totalHours} hours</p>
+                </template>
+                <template if:false={registrations.length}>
+                    <p>No registrations</p>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,21 @@
+<template>
+    <template lwc:if={isTextarea}>
+        <lightning-formatted-rich-text value={value}></lightning-formatted-rich-text>
+    </template>
+
+    <template lwc:elseif={isCurrency}>
+        <lightning-formatted-number value={value} format-style="currency" currency-code="EUR"></lightning-formatted-number>
+    </template>
+
+    <template lwc:elseif={isBoolean}>
+        <lightning-input 
+            type="checkbox" 
+            checked={value}
+            disabled>
+        </lightning-input>
+    </template>
+
+    <template lwc:else>
+        {value}
+    </template>
+</template>

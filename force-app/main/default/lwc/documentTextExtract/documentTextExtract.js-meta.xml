@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="outputJson" type="String" label="outputJson" description="outputJson"/>
+            <property name="contentDocId" type="String" label="Content Document ID"/>
+            <property name="modelType" type="String" label="Model Type (CMDT)"/>
+            <property name="retries" type="Integer" label="Max amount of retries"/>
+            <property name="initialWaitTime" type="Integer" label="Initial wait time in MS"/>
+            <property name="waitTimeBetweenRetries" type="Integer" label="Wait time between retries in MS"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

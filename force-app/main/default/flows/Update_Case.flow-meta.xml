@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <assignments>
+        <name>Email_aan_variable_koppelen</name>
+        <label>Email aan variable koppelen</label>
+        <locationX>357</locationX>
+        <locationY>32</locationY>
+        <assignmentItems>
+            <assignToReference>var_Email</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.SuppliedEmail</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Ophalen_huidig_contactpersoon</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Sla_contact_op</name>
+        <label>Sla contact op</label>
+        <locationX>1112</locationX>
+        <locationY>26</locationY>
+        <assignmentItems>
+            <assignToReference>Ophalen_huidig_contactpersoon.Id</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.SuppliedEmail</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Contactpersoon_gevonden</name>
+        <label>Contactpersoon gevonden?</label>
+        <locationX>788</locationX>
+        <locationY>33</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>contactpersoon_is_gevonden</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Ophalen_huidig_contactpersoon</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Sla_contact_op</targetReference>
+            </connector>
+            <label>contactpersoon is gevonden</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>controleren_of_flow_binnenkomt_via_Email_To_Case</name>
+        <label>controleren of flow binnenkomt via Email To Case</label>
+        <locationX>174</locationX>
+        <locationY>34</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Komt_via_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Origin</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>E-mailadres</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Email_aan_variable_koppelen</targetReference>
+            </connector>
+            <label>Komt via Email</label>
+        </rules>
+    </decisions>
+    <interviewLabel>Update Case {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Case</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Ophalen_huidig_contactpersoon</name>
+        <label>Ophalen huidig contactpersoon</label>
+        <locationX>524</locationX>
+        <locationY>31</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Contactpersoon_gevonden</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Email</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>var_Email</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>43</locationX>
+        <locationY>32</locationY>
+        <connector>
+            <targetReference>controleren_of_flow_binnenkomt_via_Email_To_Case</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>Huidigcontactpersoon</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Contact</objectType>
+    </variables>
+    <variables>
+        <name>var_Email</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,61 @@
+<template>
+    <template lwc:if={loading}>
+        <div style="height:6rem;position:relative">
+            <lightning-spinner variant="brand" size="large"></lightning-spinner>
+        </div>
+    </template>
+    <template lwc:else>
+        <div class="slds-page-header slds-page-header_joined slds-shrink-none test-headerRegion slds-is-relative">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_2-of-12 slds-media slds-media--center slds-has-flexi-truncate">
+                    <div class="slds-media slds-no-space slds-grow">
+                        <span class="record-avatar-container slds-avatar slds-avatar_small icon slds-m-right_small">
+                            <lightning-icon icon-name={iconName}></lightning-icon>
+                        </span>
+                        <div class="slds-media__body slds-align-middle">
+                            <div class="slds-card__header-title">
+                                <h2 class="slds-card__header-title">
+                                    <div class="slds-card__header-link baseCard__header-title-container">
+                                        <span class="slds-truncate slds-m-right_xx-small" title={title}>
+                                            {placement.professionalName}
+                                        </span>
+                                    </div>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_2-of-12 slds-grid slds-grid_vertical">
+                    <div class="slds-col"><b>{labels.startDate}</b></div>
+                    <div class="slds-col">
+                        <lightning-formatted-date-time 
+                            value={placement.startDate} 
+                            month="numeric" 
+                            day="2-digit" 
+                            year="numeric">
+                        </lightning-formatted-date-time>
+                    </div>
+                </div>
+                <div class="slds-col size_2-of-12 slds-grid slds-grid_vertical">
+                    <div class="slds-col"><b>{labels.expectedEndDate}</b></div>
+                    <div class="slds-col">
+                        <lightning-formatted-date-time 
+                            value={placement.expectedEndDate}
+                            month="numeric" 
+                            day="2-digit" 
+                            year="numeric">
+                        </lightning-formatted-date-time>
+                    </div>
+                </div>
+                <div class="slds-col size_2-of-12 slds-grid slds-grid_vertical">
+                    <div class="slds-col"><b>{labels.customer}</b></div>
+                    <div class="slds-col">{placement.customerName}</div>
+                </div>
+                <div class="slds-col size_2-of-12 slds-grid slds-grid_vertical">
+                    <div class="slds-col"><b>{labels.vendor}</b></div>
+                    <div class="slds-col">{placement.vendorName}</div>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,14 @@
+<template>
+    <c-custom-form 
+        lwc:ref="customForm"
+        layout-name={layoutName}
+        mode="create"
+        view-mode={viewMode}
+        save-mode={saveMode}
+        show-save-button={showSaveButton}
+        show-cancel-button={showCancelButton}
+        record-id={recordId}
+        load-default-values={loadDefaultValues}
+        onmutationrequestcreated={handleMutationRequestCreated}
+    ></c-custom-form>
+</template>

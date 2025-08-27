@@ -1,0 +1,186 @@
+<template>
+    <!-- <lightning-card title="Contract History" icon-name="standard:contract">
+        <div class="slds-p-around_medium"> -->
+
+            <template for:each={sortedContractChains} for:item="chain">
+                <div key={chain.originalId} class="contract-chain">
+                    <!-- Most recent contract -->
+                    <lightning-card onclick={navigateToRecord} data-id={chain.latestAgreement.Id}>
+                        <div class="slds-p-around_medium">
+                            <div class="slds-grid slds-grid_align-spread">
+                                <div class="slds-col">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <lightning-icon 
+                                            icon-name={chain.chainStatus.icon}
+                                            variant={chain.chainStatus.variant}
+                                            size="small"
+                                            title={chain.chainStatus.title}
+                                            class="slds-m-right_small">
+                                        </lightning-icon>
+                                        <div>
+                                            <div class="slds-text-heading_small">
+                                                {chain.latestAgreement.formattedType} • {chain.latestAgreement.Name}
+                                                <span class="slds-badge slds-badge_lightest slds-m-left_small">{chain.latestAgreement.Status__c}</span>
+                                            </div>
+                                            <div class="slds-text-body_small">
+                                                Created: {chain.latestAgreement.formattedCreatedDate}
+                                            </div>
+                                            <div class="slds-text-body_small">
+                                                {chain.latestAgreement.formattedStartDate} - {chain.latestAgreement.formattedEndDate}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-no-flex slds-text-align_right">
+                                    <template if:true={chain.showRenewButton}>
+                                        <lightning-button-icon
+                                            icon-name="utility:add"
+                                            alternative-text="Renew"
+                                            title="Renew"
+                                            onclick={handleRenewClick}
+                                            data-id={chain.latestAgreement.Id}
+                                            variant="brand"
+                                            class="slds-m-right_small">
+                                        </lightning-button-icon>
+                                    </template>
+                                    <template if:true={chain.hasChildren}>
+                                        <lightning-button-icon
+                                            icon-name={chain.chevronIconName}
+                                            alternative-text="Show History"
+                                            title="Show History"
+                                            onclick={toggleChain}
+                                            data-chain-id={chain.originalId}
+                                            class={chain.chevronClass}>
+                                        </lightning-button-icon>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </lightning-card>
+
+                    <!-- Contract History -->
+                    <template if:true={chain.isExpanded}>
+                        <div>
+                            <template for:each={chain.agreements} for:item="agreement" for:index="index">
+                                <template if:false={agreement.isLatest}>
+                                    <lightning-card key={agreement.Id} onclick={navigateToRecord} data-id={agreement.Id}>
+                                        <div class="slds-p-around_medium">
+                                            <div class="slds-grid slds-grid_align-spread">
+                                                <div class="slds-col">
+                                                    <div class="slds-text-body_regular">
+                                                        {agreement.formattedType} • {agreement.Name}
+                                                        <span class="slds-badge slds-badge_lightest slds-m-left_small">{agreement.Status__c}</span>
+                                                    </div>
+                                                    <div class="slds-text-body_small slds-text-color_weak">
+                                                        Created: {agreement.formattedCreatedDate}
+                                                    </div>
+                                                    <div class="slds-text-body_small slds-text-color_weak">
+                                                        {agreement.formattedStartDate} - {agreement.formattedEndDate}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </lightning-card>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <div class="slds-grid">
+                <div class="slds-col">
+                    <lightning-button 
+                        label="Generate new agreements" 
+                        onclick={handleGenerateClick}
+                        class="slds-button_stretch"
+                        variant="brand"
+                        icon-name="utility:add">
+                    </lightning-button>
+                </div>
+            </div>
+        <!-- </div>
+    </lightning-card> -->
+
+    <template if:true={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container">
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title slds-hyphenate">{modalData.title}</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            title="Close" 
+                            onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={modalData.loading}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </template>
+                    <template if:false={modalData.loading}>
+                        <lightning-record-edit-form
+                            object-api-name="Agreement__c"
+                            onchange={handleChange}
+                            lwc:ref="renewalForm">
+                            <lightning-input-field 
+                                field-name="Start_date__c" 
+                                value={modalData.agreement.Start_date__c} 
+                                readonly>
+                            </lightning-input-field>
+                            <lightning-input-field 
+                                field-name="End_date__c" 
+                                required>
+                            </lightning-input-field>
+                            <lightning-input-field 
+                                field-name="Hours_specification__c" 
+                                value={modalData.agreement.Hours_specification__c} 
+                                required>
+                            </lightning-input-field>
+                            <template if:true={modalData.agreement.showMinMaxHours}>
+                                <lightning-input-field 
+                                    field-name="Min_hours__c" 
+                                    value={modalData.agreement.Min_hours__c} 
+                                    required>
+                                </lightning-input-field>
+                                <lightning-input-field 
+                                    field-name="Max_hours__c" 
+                                    value={modalData.agreement.Max_hours__c} 
+                                    required>
+                                </lightning-input-field>
+                            </template>
+                            <template if:true={modalData.agreement.showHours}>
+                                <lightning-input-field 
+                                    field-name="Hours__c" 
+                                    value={modalData.agreement.Hours__c} 
+                                    required>
+                                </lightning-input-field>
+                            </template>
+                            <lightning-input-field 
+                                field-name="Rate__c" 
+                                value={modalData.agreement.Rate_before_offsets__c} 
+                                required>
+                            </lightning-input-field>
+                            <lightning-input-field
+                                lwc:if={modalData.agreement.showHeroPremiumFee}
+                                field-name="Hero_premium_fee__c"
+                                value={modalData.agreement.Hero_premium_fee__c}
+                                required>
+                            </lightning-input-field>
+                        </lightning-record-edit-form>
+                    </template>
+                </div>
+                
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeModal}>Close</button>
+                    <button class="slds-button slds-button_brand" onclick={handleRenew}>Renew</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

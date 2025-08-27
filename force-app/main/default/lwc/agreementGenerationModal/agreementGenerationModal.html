@@ -1,0 +1,42 @@
+<template>
+    <lightning-modal-header label={modalHeader}></lightning-modal-header>
+    <lightning-modal-body>
+        <template lwc:if={loading}>
+            <lightning-spinner variant="brand" size="large"></lightning-spinner>
+        </template>
+        <lightning-dual-listbox
+            class="slds-m-top_medium"
+            name="contractType"
+            label="Select Contract Types"
+            source-label="Available"
+            selected-label="Selected"
+            options={availableOptions}
+            value={selectedOptions}
+            onchange={handleListboxChange}>
+        </lightning-dual-listbox>
+
+        <!-- 4 Party Fields Section -->
+        <template if:true={show4PartyFields}>
+            <div class="slds-box slds-m-top_medium slds-theme_shade">
+                <div class="slds-text-heading_small slds-m-bottom_medium">4 Party Agreement Details</div>
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+                </template>
+                <lightning-record-edit-form object-api-name="Agreement__c">
+                    <lightning-input-field field-name="Third_party_signatory__c" data-field-name="thirdPartySignatoryId" onchange={handleFieldChange} required></lightning-input-field>
+                    <lightning-input-field field-name="Third_party_agreement_approver__c" data-field-name="thirdPartyApproverId" onchange={handleFieldChange} required></lightning-input-field>
+                    <lightning-input-field field-name="Third_party__c" data-field-name="thirdPartyId" onchange={handleFieldChange} required></lightning-input-field>
+                </lightning-record-edit-form>
+            </div>
+        </template>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div>
+            <lightning-button variant="brand" label={labels.generateAgreements} onclick={handleGenerateNewAgreements} disabled={isNewGenerateDisabled}></lightning-button>
+            <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading" size="small" variant="brand"></lightning-spinner>
+            </template>
+        </div>
+    </lightning-modal-footer>
+</template>

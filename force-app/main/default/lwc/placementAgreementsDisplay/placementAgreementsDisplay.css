@@ -1,0 +1,280 @@
+.tab-override .slds-tabs_scoped__link:focus, .slds-tabs--scoped__link:focus {
+    outline: none;
+    outline-offset: unset;
+}
+
+.agreements-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1rem 0 0.75rem 0; /* Remove left padding */
+    max-width: 600px;
+    margin: 0 auto; /* Center the grid */
+}
+
+.agreement-card {
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.agreement-card:hover {
+    transform: translateY(-2px);
+}
+
+.clickable-card {
+    height: 100%;
+    background: #f8f9fb;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    outline: 1px solid #e2e5e9;
+}
+
+.clickable-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-color: #c9ccd1;
+}
+
+.clickable-card .slds-card__header {
+    padding: 0.75rem;
+    margin: 0;
+    border-bottom: 1px solid #e2e5e9;
+}
+
+.card-body {
+    padding: 0.75rem;
+}
+
+.slds-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 15rem;
+    background-color: #f3f2f2;
+    color: #514f4d;
+    text-transform: uppercase;
+    letter-spacing: 0.025rem;
+}
+
+.slds-text-heading_small {
+    font-size: 0.875rem;
+}
+
+.slds-text-title {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-bottom: 0.25rem;
+}
+
+.slds-text-body_regular {
+    font-size: 0.8125rem;
+    color: #080707;
+}
+
+/* Remove extra spacing in card body */
+.slds-card__body_inner {
+    padding: 0;
+}
+
+/* Tab animation styles */
+.tab-content-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    min-height: 200px; /* Ensure minimum height for animation */
+}
+
+.slide-in-right {
+    animation: slideInRight 0.3s ease-out forwards;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.3s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Fix for tab styling */
+.slds-card {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.slds-card__body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Fix for tabset styling */
+:host {
+    display: block;
+    background: white;
+    border-radius: 0.25rem;
+}
+
+/* Update the button-container class */
+.button-container {
+    margin-right: 0;
+    padding-right: 0.75rem;
+}
+
+/* Remove any padding from the header */
+.slds-card__header {
+    padding: 0.75rem;
+}
+
+/* Remove all focus outlines from tabs */
+.slds-tabs_scoped__nav,
+.slds-tabs_scoped__item,
+.slds-tabs_scoped__link,
+.slds-tabs_scoped__content,
+lightning-tab,
+.slds-tabs_scoped__link:focus,
+.slds-tabs_scoped__link:active,
+.slds-tabs_scoped__item.slds-is-active .slds-tabs_scoped__link,
+.slds-tabs_scoped__item:hover .slds-tabs_scoped__link,
+.slds-tabs_scoped__item .slds-tabs_scoped__link:focus,
+[lightning-tab_tab],
+[lightning-tab_tab]:focus,
+[lightning-tab_tab]:active {
+    outline: none !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    border-color: #d8dde6 !important;
+}
+
+/* Remove webkit focus ring as well */
+*:focus {
+    outline: none !important;
+}
+
+/* Add this to your CSS */
+.agreement-badge {
+    background-color: #f3f2f2;
+    color: #444444;
+    border: 1px solid #dddbda;
+    font-weight: 400;
+    margin-left: auto;
+    align-self: center;
+}
+
+/* Update clickable-card class */
+.clickable-card .slds-card__header {
+    padding: 0.75rem;
+    margin: 0;
+    border-bottom: 1px solid #e2e5e9;
+}
+
+/* Add new class for the header container */
+.slds-card__header .slds-media__body {
+    width: 100%;
+}
+
+.slds-card__header h3.slds-grid {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Update the show more button class */
+.show-more-button {
+    text-align: center;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.show-more-button button {
+    padding: 0.5rem 1rem;
+}
+
+.info {
+    color: #0070d2;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #f3f2f2;
+}
+
+.warning {
+    color: #ffb75d;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #fff3e0;
+}
+
+.error {
+    color: #c23934;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #fde7e7;
+}
+
+.success {
+    color: #04844b;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #eef7e9;
+}
+
+.history-item {
+    margin-left: 2rem;
+    border-left: 2px solid #d8dde6;
+    padding-left: 1rem;
+    margin-top: 0.5rem;
+}
+
+.history-item:last-child {
+    margin-bottom: 0;
+}
+
+.slds-is-selected {
+    transform: rotate(90deg);
+}
+
+.clickable {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.clickable:hover {
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.clickable:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.contract-chain {
+    margin-bottom: 0.5rem;
+}
+
+.contract-chain > lightning-card + div {
+    margin-left: 2rem;
+    border-left: 2px solid #d8dde6;
+    padding-left: 1rem;
+    margin-top: 0.25rem;
+}

@@ -1,0 +1,55 @@
+<template>
+	<template lwc:if={standardTravelExpenses}>
+		<h3>{labels.travelComp}</h3>
+
+		<div class="slds-grid">
+			<div class="slds-col slds-size_4-of-6">
+				<p>{labels.numDays}:</p>
+			</div>
+
+			<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+				<p><lightning-formatted-number maximum-fraction-digits="0" value={standardTravelExpenses.numDays}></lightning-formatted-number></p>
+			</div>
+		</div>
+
+		<div class="slds-grid">
+			<div class="slds-col slds-size_4-of-6">
+				<p>{labels.kmPerDay}:</p>
+			</div>
+
+			<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+				<p><lightning-formatted-number maximum-fraction-digits="2" value={standardTravelExpenses.kilometersPerDay}></lightning-formatted-number></p>
+			</div>
+		</div>
+
+		<div class="slds-grid">
+			<div class="slds-col slds-size_4-of-6">
+				<p>{labels.totalKms}:</p>
+			</div>
+
+			<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+				<p><lightning-formatted-number maximum-fraction-digits="2" value={standardTravelExpenses.totalKilometers}></lightning-formatted-number></p>
+			</div>
+		</div>
+
+		<div class="slds-grid">
+			<div class="slds-col slds-size_4-of-6">
+				<p>{labels.compensationKm}:</p>
+			</div>
+
+			<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+				<p><lightning-formatted-number format-style="currency" currency-code="EUR" currency-display-as="symbol" value={standardTravelExpenses.compensationPerKilometer}></lightning-formatted-number></p>
+			</div>
+		</div>
+
+		<div class="slds-grid">
+			<div class="slds-col slds-size_4-of-6">
+				<p><strong>{labels.total}:</strong></p>
+			</div>
+
+			<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+				<p><strong><lightning-formatted-number format-style="currency" currency-code="EUR" currency-display-as="symbol" value={standardTravelExpenses.totalCompensation}></lightning-formatted-number></strong></p>
+			</div>
+		</div>
+	</template>
+</template>

@@ -1,0 +1,140 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<template>
+    <lightning-card title={title}>
+        <div class="slds-p-left_medium slds-p-bottom_medium slds-p-right_medium">
+            <template if:true={salesgesprekPage}>
+                <c-lookup onsearch={handleSearch} label="Gesprek met #1" 
+                placeholder="Zoek contacten..." 
+                onselectionchange={handleLookupSelectionChangeFirstContact}
+                selection={firstSelected}
+                >
+                </c-lookup>
+                <c-lookup onsearch={handleSearch} label="Gesprek met #2" 
+                placeholder="Zoek contacten..." 
+                onselectionchange={handleLookupSelectionChangeSecondContact}
+                selection={secondSelected}
+                >
+                </c-lookup>
+                <c-lookup onsearch={handleSearch} label="Gesprek met #3" 
+                placeholder="Zoek contacten..." 
+                onselectionchange={handleLookupSelectionChangeThirdContact}
+                selection={thirdSelected}
+                >
+                </c-lookup>
+                <div class="slds-p-top_medium slds-border_top slds-p-bottom_small">
+                    <div lwc:dom="manual" class="assistingTextBereiken">
+                    </div>
+                </div>
+                <lightning-input-rich-text label="Wat wil je dit gesprek bereiken?" class="slds-p-bottom_small slds-border_bottom slds-p-top_xx-small" id="bereiken" onchange={handleBereikenChange} value={bereiken} formats="font, bold, italic, underline, strike,
+                list, indent, align, link, image, clean, code, code-block, background, header">     </lightning-input-rich-text>
+                <template if:true={bereikenError}>
+                    <div class="slds-p-top_x-small slds-text-color_error">
+                        Zorg ervoor dat alle velden ingevuld zijn.
+                    </div>
+                </template>
+
+                <div class="slds-p-top_medium slds-p-bottom_small">
+                    <div lwc:dom="manual" class="assistingTextProbleemDefinitie">
+                    </div>
+                </div>
+
+                <lightning-input-rich-text label="Wat zijn de Critical business issues" class="slds-p-bottom_small slds-border_bottom slds-p-top_xx-small" id="probleemDefinitie" onchange={handleProbleemDefinitieChange} value={probleemDefinitie} formats="font, bold, italic, underline, strike,
+                list, indent, align, link, image, clean, code, code-block, background, header">     </lightning-input-rich-text>
+                <template if:true={probleemDefinitieError}>
+                    <div class="slds-p-top_x-small slds-text-color_error">
+                        Zorg ervoor dat alle velden ingevuld zijn.
+                    </div>
+                </template>
+                
+                <div class="slds-p-top_medium  slds-p-bottom_small">
+                    <div lwc:dom="manual" class="assistingTextWITY">
+                    </div>
+                </div>
+                <div class="slds-p-top_small slds-p-bottom_small">
+                    <lightning-button variant="brand" label="Start nieuwe WITY" onclick={handleNieuweWity} class=""></lightning-button>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters slds-p-bottom_small">
+                    <template if:true={witys}>
+                        <template for:each={witys} for:item="wity">
+                            <div class="slds-col slds-p-around_small slds-size_4-of-12" key={wity.id} >
+                                <b>{wity.name}</b>
+                                <ol class="slds-list_ordered">
+                                    <li>{wity.first}</li>
+                                    <li>{wity.second}</li>
+                                    <li>{wity.third}</li>
+                                    <li>{wity.fourth}</li>
+                                    <li>{wity.fifth}</li>
+                                </ol>
+                            </div>
+                        </template>
+                    </template>
+                </div> 
+                <lightning-input-rich-text label="WITY Notities" class="slds-p-bottom_small slds-border_bottom slds-p-top_xx-small" id="wityNotes" onchange={handleWityNotesChange} value={wityNotes} formats="font, bold, italic, underline, strike,
+                list, indent, align, link, image, clean, code, code-block, background, header">     </lightning-input-rich-text>
+
+                <div class="slds-p-top_x-small">
+                    <div lwc:dom="manual" class="assistingTextDecisionMakingUnit">
+                    </div>
+                </div>
+                
+                <lightning-input-rich-text label="Wie zijn de beslissers" class="slds-p-top_xx-small" id="decisionMakingUnit" onchange={handleDecisionMakingUnitChange} value={decisionMakingUnit} formats="font, bold, italic, underline, strike,
+                list, indent, align, link, image, clean, code, code-block, background, header">     </lightning-input-rich-text>
+                <template if:true={decisionMakingUnitError}>
+                    <div class="slds-p-top_x-small slds-text-color_error">
+                        Zorg ervoor dat alle velden ingevuld zijn.
+                    </div>
+                </template>
+
+                <div class="slds-p-top_medium slds-border_top slds-p-bottom_small">
+                    <div class="slds-text-heading_small"><b>Notities</b>
+                    </div><br>
+                </div>
+                <lightning-input-rich-text label="Notities" class="slds-p-bottom_small slds-border_bottom slds-p-top_xx-small" id="notitie" onchange={handleNotitieChange} value={notitie} formats="font, bold, italic, underline, strike,
+                list, indent, align, link, image, clean, code, code-block, background, header">     </lightning-input-rich-text>
+
+                
+                <div class="slds-grid slds-grid_align-center">
+                    <div class="slds-col slds-p-top_small">
+                        <lightning-button variant="brand" label="Opslaan" onclick={handleSaveGesprek} class=""></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={newWityPage}>
+                <lightning-input class="validateWity slds-p-top_xx-small slds-p-bottom_x-small" value={wityInvuller} type="text" onchange={handleWityInvullerChange} label="Naam" required="true"></lightning-input>
+                <div class="slds-grid slds-wrap slds-gutters slds-grid_align-spread">
+                    <template if:true={mapData}>
+                        <template for:each={mapData} for:item="item">
+                            <div class="slds-col slds-grid slds-grid_align-space slds-size_4-of-12" key={item.id} >
+                                <lightning-radio-group class = "slds-col" 
+                                name={item.key}
+                                label={item.key}
+                                options={options}
+                                value={item.value}
+                                type="button"
+                                id={item.id}
+                                onchange={handleChange}>
+                            </lightning-radio-group>
+                            </div>
+                        </template>
+                    </template>
+                </div> 
+                <div class="slds-grid slds-grid_align-center slds-wrap">
+                    <template if:true={showError}>
+                        <div class="slds-col slds-size_12-of-12 slds-p-top_x-small slds-text-align_center slds-text-color_error">
+                            Nog geen 5 geselecteerd. Selecteer 5 waardes.
+                        </div>
+                    </template>
+                    <div class="slds-col slds-p-right_small slds-p-top_small">
+                        <lightning-button variant="brand-outline" label="Terug" onclick={handleVorigeWity} class=""></lightning-button>
+                    </div>
+                    <div class="slds-col slds-p-top_small">
+                        <lightning-button variant="brand" label="Opslaan" onclick={handleSaveWITY} class=""></lightning-button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

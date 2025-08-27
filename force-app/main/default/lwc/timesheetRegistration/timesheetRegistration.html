@@ -1,0 +1,346 @@
+<template>
+	<div class="tile">
+		<div class="tile-body">
+			<lightning-combobox
+				label={labels.selectPlacement}
+				value={placementId}
+				options={placementOptions}
+				onchange={handlePlacementChange}
+				class="slds-m-bottom_medium"
+			></lightning-combobox>
+
+			<template lwc:if={selectedPlacementId}>
+				<h2 class="slds-text-heading_large slds-m-bottom_small">{placementName} details</h2>
+				
+				<div class="slds-grid slds-gutters slds-wrap">
+					<div class="slds-col slds-size_1-of-4">
+						<p class="field-title" title={labels.startDate}>{labels.startDate}</p>
+						<p><strong>{placementStartDate}</strong></p>
+					</div>
+
+					<div class="slds-col slds-size_1-of-4">
+						<p class="field-title" title={labels.expectedEndDate}>{labels.expectedEndDate}</p>
+						<p><strong>{placementExpectedEndDate}</strong></p>
+					</div>
+
+					<div class="slds-col slds-size_1-of-4">
+						<p class="field-title" title={labels.endDate}>{labels.endDate}</p>
+						<p><strong>{placementEndDate}</strong></p>
+					</div>
+
+					<div class="slds-col slds-size_1-of-4">
+						<p class="field-title" title={labels.status}>{labels.status}</p>
+						<p><strong>{placementStatus}</strong></p>
+					</div>
+				</div>
+			</template>
+		</div>
+	</div>
+
+	<div class="slds-grid slds-gutters slds-wrap slds-m-top_medium">
+		<div class="slds-col slds-size_3-of-4">
+			<div lwc:if={showUnsavedChanges} class="unsaved-changes-warning">{labels.unsavedChanges}</div>
+	
+			<div class="tile">
+				<div class="tile-body registration-tile-header">
+					<div class="tabs-container">
+						<div lwc:if={showTabs} class="slds-tabs_default">
+							<ul class="slds-tabs_default__nav" role="tablist">
+								<template for:each={tabs} for:item="tab">
+									<li key={tab.label} class={tab.class} title={tab.label} role="presentation">
+										<a class="slds-tabs_default__link" role="tab" tabindex={tab.index} aria-selected={tab.selected} onclick={handleTabClick} data-tab-label={tab.label}>
+											<lightning-icon icon-name={tab.icon} size="x-small" alternative-text={tab.label}></lightning-icon>
+											&nbsp; {tab.label}
+										</a>
+									</li>
+								</template>
+							</ul>
+						</div>
+					</div>
+
+					<div class="month-week">
+						{weekMonth}
+					</div>
+
+					<div class="date-picker-container">
+						<div class="date-picker-container">
+							<lightning-button-group>
+								<lightning-button-icon
+									icon-name="utility:chevronleft"
+									alternative-text={labels.previousWeek}
+									onclick={handlePreviousWeek}
+									disabled={actionsDisabled}
+								></lightning-button-icon>
+
+								<lightning-button label={labels.today} onclick={handleToday} disabled={actionsDisabled}></lightning-button>
+
+								<lightning-button-icon
+									icon-name="utility:chevronright"
+									alternative-text={labels.nextWeek}
+									onclick={handleNextWeek}
+									disabled={actionsDisabled}
+								></lightning-button-icon>
+
+								<lightning-button-icon
+									icon-name="utility:weeklyview"
+									alternative-text={labels.selectDate}
+									onclick={toggleDatePicker}
+									class="date-selector-icon"
+									disabled={actionsDisabled}
+								></lightning-button-icon>
+							</lightning-button-group>
+
+							<input id="date-selector" type="date" class="date-selector" min={placementStartDateRaw} max={placementExpectedEndDateRaw} onchange={handleDateSelected}>
+						</div>
+					</div>
+				</div>
+
+				<!-- <lightning-spinner lwc:if={loading} variant="brand" size="large" label="Loading..."></lightning-spinner> -->
+			</div>
+
+			<div class="tile">
+				<!-- <lightning-spinner lwc:if={loading} variant="brand" size="large" label="Loading..."></lightning-spinner> -->
+
+				<div class="tile-body">
+					<template lwc:if={commuteView}>
+						<div class="slds-grid slds-gutters slds-wrap">
+							<div class="slds-col slds-size_1-of-3"></div>
+
+							<div class="slds-col slds-size_2-of-3">
+								<div class="slds-grid slds-gutters slds-wrap">
+									<template for:each={entryWeek} for:item="day">
+										<div key={day.date} class={day.class} data-day={day.date}>
+											<span>
+												{day.formatted}
+												<!-- <i class="fa-solid fa-arrow-up-right-from-square daymodal-icon"></i> -->
+											</span>
+										</div>
+									</template>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-grid slds-gutters slds-wrap">
+							<div class="slds-col slds-size_1-of-3">
+								<p>{labels.commutes}</p>
+							</div>
+
+							<div class="slds-col slds-size_2-of-3">
+								<div class="slds-grid slds-gutters slds-wrap">
+									<template for:each={commutes} for:item="commute">
+										<div key={commute.uuid} class="slds-col slds-size_1-of-7 slds-p-around_xx-small">
+											<lightning-input
+												lwc:if={commute.render}
+												type="toggle" 
+												label={commute.dayLabel}
+												checked={commute.value}
+												data-day={commute.Date__c}
+												onchange={handleCommuteToggle}
+												variant="label-hidden"
+												message-toggle-active=""
+												message-toggle-inactive=""
+												disabled={inputsDisabled}
+											></lightning-input>
+										</div>
+									</template>
+								</div>
+							</div>
+						</div>
+					</template>
+
+					<template lwc:else>
+						<template lwc:if={timesheetsFound}>
+							<template lwc:if={entriesFound}>
+								<div class="slds-m-bottom_medium">
+									<div class="slds-grid slds-gutters slds-wrap">
+										<div class="slds-col slds-size_1-of-3">
+											<div class="slds-grid slds-gutters slds-wrap">
+												<div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+													<span lwc:if={costCenterEnabled}>{labels.costCenter}</span>
+												</div>
+
+												<div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+													<span>{labels.rate}</span>
+												</div>
+											</div>
+										</div>
+
+										<div class={headerSpacerClass}>
+											<div class="slds-grid slds-gutters slds-wrap">
+												<template for:each={entryWeek} for:item="day">
+													<div key={day.date} class={day.class} data-day={day.date}>
+														<span>
+															{day.formatted}
+															<!-- <i class="fa-solid fa-arrow-up-right-from-square daymodal-icon"></i> -->
+														</span>
+													</div>
+												</template>
+											</div>
+										</div>
+									</div>
+
+									<template for:each={rows} for:item="row">
+										<c-timesheet-registration-row 
+											key={row.id}
+											week-days={entryWeek}
+											cost-center-options={costCenterOptions}
+											rate-percentage-options={ratePercentageOptions}
+											row-data={row}
+											cost-center-enabled={costCenterEnabled}
+											oninputchange={handleInputChange}
+											onremoverow={handleRemoveRow}
+											disabled={inputsDisabled}
+										></c-timesheet-registration-row>
+									</template>
+								</div>
+							</template>
+								
+							<template lwc:else>
+								<p>{labels.noEntriesFound}</p>
+							</template>
+						</template>
+
+						<template lwc:else>
+							<p>
+								{labels.noTimesheetsFound}
+								<template lwc:if={showTimesheetSwitch}> {labels.onTheRightSideYouCanSwitchPeriods}</template>
+							</p>
+						</template>
+
+						<template lwc:if={loading}></template>
+						<template lwc:else>
+							<template lwc:if={showAddNewRowButton}>
+								<div class="slds-grid slds-gutters slds-wrap slds-m-top_medium">
+									<div class="slds-col slds-size_1-of-3">
+										<div class="slds-grid slds-gutters slds-wrap">
+											<div class="slds-col slds-text-align_right">
+												<lightning-button label={labels.addNew} title={labels.addNew} icon-name="utility:add" onclick={handleAddRow} disabled={disableAddNewRow}></lightning-button>
+											</div>
+										</div>
+									</div>
+
+									<div class="slds-col slds-size_2-of-3"></div>
+								</div>
+							</template>
+						</template>
+					</template>
+				</div>
+
+				<template lwc:if={loading}></template>
+				<div lwc:else class="tile-footer">
+					<div>
+						<lightning-button
+							lwc:if={showSaveButton}
+							label={labels.save}
+							title={labels.save}
+							icon-name="utility:save"
+							onclick={handleSave}
+							disabled={disableSave}
+							class="slds-m-left_small"
+						></lightning-button>
+					</div>
+				</div>
+			</div>
+
+			<c-flow-modal
+				lwc:if={recallModalOpen}
+				flow-api-name={recallFlowApiName} 
+				flow-input-variables={flowInputVariables}
+				finish-behavior="NONE"
+				onstatuschange={handleRecallFinish}
+				onclose={handleRecallFlowModalClose}
+			></c-flow-modal>
+			
+			<c-flow-modal
+				lwc:if={expenseModalOpen}
+				flow-api-name={expenseFlowApiName} 
+				flow-input-variables={flowInputVariables}
+				finish-behavior="NONE"
+				onstatuschange={handleExpenseFinish}
+				onclose={handleExpenseFlowModalClose}
+			></c-flow-modal>
+
+			<!-- <c-timesheet-day-overview 
+				is-modal="true" 
+				onclose={handleDayClose}
+				oneditregistration={handleEditRegistration}
+				onaddregistration={handleAddRegistration}
+				onsave={handleDaySave}>
+			</c-timesheet-day-overview>
+
+			<c-timesheet-registration-edit-modal
+				onclose={handleEditModalClose}
+				onsave={handleEditModalSave}>
+			</c-timesheet-registration-edit-modal> -->
+		</div>
+
+		<div class="slds-col slds-size_1-of-4">
+			<div lwc:if={showTimesheetInfoTile} class="tile timesheet-info-tile">
+				<div lwc:if={showTimesheetSwitch} class="tile-header slds-p-vertical_x-small period-switcher">
+					<lightning-button-icon
+						lwc:if={showTimesheetSwitchLeft}
+						icon-name="utility:chevronleft"
+						alternative-text={labels.getPreviousTimesheet}
+						onclick={handleSwitchTimesheet}
+						date-direction="left"
+						class={timesheetSwitchLeftClass}
+						disabled={actionsDisabled}
+					></lightning-button-icon>
+					
+					<span>{labels.switchTimesheet}</span>
+
+					<lightning-button-icon
+						lwc:if={showTimesheetSwitchRight}
+						icon-name="utility:chevronright"
+						alternative-text={labels.getNextTimesheet}
+						onclick={handleSwitchTimesheet}
+						date-direction="right"
+						class={timesheetSwitchRightClass}
+						disabled={actionsDisabled}
+					></lightning-button-icon>
+				</div>
+
+				<div class="tile-body">
+					<template lwc:if={timesheetsFound}>
+						<h3 class="slds-text-heading_medium slds-m-bottom_small">{labels.timesheetDetails}</h3>
+						<p>{labels.startDate}: <strong>{timesheetStartDate}</strong></p>
+						<p>{labels.endDate}: <strong>{timesheetEndDate}</strong></p>
+						<p>{labels.status}: <strong>{timesheetStatusTranslated}</strong></p>
+
+						<template lwc:if={timesheetRejected}>
+							<!-- <p class="slds-text-color_error"><strong>{labels.reasonRejection}:</strong> {timesheetRejectedReason}</p> -->
+						</template>
+					</template>
+					
+					<template lwc:else>
+						<p>{labels.noTimesheetsFound}</p>
+
+						<template lwc:if={showTimesheetSwitch}>
+
+						</template>
+					</template>
+				</div>
+			</div>
+
+			<div class="tile summary-tile">
+				<div class="tile-body">
+					<c-timesheet-summary
+						lwc:if={timesheetsFound}
+						loading={loading}
+						record-id={timesheetId}
+						show-submit={showSubmitButton}
+						show-recall={showRecallButton}
+						show-expenses={showExpenseButton}
+						onsubmitted={handleSubmit}
+						onrecalled={handleRecall}
+						onexpenses={handleExpense}
+					></c-timesheet-summary>
+
+					<template lwc:else>
+						<h2>{labels.noTimesheetsFoundNoSummary}</h2>
+					</template>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>

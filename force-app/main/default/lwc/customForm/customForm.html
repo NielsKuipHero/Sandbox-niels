@@ -1,0 +1,80 @@
+<template>
+    <template lwc:if={loaded}>
+        <template lwc:if={saving}>
+            <lightning-spinner variant="brand" size="small"></lightning-spinner>
+        </template>
+        <c-error-panel error={error}></c-error-panel>
+        <template lwc:if={isViewMode}>
+            <c-flexi-page-view-component
+                lwc:ref="viewForm"
+                object-name={objectName}
+                view-mode={viewMode}
+                record-id={recordId}
+                read-only={isReadOnly}
+                onswitchmode={handleSwitchMode}
+                visible-sections={visibleSections}
+                values-settable={valuesSettable}
+            ></c-flexi-page-view-component>
+        </template>
+        <template lwc:if={isMutationRequestViewMode}>
+            <c-flexi-page-view-component
+                lwc:ref="mutationViewForm"
+                object-name={objectName}
+                view-mode={viewMode}
+                record-id={mutationRelatedToRecordId}
+                read-only={isReadOnly}
+                onswitchmode={handleSwitchMode}
+                visible-sections={visibleSections}
+                values-settable={valuesSettable}
+            ></c-flexi-page-view-component>
+        </template>
+        <template lwc:if={isReviewMutationRequestViewMode}>
+            <c-flexi-page-mutation-request-review-view
+                lwc:ref="mutationRequestForm"
+                view-mode={viewMode}
+                visible-sections={visibleSections}
+            ></c-flexi-page-mutation-request-review-view>
+        </template>
+        <template lwc:if={isEditMode}>
+            <c-flexi-page-edit-component
+                lwc:ref="editForm"
+                visible-sections={visibleSections}
+                onfieldchange={handleFieldChange}
+                object-name={objectName}
+                record-id={recordId}
+                view-mode={viewMode}
+            ></c-flexi-page-edit-component>
+        </template>
+        <template lwc:if={isMutationRequestEditMode}>
+            <c-flexi-page-edit-component
+                lwc:ref="mutationEditForm"
+                visible-sections={visibleSections}
+                onfieldchange={handleFieldChange}
+                object-name={objectName}
+                record-id={mutationRelatedToRecordId}
+                view-mode={viewMode}
+            ></c-flexi-page-edit-component>
+        </template>
+        <template lwc:if={isCreateMode}>
+            <c-flexi-page-create-component
+                lwc:ref="createForm"
+                object-name={objectName}
+                visible-sections={visibleSections}
+                onfieldchange={handleFieldChange}
+                view-mode={viewMode}
+                mode={mode}
+            ></c-flexi-page-create-component>
+        </template>
+        <div class="slds-grid slds-grid_align-end slds-p-right_small slds-p-left_small" role="group">
+            <template lwc:if={UIShowCancelButton}>
+                <lightning-button disabled={saving} label={cancelLabel} onclick={handleCancelClick} class="slds-p-right_xx-small"></lightning-button>
+            </template>
+            <template lwc:if={UIShowSaveButton}>
+                <lightning-button disabled={saving} label={saveLabel} onclick={handleSaveClick} variant="brand" class="slds-p-right_xx-small"></lightning-button>
+            </template>
+        </div>
+    </template>
+    <template lwc:else>
+        <lightning-spinner variant="brand" size="small"></lightning-spinner>
+    </template>
+</template>

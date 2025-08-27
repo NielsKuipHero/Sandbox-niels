@@ -1,0 +1,134 @@
+@page {
+	size: A4;
+	margin: 20mm;
+
+	@top-left {
+		content: element(header);
+	}
+}
+
+/* @page:first {
+	@top-left {
+		content: element(headerFirstPage);
+	}
+} */
+
+/* .headerFirstPage {
+	display: block;
+	position: running(headerFirstPage);
+	margin-left: -20mm;
+} */
+
+.header {
+	display: block;
+	position: running(header);
+	margin-left: -20mm;
+}
+
+body {
+	font-size: 12px;
+}
+
+*{
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+h2 {
+	margin: 26px 0 8px;
+	font-size: 20px;
+	/* padding-top: 8px; */
+	/* border-top: 2px solid #dee2e6; */
+}
+
+.timesheet-export {
+	position: relative;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+table td {
+	word-break: break-all;
+}
+
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.table td {
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+.table .no-border td {
+	border-top: none;
+	border-bottom: none;
+}
+
+.data-table .table-header {
+	background-color: #073889;
+	color: #ffffff;
+	font-weight: bold;
+}
+
+.data-table .table-headerdef {
+	background-color: #4187cb;
+	color: #ffffff;
+	font-weight: bold;
+}
+
+.data-table .table-subheader {
+	background-color: #9ecae2;
+	/* color: #ffffff; */
+}
+
+.data-table .table-header th,
+.data-table .table-header td {
+	padding: 6px 8px;
+	/* border-right: 1px solid #fff; */
+}
+
+.data-table tr td {
+	font-size: 12px;
+	padding: 2px 8px;
+	/* border-right: 1px solid #073889; */
+}
+
+.data-table .subtotal {
+	background-color: #e9f4f8;
+	margin-top: 20px;
+	font-weight: bold;
+}
+
+.data-table .subtotal td {
+	border-top: 1px solid #073889;
+}
+
+.data-table .total {
+	background-color: #9ecae2;
+	font-weight: bold;
+}
+
+.data-table .total td {
+	border-top: 2px solid #073889;
+}
+
+/* .data-table .table-header th.border-right-none,
+.data-table .table-header td.border-right-none,
+.data-table tr td.border-right-none {
+	border-right: none;
+} */
+
+.data-table .table-header th.padding-left-none,
+.data-table .table-header td.padding-left-none,
+.data-table tr td.padding-left-none {
+	padding-left: 0px;
+}
+
+.align-right {
+	width: 1px;
+	text-align: right;
+}

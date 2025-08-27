@@ -1,0 +1,21 @@
+<template>
+    <div class="slds-page-header slds-page-header_joined slds-shrink-none slds-is-relative">
+        <div class="slds-grid slds-grid_align-spread">
+            <div class="slds-media slds-media_center">
+                <span class="slds-avatar slds-avatar_small slds-m-right_small">
+                    <lightning-icon icon-name={iconName}></lightning-icon>
+                </span>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title slds-truncate">{title}</h2>
+                </div>
+            </div>
+            <lightning-button 
+                variant="neutral"
+                onclick={handleButtonClick}
+                label={buttonLabel}
+                class="slds-m-left_small"
+                style="font-weight: normal; font-size: 0.8rem;"
+            ></lightning-button>
+        </div>
+    </div>
+</template>

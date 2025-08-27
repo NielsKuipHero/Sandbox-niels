@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Send email alert to recipients previously in Process: Placement - On Create except for contracts.</description>
+        <name>Mail_alert_staffing_placement_other</name>
+        <label>Mail alert staffing placement other</label>
+        <locationX>50</locationX>
+        <locationY>1247</locationY>
+        <actionName>cxsrec__Placement__c.Mailwarning_staffing_placement</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Set_placement_type_string_placement</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>cxsrec__Placement__c.Mailwarning_staffing_placement</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends email alert to all parties previously in Process Builder: Placement - On Create except for contracts (they get new mail)</description>
+        <name>Mail_alert_WS_placement_other</name>
+        <label>Mail alert WS placement other</label>
+        <locationX>314</locationX>
+        <locationY>1247</locationY>
+        <actionName>cxsrec__Placement__c.Mailwarning_W_S_placement</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Set_placement_type_string_W_S</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>cxsrec__Placement__c.Mailwarning_W_S_placement</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <description>Send email to contracts when a new placement is made so they can follow up.</description>
+        <name>Staffing_placement_contracts_mail</name>
+        <label>Staffing_placement_contracts_mail</label>
+        <locationX>314</locationX>
+        <locationY>1871</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <stringValue>contracts@hero.eu</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <elementReference>$User.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Nieuwe plaatsing!</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Mail_text_styled.CSS_headed_text</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>Set_placement_type_string_placement</name>
+        <label>Set_placement_type_string_staff</label>
+        <locationX>50</locationX>
+        <locationY>1355</locationY>
+        <assignmentItems>
+            <assignToReference>Placement_type_string</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>interim</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Str_from_end_date</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_placement_type_string_W_S</name>
+        <label>Set_placement_type_string_W_S</label>
+        <locationX>314</locationX>
+        <locationY>1355</locationY>
+        <assignmentItems>
+            <assignToReference>Placement_type_string</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>W&amp;S</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Str_from_end_date</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Checks whether a candidate is linked to placement</description>
+        <name>Has_linked_candidate</name>
+        <label>Has linked candidate</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Has_linked_inschrijving</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No candidate linked</defaultConnectorLabel>
+        <rules>
+            <name>Candidate_linked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.cxsrec__Candidate__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_last_placement_candidate</targetReference>
+            </connector>
+            <label>Candidate linked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether an inschrijving is linked to this placement.</description>
+        <name>Has_linked_inschrijving</name>
+        <label>Has linked inschrijving</label>
+        <locationX>578</locationX>
+        <locationY>731</locationY>
+        <defaultConnector>
+            <targetReference>Placing_type_gets_mailalert</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No inschrijving linked</defaultConnectorLabel>
+        <rules>
+            <name>Inschrijving_linked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Inschrijving__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Update_placement_on_inschrijving</targetReference>
+            </connector>
+            <label>Inschrijving  linked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Action depends on type of placement, is checked here.</description>
+        <name>Placement_type</name>
+        <label>Placement type</label>
+        <locationX>314</locationX>
+        <locationY>1139</locationY>
+        <defaultConnectorLabel>Other (we should never get here)</defaultConnectorLabel>
+        <rules>
+            <name>Staffing_placement</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Staffing_placement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mail_alert_staffing_placement_other</targetReference>
+            </connector>
+            <label>Staffing_placement</label>
+        </rules>
+        <rules>
+            <name>W_S_placement</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HERO_W_S_placement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Mail_alert_WS_placement_other</targetReference>
+            </connector>
+            <label>W&amp;S placement</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Determines whether an email needs to be sent based on placement type</description>
+        <name>Placing_type_gets_mailalert</name>
+        <label>Placing type gets mailalert</label>
+        <locationX>578</locationX>
+        <locationY>1031</locationY>
+        <defaultConnectorLabel>No alert</defaultConnectorLabel>
+        <rules>
+            <name>Email_alert</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Staffing_placement</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>HERO_W_S_placement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Placement_type</targetReference>
+            </connector>
+            <label>Email alert</label>
+        </rules>
+    </decisions>
+    <description>Notifies appropriate people and updates records when a new placement is created</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Conditional_info_supplier</name>
+        <dataType>String</dataType>
+        <expression>IF(  ISBLANK( {!$Record.HERO_Supplier_account_placement__c}), &quot;&quot;, {!Supplier_info_text})</expression>
+    </formulas>
+    <formulas>
+        <name>Conditional_info_type</name>
+        <dataType>String</dataType>
+        <expression>IF(  ISBLANK( {!$Record.HERO_Supplier_account_placement__c}), &quot;ZZP&apos;er&quot;, &quot;van leverancier&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Hold URL of newly created record</description>
+        <name>Record_url</name>
+        <dataType>String</dataType>
+        <expression>LEFT($Api.Partner_Server_URL_260, FIND(&apos;/services&apos;, $Api.Partner_Server_URL_260)) &amp; {!$Record.Id}</expression>
+    </formulas>
+    <formulas>
+        <description>Takes Date and returns string of format &quot;DD-MM-YYYY&quot;</description>
+        <name>Start_date_to_string</name>
+        <dataType>String</dataType>
+        <expression>TEXT(DAY({!$Record.HERO_Start_date_placement__c}))+&apos;-&apos;+TEXT(MONTH({!$Record.HERO_Start_date_placement__c}))+&apos;-&apos;+TEXT(YEAR({!$Record.HERO_Start_date_placement__c}))</expression>
+    </formulas>
+    <interviewLabel>Placement_created {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Placement_created</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Updates the last placement of related candidate to be this placement</description>
+        <name>Update_last_placement_candidate</name>
+        <label>Update last placement candidate</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>Has_linked_inschrijving</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Laatste_plaatsing__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.cxsrec__Candidate__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Updates the placement field on related inschrijvingen.</description>
+        <name>Update_placement_on_inschrijving</name>
+        <label>Update placement on inschrijving</label>
+        <locationX>446</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>Placing_type_gets_mailalert</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Placement__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Inschrijving__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Adds extra information from job to placement</description>
+        <name>Update_portal_information</name>
+        <label>Update portal information</label>
+        <locationX>578</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Has_linked_candidate</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>HERO_Extra_portal_information__c</field>
+            <value>
+                <elementReference>$Record.HERO_Job_placement__r.HERO_Extra_portal_information__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_portal_information</targetReference>
+        </connector>
+        <object>cxsrec__Placement__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <description>Mail with styling to prevent double spacing in Outlook</description>
+        <name>Mail_text_styled</name>
+        <label>Mail text styled</label>
+        <locationX>314</locationX>
+        <locationY>1763</locationY>
+        <connector>
+            <targetReference>Staffing_placement_contracts_mail</targetReference>
+        </connector>
+        <flowName>Add_CSS_mail_Outlook</flowName>
+        <inputAssignments>
+            <name>Email_text_to_style</name>
+            <value>
+                <elementReference>Staffing_placement_contracts</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>Str_from_end_date</name>
+        <label>Str_from_end_date</label>
+        <locationX>314</locationX>
+        <locationY>1547</locationY>
+        <connector>
+            <targetReference>Str_from_start_date</targetReference>
+        </connector>
+        <flowName>Date_to_string_convert</flowName>
+        <inputAssignments>
+            <name>Date_to_convert</name>
+            <value>
+                <elementReference>$Record.HERO_End_date_placement__c</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>End_date_string</assignToReference>
+            <name>Converted_date</name>
+        </outputAssignments>
+    </subflows>
+    <subflows>
+        <name>Str_from_start_date</name>
+        <label>Str_from_start_date</label>
+        <locationX>314</locationX>
+        <locationY>1655</locationY>
+        <connector>
+            <targetReference>Mail_text_styled</targetReference>
+        </connector>
+        <flowName>Date_to_string_convert</flowName>
+        <inputAssignments>
+            <name>Date_to_convert</name>
+            <value>
+                <elementReference>$Record.HERO_Start_date_placement__c</elementReference>
+            </value>
+        </inputAssignments>
+        <outputAssignments>
+            <assignToReference>Start_date_string</assignToReference>
+            <name>Converted_date</name>
+        </outputAssignments>
+    </subflows>
+    <textTemplates>
+        <description>Template for email sent to contracts when a new placement is created</description>
+        <name>Staffing_placement_contracts</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Beste collega,&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Er is een nieuwe {!Placement_type_string} plaatsing aangemaakt!&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;{!Record_url}&quot; rel=&quot;noopener noreferrer&quot; target=&quot;_blank&quot;&gt;Bekijk plaatsing&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Kandidaat: &lt;/strong&gt;{!$Record.cxsrec__Candidate__r.Name}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Type: &lt;/strong&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;{!$Record.Kandidaat_is__c}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Klant:&lt;/strong&gt; {!$Record.cxsrec__Account__r.Name} - {!$Record.cxsrec__Account__r.Parent.Name}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!Conditional_info_supplier}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Vacaturegegevens&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Vacaturenaam: {!$Record.HERO_Job_placement__r.HERO_Customer_Job_Name__c}&lt;/p&gt;&lt;p&gt;Werkzaamheden: {!$Record.HERO_Job_placement__r.cxsrec__Job_description__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Plaatsingsgegevens&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Inzet (uren per week): {!$Record.HERO_Hours_per_week_placement__c}&lt;/p&gt;&lt;p&gt;Uurtarief verhuur: €{!$Record.HERO_Billed_rate_per_hour_placement__c}&lt;/p&gt;&lt;p&gt;Uurtarief inhuur: €{!$Record.HERO_Hired_rate_per_hour_placement__c}&lt;/p&gt;&lt;p&gt;Startdatum: {!Start_date_string}&lt;/p&gt;&lt;p&gt;Einddatum: {!End_date_string}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Andere relevante details&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!$Record.HERO_Other_relevant_details_placement__c}&lt;/p&gt;&lt;p&gt;{!$Record.HERO_Hiring_details_account_placement__c}&lt;/p&gt;&lt;p&gt;{!$Record.HERO_Extra_portal_information__c}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Met vriendelijke groet,&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$User.FirstName} {!$User.LastName}&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Supplier_info_text</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;strong&gt;Leveranciersgegevens&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Naam: {!$Record.HERO_Supplier_account_placement__r.Name}&lt;/p&gt;&lt;p&gt;Contact bij leverancier: {!$Record.HERO_Supplier_contact_placement__r.FirstName} &lt;span style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;{!$Record.HERO_Supplier_contact_placement__r.LastName}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>End_date_string</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Contains type of placement as string to be shown in email</description>
+        <name>Placement_type_string</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>Start_date_string</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

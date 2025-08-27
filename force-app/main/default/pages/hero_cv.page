@@ -1,0 +1,407 @@
+<apex:page controller="cxsrec.cxsCV" applyHtmlTag="false" applyBodyTag="false" showHeader="false" renderAs="{!IF($CurrentPage.parameters.html=='true','','pdf')}" standardStylesheets="false">
+<head>
+    <style>
+/* General page content, size and margins */
+        @page {
+            size: A4;
+            margin: 0mm;
+            margin-top: 56mm;
+            margin-bottom: 27mm;
+            padding: 0mm;
+            @top-right { content: element(header); }
+            @bottom-left { content: element(footer); }            
+        }
+
+        body { 
+            font-family: sans-serif;
+            font-size:9.5pt;
+            max-width:168mm;
+            margin:0px;
+            padding:0px;
+        }
+
+/* Header and footer */
+        #header {
+            position: running(header);
+        }      
+        
+        #header_top {
+            border-top: 8px solid #114273;
+            margin-top: -3mm;
+        }  
+
+        #header img#headerImage { 
+            margin-left: 21mm;
+            margin-top: 5mm;
+            width: 56mm;
+        }
+
+        #footer {
+            position: running(footer);
+            text-align: left;
+            align: left;
+            color: #ffffff;
+            border: 0;
+            height: 70px;
+            width: 210mm;
+            margin-bottom: -5mm;
+        }
+
+        img#footerImage { 
+            width: 45mm;
+        }
+
+        #pageNum:after {
+            counter-increment: page;
+            content: counter(page) " von " counter(pages);
+            color:#ffffff;
+        }
+
+/* Page blocks */
+        div#content {
+            clear:both;
+            padding-left: 27mm;
+            padding-right: 15mm;
+            width: 100%;
+            border-top: 1px solid #114273;
+        }
+
+        .clearfix:after {
+           content: " ";
+           display: block; 
+           height: 0; 
+           clear: both;
+        }
+
+        .unbreak {
+            page-break-inside: avoid;
+            page-break-after: avoid;
+            border:none;
+        }
+
+        .unbreak.inside {
+            page-break-inside: avoid;
+            border:none;
+        }
+
+        div#pageBreak {
+            page-break-after: always;
+        }
+
+        .blockHeader {
+            font-weight:bold;
+            width:100%;
+            padding-bottom:8px;
+            font-size:11pt;
+            color: #114273;
+            margin-top:8mm;
+            page-break-after: avoid;
+        }
+
+        #candidateIntroduction div.blockHeader {
+            margin-top: 0mm;
+        }
+        
+        #profileHeader {
+            font-weight: bold;
+            font-size: 14pt;
+            margin-bottom: 20px;
+        }
+
+        div#candidateIntroduction {
+            padding-left: 27mm;
+            width: 100%;
+            padding-bottom: 5mm;
+        }
+        
+        div#toelichtingdoorhero {
+            float: left;
+            width: 115mm;
+            color: #114273;
+            font-style: italic;
+        }
+
+        #contactDetails {
+            float: right;
+            width: 40mm;
+            padding: 0mm;
+            color: #114273;
+            font-size: 7pt;
+        }
+
+        .candidateImage {
+           position:fixed;
+           right:0cm;
+           height:25mm;
+        }
+       
+        .candidateImage img {
+            height:25mm;
+        }
+        
+        #jobRequirements {
+            line-height: 18px;
+        }
+
+        .jobRequirementsImage img {
+            height:14px;
+        }
+
+        div#educations {
+            margin-top: -5mm;
+            margin-bottom: -5mm;
+        }
+
+/* Tables */
+        table {
+            border-spacing: 0px;
+            margin-top:0px;
+            width:100%;
+        }
+            
+        td {
+            vertical-align: top;
+        }
+
+        td.footerDark {
+            background-color: #114273;
+            vertical-align: middle;
+            padding-top: 2mm;
+            padding-bottom: 8mm;
+        }
+
+        .cell.left {
+            width:150px;
+            font-weight: normal;
+        }
+
+        .cell.left.small {
+            width:10mm;
+            font-weight: normal;
+        }
+
+        .cell.left.normal {
+            width:150px;
+            font-weight: normal;
+        }
+        
+        .cell.right.instituut {
+            width: 300px;
+        }
+
+        .workExperienceHead {
+            font-weight:bold;
+        }
+
+        .workExperiencerow td {
+            color: #114273;
+        }
+
+        .workExperiencerow2 td {
+            font-weight:normal;
+            padding-bottom: 20px;
+        }
+        
+        .workExperienceItem {
+            margin-bottom:20px;
+        }
+
+        .educationsRow td {
+            color: #114273;
+        }
+    </style>
+</head>
+
+<body>
+    <apex:outputText rendered="{!errorMessage != null}">
+        Problem: {!errorMessage}
+    </apex:outputText>
+    <apex:outputText rendered="{!errorMessage == null}">
+        <div id="header">
+            <div id="header_top" />
+            <img id="headerImage" src="/resource/hero_cv_logo" />
+        </div>
+        <div id="footer">
+            <table>
+                <tr>
+                    <td class="footerDark" width="25mm">&nbsp;</td>
+                    <td class="footerDark" width="125mm"><span style="color:#ffffff;font-size:7pt;"><b>Hero Interim Professionals</b><br />Team as a Service | Staffing | Payrolling | Brokering<br />www.herointerimprofessionals.eu</span></td>
+                    <td class="footerDark" width="60mm"><img id="footerImage" src="/resource/hero_cv_certificeringen" /></td>
+                </tr>
+            </table>
+        </div>
+
+        <div id="candidateIntroduction" class="clearfix">
+            <div class="blockHeader">TOELICHTING DOOR HERO</div>
+            <div id="toelichtingdoorhero">
+                <cxsrec:hasMapEntry map="{!jobApplicationFieldMap}" key="HERO_Notification_by_Hero__c">
+                    <cxsrec:getMapValue map="{!jobApplicationFieldMap}" key="HERO_Notification_by_Hero__c" />
+                </cxsrec:hasMapEntry>
+            </div>
+            <div id="contactDetails">
+                Vragen over dit profiel? Neem dan contact op met:<br /><br />
+                <b><cxsrec:getMapValue map="{!recruiterFieldMap}" key="Full_name__c"/></b><br />
+                <cxsrec:getMapValue map="{!recruiterFieldMap}" key="Title"/><br /><br />
+                <cxsrec:getMapValue map="{!recruiterFieldMap}" key="MobilePhone"/><br />
+                <cxsrec:getMapValue map="{!recruiterFieldMap}" key="Email"/>
+     
+            </div>
+        </div>
+        
+        <div id="content">
+            <div class="clearfix">
+                <div class="blockHeader">PERSOONSGEGEVENS</div>
+                <table id="candidateIntroductionTable">
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="Name">
+                        <tr>
+                            <td class="cell left small">•</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="Name"/></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="cxsrec__Date_of_birth__c">
+                        <tr>
+                            <td class="cell left small">•</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="cxsrec__Date_of_birth__c"/></td>
+                        </tr>
+                        </cxsrec:hasMapEntry>
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="cxsrec__Town_city__c">
+                        <tr>
+                            <td class="cell left small">•</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="cxsrec__Town_city__c"/></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>      
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="cxsrec__Country__c">
+                        <tr>
+                            <td class="cell left small">•</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="cxsrec__Country__c"/></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>
+                </table>
+            </div>
+
+            <cxsrec:hasMapEntry map="{!jobApplicationFieldMap}" key="cxsrec__Motivation__c">
+                <div class="blockHeader">MOTIVATIE</div>
+                <cxsrec:getMapValue map="{!jobApplicationFieldMap}" key="cxsrec__Motivation__c" />
+            </cxsrec:hasMapEntry>
+
+            <div id="workExperiences">
+                <apex:outputText rendered="{!workExperienceFieldLists.size>0}">
+                    <div class="blockHeader">WERKERVARING</div>
+                    <apex:repeat value="{!workExperienceFieldMaps}" var="workExperience">
+                        <table id="workExperiences">
+                            <tr class="workExperiencerow">
+                                <td class="cell left" colspan="2"><i>
+                                    <cxsrec:hasMapEntry map="{!workExperience}" key="Start_date__c">
+                                        <cxsrec:getMapValue map="{!workExperience}" key="Start_date__c"/>
+                                        <cxsrec:hasMapEntry map="{!workExperience}" key="End_date__c">
+                                            -&nbsp;
+                                        </cxsrec:hasMapEntry>
+                                    </cxsrec:hasMapEntry>
+                                    <cxsrec:hasMapEntry map="{!workExperience}" key="End_date__c">
+                                        <cxsrec:getMapValue map="{!workExperience}" key="End_date__c"/>
+                                    </cxsrec:hasMapEntry>
+                                    <cxsrec:hasMapEntry map="{!workExperience}" key="Name">&nbsp;|&nbsp;
+                                        <cxsrec:getMapValue map="{!workExperience}" key="Name" />
+                                    </cxsrec:hasMapEntry>
+                                    <cxsrec:hasMapEntry map="{!workExperience}" key="Employer_Name_and_Place__c">&nbsp;|&nbsp;
+                                        <cxsrec:getMapValue map="{!workExperience}" key="Employer_Name_and_Place__c" />
+                                    </cxsrec:hasMapEntry>
+                                </i></td>
+                            </tr>
+                            <cxsrec:hasMapEntry map="{!workExperience}" key="Description__c">
+                                <tr class="workExperiencerow2">
+                                    <td class="cell left" colspan="2"><cxsrec:getMapValue map="{!workExperience}" key="Description__c"/></td>
+                                </tr>
+                            </cxsrec:hasMapEntry>
+                        </table>
+                    </apex:repeat>
+                </apex:outputText>
+            </div>
+
+            <div id="educations">
+                <apex:outputText rendered="{!educationFieldLists.size>0}">
+                    <div class="blockHeader">OPLEIDINGEN &amp; CURSUSSEN</div>
+                    <apex:repeat value="{!educationFieldMaps}" var="education">
+                        <table class="educationTable">
+                            <tr class="educationsRow">
+                                <td class="cell left" colspan="2"><i>
+                                    <cxsrec:hasMapEntry map="{!education}" key="End_date__c">
+                                        <cxsrec:getMapValue map="{!education}" key="End_date__c" />
+                                    </cxsrec:hasMapEntry>
+                                    <cxsrec:hasMapEntry map="{!education}" key="Name">
+                                        <cxsrec:hasMapEntry map="{!education}" key="End_date__c">&nbsp;-&nbsp;</cxsrec:hasMapEntry>
+                                        <cxsrec:getMapValue map="{!education}" key="Name" />
+                                    </cxsrec:hasMapEntry>
+                                    <cxsrec:hasMapEntry map="{!education}" key="cxsrec__Institute_Name_and_Place__c">&nbsp;-&nbsp;
+                                        <cxsrec:getMapValue map="{!education}" key="cxsrec__Institute_Name_and_Place__c" />
+                                    </cxsrec:hasMapEntry>
+                                    <cxsrec:hasMapEntry map="{!education}" key="cxsrec__Diploma__c">&nbsp;-&nbsp;
+                                        <cxsrec:getMapValue map="{!education}" key="cxsrec__Diploma__c" />
+                                    </cxsrec:hasMapEntry>
+                                </i></td>
+                            </tr>
+                            <cxsrec:hasMapEntry map="{!education}" key="cxsrec__Subjects__c">
+                                <tr>
+                                    <td class="cell left" colspan="2"><cxsrec:getMapValue map="{!education}" key="cxsrec__Subjects__c" /></td>
+                                </tr>
+                            </cxsrec:hasMapEntry>
+                            <tr>
+                                <td>&nbsp;</td>
+                            </tr>
+                        </table>
+                    </apex:repeat>
+                </apex:outputText>
+            </div>
+
+            <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_Area_of_expertise__c">
+                <div class="blockHeader">KENNISGEBIEDEN</div>
+                <cxsrec:getMapValue map="{!candidateFieldMap}" key="HERO_Area_of_expertise__c" />
+            </cxsrec:hasMapEntry>
+
+            <apex:variable var="languageExists" value="{!0}" />
+            <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_Dutch__c">
+                <apex:variable var="languageExists" value="{!languageExists+1}" />
+            </cxsrec:hasMapEntry>
+            <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_English__c">
+                <apex:variable var="languageExists" value="{!languageExists+1}" />
+            </cxsrec:hasMapEntry>                                    
+            <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_French__c">
+                <apex:variable var="languageExists" value="{!languageExists+1}" />
+            </cxsrec:hasMapEntry>
+            <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_German__c">
+                <apex:variable var="languageExists" value="{!languageExists+1}" />
+            </cxsrec:hasMapEntry>
+
+            <apex:outputText rendered="{!languageExists > 0}">
+                <div class="blockHeader">TALEN</div>
+                <table>
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_Dutch__c">
+                        <tr>
+                            <td class="cell left">Nederlands:</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="HERO_Dutch__c" /></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_English__c">
+                        <tr>
+                            <td class="cell left">Engels:</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="HERO_English__c" /></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_French__c">
+                        <tr>
+                            <td class="cell left">Frans:</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="HERO_French__c" /></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>
+                    <cxsrec:hasMapEntry map="{!candidateFieldMap}" key="HERO_German__c">
+                        <tr>
+                            <td class="cell left">Duits:</td>
+                            <td class="cell right"><cxsrec:getMapValue map="{!candidateFieldMap}" key="HERO_German__c" /></td>
+                        </tr>
+                    </cxsrec:hasMapEntry>
+                </table>
+            </apex:outputText>
+        </div>
+    </apex:outputText>
+</body>
+</apex:page>

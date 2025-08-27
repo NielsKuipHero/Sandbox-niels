@@ -1,0 +1,7 @@
+.THIS label.slds-form-element__label {
+  display: none;
+}
+.THIS.slds-modal__container {
+  max-width: 70px !important;
+  width: 70px !important;
+}

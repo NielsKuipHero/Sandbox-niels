@@ -1,0 +1,500 @@
+<apex:page controller="CVController" sidebar="false" contentType="application/msword#Hero CV {! candidate.Fancy_Name__c }.doc" cache="true">
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:v="urn:schemas-microsoft-com:vml" rel="nofollow">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<style>
+			p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing{
+				mso-style-priority:1;
+				mso-style-unhide:no;
+				mso-style-qformat:yes;
+				mso-style-parent:"";
+				margin:0cm;
+				mso-pagination:widow-orphan;
+				font-size:11.0pt;
+				font-family:"Aptos",sans-serif;
+				mso-ascii-font-family:Aptos;
+				mso-ascii-theme-font:minor-latin;
+				mso-fareast-font-family:Aptos;
+				mso-fareast-theme-font:minor-latin;
+				mso-hansi-font-family:Aptos;
+				mso-hansi-theme-font:minor-latin;
+				mso-bidi-font-family:"Arial",sans-serif;
+				mso-bidi-theme-font:minor-bidi;
+				mso-font-kerning:1.0pt;
+				mso-ligatures:standardcontextual;
+				mso-fareast-language:EN-US;
+			}
+
+			v\:* {behavior:url(#default#VML);}
+			o\:* {behavior:url(#default#VML);}
+			w\:* {behavior:url(#default#VML);}
+			.shape {behavior:url(#default#VML);}
+
+			@page SectionTitle{
+				margin: 0.75in 1.2in;
+				size: 595.45pt 841.7pt;
+				mso-page-orientation: Portrait;
+				mso-title-page: yes;
+				mso-header-margin: 0;
+				mso-first-header: h1;
+				mso-footer-margin: 0;
+				mso-first-footer: f1; 
+			}
+
+			@page Section{
+				margin: 0.75in 1.2in;
+				size: 595.45pt 841.7pt;
+				mso-page-orientation: Portrait;
+				mso-header-margin: 0;
+				mso-header: h2;
+				mso-footer-margin: 0;
+				mso-footer: f1;
+			}
+
+			div.sectionTitle{
+				page: SectionTitle;
+			}
+
+			div.section{
+				page: Section;
+			}
+
+			p.header{
+				margin: 0 -1.2in 0;
+			}
+
+			p.footer{
+				margin: 0 -1.2in 0;
+				text-align: right;
+			}
+
+			body{
+				font-family: "Arial",sans-serif;
+				font-size: 11pt;
+			}
+
+			h1{
+				color: #073889;
+				font-size: 16pt;
+			}
+
+			strong{
+				color: #073889;
+				font-size: 12pt;
+			}
+
+			p,
+			ul{
+				line-height: 125%;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="sectionTitle">
+			<table style="margin-left:10in;">
+				<tr style="height:1pt; mso-height-rule:exactly">
+					<td>
+						<div style="mso-element:header;" id="h1">
+							<p class="header" style="margin-bottom: 0.5in;">
+								<apex:image id="HeaderLogoMain" width="150" height="150" url="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033XzE&operationContext=DELIVERY&contentId=05TAZ00000BFUlj&page=0&d=/a/AZ000000PNAi/nYgtvErftpDP3Qyhkj3zu9mcLwLajQfKpWHLN.Nvkeo&oid=00D0X000000skBf&dpt=null&viewId=" />
+							</p>
+						</div>
+
+						&nbsp;
+					</td>
+
+					<td>
+						<div style="mso-element:footer" id="f1">
+							<p class="footer">
+								<p class="MsoNormal" align="right" style="
+									margin-top: 0;
+									margin-bottom: 8.2pt;
+									margin-right: -2.2cm;
+									margin-left: 0cm;
+									text-align: right;
+								">
+									<!--[if gte vml 1]>
+										<v:shapetype id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+											<v:stroke joinstyle="miter"/>
+											<v:formulas>
+												<v:f eqn="if lineDrawn pixelLineWidth 0"/>
+												<v:f eqn="sum @0 1 0"/>
+												<v:f eqn="sum 0 0 @1"/>
+												<v:f eqn="prod @2 1 2"/>
+												<v:f eqn="prod @3 21600 pixelWidth"/>
+												<v:f eqn="prod @3 21600 pixelHeight"/>
+												<v:f eqn="sum @0 0 1"/>
+												<v:f eqn="prod @6 1 2"/>
+												<v:f eqn="prod @7 21600 pixelWidth"/>
+												<v:f eqn="sum @8 21600 0"/>
+												<v:f eqn="prod @7 21600 pixelHeight"/>
+												<v:f eqn="sum @10 21600 0"/>
+											</v:formulas>
+											<v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+											<o:lock v:ext="edit" aspectratio="t"/>
+										</v:shapetype>
+										<v:shape id="Afbeelding_x0020_1" o:spid="_x0000_s1026" type="#_x0000_t75"
+											style="
+												position: absolute;
+												right: 0;
+												text-align: left;
+												margin-right: 0;
+												margin-top: -0.99cm;
+												width: 17.97cm;
+												height: auto;
+												z-index: -251658240;
+												visibility: visible;
+												mso-wrap-style: square;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-wrap-distance-left: 9pt;
+												mso-wrap-distance-top: 0;
+												mso-wrap-distance-right: 9pt;
+												mso-wrap-distance-bottom: 0;
+												mso-position-horizontal: left;
+												mso-position-horizontal-relative: margin;
+												mso-position-vertical: absolute;
+												mso-position-vertical-relative: text;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-width-relative: page;
+												mso-height-relative: page;
+											">
+											<v:imagedata src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033ilA&operationContext=DELIVERY&contentId=05TAZ00000BGIfk&page=0&d=/a/AZ000000PON8/.GLPKuirwRdmVDNBsfKnweHqfV9GamLeAZci1IkDz_Q&oid=00D0X000000skBf&dpt=null&viewId=" o:title=""/>
+											<w:wrap anchorx="margin"/>
+										</v:shape>
+									<![endif]-->
+									<span width="750" height="auto" style="
+										mso-ignore: vglayout;
+										position: absolute;
+										z-index: -1895825408;
+										right: 0px;
+										margin-left: -0px;
+										margin-top: 0;
+										width: 1587px;
+										height: 113px;
+									">
+										<img width="794" height="auto" v:shapes="Afbeelding_x0020_1" src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033ilA&operationContext=DELIVERY&contentId=05TAZ00000BGIfk&page=0&d=/a/AZ000000PON8/.GLPKuirwRdmVDNBsfKnweHqfV9GamLeAZci1IkDz_Q&oid=00D0X000000skBf&dpt=null&viewId=" />
+									</span>
+									<span style="font-size: 12.0pt; line-height: 107%; color:white; mso-themecolor:background1; font-weight: bold;">{! recruiter.Name }</span>
+									<span style="color:#F46015">&#x2022;</span>
+									<span style="color:white; mso-themecolor:background1">{! recruiter.Email }</span>
+									<span style="color:#F46015">&#x2022;</span>
+									<span style="color:white; mso-themecolor:background1">{!IF(recruiter.MobilePhone != null, recruiter.MobilePhone, recruiter.Phone)}</span>
+								</p>
+							</p>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="section">
+			<!-- header/footer:
+			This element will appears in your main document (unless you save in a separate HTML),
+			therefore, we move it off the page (left 50 inches) and relegate its height
+			to 1pt by using a table with 1 exact-height row
+			-->
+			<table style="margin-left:10in;">
+				<tr style="height:1pt; mso-height-rule:exactly">
+					<td>
+						<div style="mso-element:header;" id="h2">
+							<p class="header" style="margin-bottom: 0.25in;">
+								<apex:image id="HeaderLogo" width="100" height="100" url="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033XzE&operationContext=DELIVERY&contentId=05TAZ00000BFUlj&page=0&d=/a/AZ000000PNAi/nYgtvErftpDP3Qyhkj3zu9mcLwLajQfKpWHLN.Nvkeo&oid=00D0X000000skBf&dpt=null&viewId=" />
+							</p>
+						</div>
+
+						&nbsp;
+					</td>
+
+					<td>
+						<div style="mso-element:footer" id="f1">
+							<p class="footer">
+								<p class="MsoNormal" align="right" style="
+									margin-top: 0;
+									margin-bottom: 8.2pt;
+									margin-right: -2.2cm;
+									margin-left: 0cm;
+									text-align: right;
+								">
+									<!--[if gte vml 1]>
+										<v:shapetype id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+											<v:stroke joinstyle="miter"/>
+											<v:formulas>
+												<v:f eqn="if lineDrawn pixelLineWidth 0"/>
+												<v:f eqn="sum @0 1 0"/>
+												<v:f eqn="sum 0 0 @1"/>
+												<v:f eqn="prod @2 1 2"/>
+												<v:f eqn="prod @3 21600 pixelWidth"/>
+												<v:f eqn="prod @3 21600 pixelHeight"/>
+												<v:f eqn="sum @0 0 1"/>
+												<v:f eqn="prod @6 1 2"/>
+												<v:f eqn="prod @7 21600 pixelWidth"/>
+												<v:f eqn="sum @8 21600 0"/>
+												<v:f eqn="prod @7 21600 pixelHeight"/>
+												<v:f eqn="sum @10 21600 0"/>
+											</v:formulas>
+											<v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+											<o:lock v:ext="edit" aspectratio="t"/>
+										</v:shapetype>
+										<v:shape id="Afbeelding_x0020_1" o:spid="_x0000_s1026" type="#_x0000_t75"
+											style="
+												position: absolute;
+												right: 0;
+												text-align: left;
+												margin-right: 0;
+												margin-top: -0.99cm;
+												width: 17.97cm;
+												height: auto;
+												z-index: -251658240;
+												visibility: visible;
+												mso-wrap-style: square;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-wrap-distance-left: 9pt;
+												mso-wrap-distance-top: 0;
+												mso-wrap-distance-right: 9pt;
+												mso-wrap-distance-bottom: 0;
+												mso-position-horizontal: left;
+												mso-position-horizontal-relative: margin;
+												mso-position-vertical: absolute;
+												mso-position-vertical-relative: text;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-width-relative: page;
+												mso-height-relative: page;
+											">
+											<v:imagedata src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033ilA&operationContext=DELIVERY&contentId=05TAZ00000BGIfk&page=0&d=/a/AZ000000PON8/.GLPKuirwRdmVDNBsfKnweHqfV9GamLeAZci1IkDz_Q&oid=00D0X000000skBf&dpt=null&viewId=" o:title=""/>
+											<w:wrap anchorx="margin"/>
+										</v:shape>
+									<![endif]-->
+									<span width="750" height="auto" style="
+										mso-ignore: vglayout;
+										position: absolute;
+										z-index: -1895825408;
+										right: 0px;
+										margin-left: -0px;
+										margin-top: 0;
+										width: 1587px;
+										height: 113px;
+									">
+										<img width="794" height="auto" v:shapes="Afbeelding_x0020_1" src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033ilA&operationContext=DELIVERY&contentId=05TAZ00000BGIfk&page=0&d=/a/AZ000000PON8/.GLPKuirwRdmVDNBsfKnweHqfV9GamLeAZci1IkDz_Q&oid=00D0X000000skBf&dpt=null&viewId=" />
+									</span>
+									<span style="font-size: 12.0pt; line-height: 107%; color:white; mso-themecolor:background1; font-weight: bold;">{! recruiter.Name }</span>
+									<span style="color:#F46015">&#x2022;</span>
+									<span style="color:white; mso-themecolor:background1">{! recruiter.Email }</span>
+									<span style="color:#F46015">&#x2022;</span>
+									<span style="color:white; mso-themecolor:background1">{!IF(recruiter.MobilePhone != null, recruiter.MobilePhone, recruiter.Phone)}</span>
+								</p>
+							</p>
+						</div>
+					</td>
+				</tr>
+			</table>
+
+			<p class="MsoNoSpacing" style="font-size: 28pt; color: #073889; font-weight: bold; line-height: 100%;">{! candidate.Fancy_Name__c }</p>
+
+			<apex:outputpanel rendered="{!if(candidate.Textkernel1__CurrentJob__c!=null,true,false)}">
+				<p class="MsoNoSpacing" style="font-size: 20pt; color: #073889; line-height: 100%;">{! candidate.Textkernel1__CurrentJob__c }</p>
+			</apex:outputpanel>
+
+			<p style="line-height: 0;">&nbsp;</p>
+
+			<table width="100%">
+				<tr>
+					<td>Woonplaats</td>
+					<td>{! candidate.Textkernel1__PostalCode__c } {! candidate.Textkernel1__City__c }</td>
+				</tr>
+			</table>
+
+			<apex:outputpanel rendered="{!if(candidate.Textkernel1__SummaryAmbitionSection__c!=null,true,false)}">
+				<p style="line-height: 100%;">&nbsp;</p>
+				<h1>Profiel</h1>
+
+				<p>{! candidate.Textkernel1__SummaryAmbitionSection__c }</p>
+
+			</apex:outputpanel>
+
+			<p style="line-height: 100%;">&nbsp;</p>
+			<h1>Opleidingen - cursussen</h1>
+
+			<apex:repeat value="{!education}" var="value">
+				<table>
+					<tr>
+						<td><strong>{! value.Textkernel1__DegreeName__c }</strong></td>
+					</tr>
+
+					<tr>
+						<td>{! value.Textkernel1__Institute__c }</td>
+					</tr>
+
+					<tr>
+						<td><em>{! value.Text_to_place_in_CV__c }</em></td>
+					</tr>
+				</table>
+				
+				<br/>
+			</apex:repeat>
+
+			<p style="line-height: 100%;">&nbsp;</p>
+			<h1>Werkervaring</h1>
+
+			<apex:repeat value="{!experience}" var="value">
+				<table>
+					<tr>
+						<td><strong>{! value.Textkernel1__JobTitle__c }</strong></td>
+					</tr>
+
+					<tr>
+						<td><strong>{! value.Textkernel1__Organization__c }</strong></td>
+					</tr>
+
+					<tr>
+						<td><strong>{! value.Text_to_place_in_CV__c }</strong></td>
+					</tr>
+
+					<tr>
+						<td>{! value.Textkernel1__Description__c }</td>
+					</tr>
+				</table>
+				
+				<br/>
+			</apex:repeat>
+
+			<p style="line-height: 100%;">&nbsp;</p>
+			<h1>Vaardigheden</h1>
+			
+			<table>
+			<tr>
+				<td><strong>IT vaardigheden</strong></td>
+			</tr>
+				<tr>
+					<td>
+						<ul>
+							<apex:repeat value="{!skillsIT}" var="value">
+								<li>
+									{! value }
+								</li>
+							</apex:repeat>
+						</ul>
+					</td>
+				</tr>
+			</table>
+			<table>
+				<tr>
+					<td><strong>Professionele vaardigheden</strong></td>
+				</tr>
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skillsProfessional}" var="value">
+									<li>
+										{! value }
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+			</table>
+			<table>
+				<tr>
+					<td><strong>Persoonlijke vaardigheden</strong></td>
+				</tr>
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skillsSoft}" var="value">
+									<li>
+										{! value }
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+			</table>
+			<table>
+				<tr>
+					<td><strong>Talen</strong></td>
+				</tr>
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skillsLanguage}" var="value">
+									<li>
+										{! value }
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+			</table>
+<!--
+			<apex:repeat value="{!skills}" var="category">
+				<table>
+					<tr>
+						<td><strong>{! category }</strong></td>
+					</tr>
+
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skills[category]}" var="skillMap">
+									<li>
+										<!-- {!skillMap['text']} 
+										{!skillMap['description']}
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+				</table>
+				
+				<br/>
+			</apex:repeat><apex:repeat value="{!skills}" var="category">
+				<table>
+					<tr>
+						<td><strong>{! category }</strong></td>
+					</tr>
+
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skills[category]}" var="skillMap">
+									<li>
+										{!skillMap['description']}
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+				</table>
+				
+				<br/>
+			</apex:repeat>
+			<apex:repeat value="{!skills}" var="category">
+				<table>
+					<tr>
+						<td><strong>{! category }</strong></td>
+					</tr>
+
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skills[category]}" var="skillMap">
+									<li>
+										{!skillMap['description']}
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+				</table>
+				
+				<br/>
+			</apex:repeat>
+		-->
+		</div>
+	</body>
+</html>
+</apex:page>

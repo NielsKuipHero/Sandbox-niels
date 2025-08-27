@@ -1,0 +1,54 @@
+<template>
+	<div class="slds-p-around_medium">
+		<c-timesheet-hours-total timesheet-hours={hours}></c-timesheet-hours-total>
+		
+		<!-- <c-on-call-service-total timesheet-on-calls={onCallServices}></c-on-call-service-total> -->
+
+		<div class="slds-p-bottom_medium">
+			<c-travel-cost-total standard-travel-expenses={travelCost}></c-travel-cost-total>
+		</div>
+
+		<!-- <div class="slds-p-bottom_medium">
+			<c-expenses-total expenses-summary={expenses}></c-expenses-total>
+		</div> -->
+
+		<div class="slds-p-bottom_medium slds-form_horizontal slds-form slds-grid slds-wrap">
+			<div class="slds-size_4-of-6">{labels.totalLabel}:</div>
+			<div class="slds-size_2-of-6" style="text-align: right;">
+				<strong><lightning-formatted-number format-style="currency" currency-code="EUR" currency-display-as="symbol" value={total}></lightning-formatted-number></strong>
+			</div>
+		</div>
+
+		<template lwc:if={loading}></template>
+		<div lwc:else class="footer">
+			<div>
+				<lightning-button
+					lwc:if={showSubmit}
+					label={labels.submitLabel}
+					title={labels.submitLabel}
+					onclick={handleSubmit}
+					disabled={loading}
+					class="slds-m-left_small"
+				></lightning-button>
+
+				<lightning-button
+					lwc:if={showRecall}
+					label={labels.recallLabel}
+					title={labels.recallLabel}
+					onclick={handleRecall}
+					disabled={loading}
+					class="slds-m-left_small"
+				></lightning-button>
+
+				<lightning-button
+					lwc:if={showExpenses}
+					label={labels.manageExpensesLabel}
+					title={labels.manageExpensesLabel}
+					onclick={handleExpenses}
+					disabled={loading}
+					class="slds-m-left_small"
+				></lightning-button>
+			</div>
+		</div>
+	</div>
+</template>

@@ -1,0 +1,121 @@
+<template>
+    <template lwc:if={section}>
+        <lightning-record-view-form record-id={recordId} object-api-name={objectName}>
+            <div class="slds-grid slds-gutters">
+                <template for:each={section.columns} for:item="column">
+                    <div class={column.class} key={column.columnId}>
+                        <template for:each={column.fields} for:item="field">
+                            <div key={field.fieldId} class={field.class}>
+                                <template lwc:if={field.onOtherObject}>
+                                    <lightning-record-view-form key={field.fieldId} record-id={field.recordId}
+                                        object-api-name={field.objectName}>
+                                        <template lwc:if={field.isAddress}>
+                                            <div key={field.fieldId}
+                                                class="slds-form-element slds-form-element_stacked">
+                                                <span class="slds-m-left_small slds-form-element__label">
+                                                    {field.addressLabel}
+                                                </span>
+                                                <div class="slds-grid">
+                                                    <div class={formClass}>
+                                                        <template lwc:if={field.usePicklistValues}>
+                                                            <lightning-formatted-address
+                                                                class="slds-form-element__control"
+                                                                street={field.value.street} city={field.value.city}
+                                                                country={field.value.countryCode}
+                                                                province={field.value.provinceCode}
+                                                                postal-code={field.value.postalCode} read-only>
+                                                            </lightning-formatted-address>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <lightning-formatted-address
+                                                                class="slds-form-element__control"
+                                                                street={field.value.street} city={field.value.city}
+                                                                country={field.value.country}
+                                                                province={field.value.province}
+                                                                postal-code={field.value.postalCode} read-only>
+                                                            </lightning-formatted-address>
+                                                        </template>
+                                                    </div>
+                                                    <div lwc:if={canSwitchToEditMode}
+                                                        class="slds-col slds-size_1-of-12 slds-p-bottom_small slds-p-right_small">
+                                                        <lightning-button-icon icon-name="utility:edit"
+                                                            onclick={handleSwitchToEditMode} variant="bare">
+                                                        </lightning-button-icon>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template lwc:else>
+                                            <div class="slds-grid">
+                                                <!-- <div> -->
+                                                    <lightning-output-field field-name={field.objectRelativeFieldName}>
+                                                    </lightning-output-field>
+                                                <!-- </div> -->
+                                                <div lwc:if={canSwitchToEditMode}
+                                                    class="slds-col slds-size_1-of-12 slds-p-right_small">
+                                                    <lightning-button-icon icon-name="utility:edit"
+                                                        onclick={handleSwitchToEditMode} variant="bare">
+                                                    </lightning-button-icon>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </lightning-record-view-form>
+                                </template>
+
+                                <template lwc:else>
+                                    <template lwc:if={field.isAddress}>
+                                        <div key={field.fieldId} class="slds-form-element slds-form-element_stacked">
+                                            <span class="slds-form-element__label">
+                                                {field.addressLabel}
+                                            </span>
+                                            <div class="slds-grid">
+                                                <div class={formClass}>
+                                                    <template lwc:if={field.usePicklistValues}>
+                                                        <lightning-formatted-address class="slds-form-element__control"
+                                                            street={field.value.street} city={field.value.city}
+                                                            country={field.value.countryCode}
+                                                            province={field.value.provinceCode}
+                                                            postal-code={field.value.postalCode} read-only>
+                                                        </lightning-formatted-address>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <lightning-formatted-address class="slds-form-element__control"
+                                                            street={field.value.street} city={field.value.city}
+                                                            country={field.value.country}
+                                                            province={field.value.province}
+                                                            postal-code={field.value.postalCode} read-only>
+                                                        </lightning-formatted-address>
+                                                    </template>
+                                                </div>
+                                                <div lwc:if={canSwitchToEditMode}
+                                                    class="slds-col slds-size_1-of-12 slds-align-bottom slds-p-bottom_small slds-p-right_small">
+                                                    <lightning-button-icon icon-name="utility:edit"
+                                                        onclick={handleSwitchToEditMode} variant="bare">
+                                                    </lightning-button-icon>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="slds-grid">
+                                            <!-- <div> -->
+                                                <lightning-output-field field-name={field.objectRelativeFieldName}>
+                                                </lightning-output-field>
+                                            <!-- </div> -->
+                                            <div lwc:if={canSwitchToEditMode}
+                                                class="slds-col slds-size_1-of-12 slds-align-bottom slds-p-bottom_small slds-p-right_small">
+                                                <lightning-button-icon icon-name="utility:edit"
+                                                    onclick={handleSwitchToEditMode} variant="bare">
+                                                </lightning-button-icon>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </lightning-record-view-form>
+    </template>
+</template>

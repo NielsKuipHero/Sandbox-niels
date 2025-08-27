@@ -1,0 +1,45 @@
+<template>
+	<div class="slds-form-element">
+		<div class="slds-form-element__control">
+			<template lwc:if={disabled}>
+				<lightning-input
+					label={label}
+					type="text"
+					value={selectedOptionLabel}
+					variant={variant}
+					disabled={disabled}
+				></lightning-input>
+			</template>
+
+			<template lwc:else>
+				<lightning-input
+					label={label}
+					placeholder={placeholder}
+					onchange={search}
+					onfocus={showPickListOptions}
+					type="search"
+					value={selectedOptionLabel}
+					variant={variant}
+					disabled={disabled}
+					message-when-value-missing={messageWhenValueMissing}
+				></lightning-input>
+
+				<div lwc:if={searchResults} class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox">
+					<ul class="slds-listbox slds-listbox_vertical" role="presentation">
+						<template for:each={searchResults} for:item="searchResult">
+							<li key={searchResult.value} data-value={searchResult.value} role="presentation" onclick={selectSearchResult} class="slds-listbox__item">
+								<div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" role="option">
+									<span class="slds-media__body">
+										<span class="slds-truncate" title={searchResult.label}>
+											{searchResult.label}
+										</span>
+									</span>
+								</div>
+							</li>
+						</template>
+					</ul>
+				</div>
+			</template>
+		</div>
+	</div>
+</template>

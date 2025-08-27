@@ -1,0 +1,163 @@
+/* Global styles */
+:host {
+	--dxp-c-spinner-color-background: rgba(255,255,255,.7);
+}
+
+/* Main tile container */
+.tile {
+	min-height: 5rem;
+	background: #fff;
+	border: 1px solid var(--slds-g-color-neutral-base-90, #e5e5e5);
+	border-radius: .25rem;
+	position: relative; /* For spinner positioning */
+}
+
+.tile + .tile {
+	margin-top: 1rem;
+}
+
+.tile.loading {
+	position: relative;
+}
+
+.tile-header {
+	text-align: center;
+	background-color: var(--slds-g-color-neutral-base-90);
+}
+
+.tile-body {
+	padding: 1rem;
+}
+
+.registration-tile-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.tile-footer {
+	display: flex;
+	justify-content: end;
+	padding: 1rem;
+}
+
+.tabs-container {
+	display: inline-block;
+}
+
+/* .date-selector {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+} */
+
+
+
+
+
+
+.datepicker-native {
+	position: relative;
+}
+
+.datepicker-native-input {
+	position: absolute;
+	overflow: hidden;
+	width: 100%;
+	height: 100%;
+	right: 0;
+	top: 0;
+	opacity: 0;
+}
+.datepicker-native-input::-webkit-calendar-picker-indicator {
+	position: absolute;
+	right: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+/* Add these styles to your CSS file */
+.date-picker-container {
+	position: relative;
+}
+
+.date-selector {
+	position: absolute;
+	overflow: hidden;
+	/* width: 100%; */
+	height: 100%;
+	right: 0;
+	top: 0;
+	opacity: 0;
+}
+
+.date-selector::-webkit-calendar-picker-indicator {
+	position: absolute;
+	right: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.date-selector {
+	width: 1.8125rem;
+    height: 2rem;
+}
+
+.is-weekend {
+	/* background-color: #f3f3f3; */
+}
+
+/* .is-weekend:before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(255, 0, 0, 0.295);
+} */
+
+.hover-cursor-pointer {
+	cursor: pointer;
+}
+
+.daymodal-icon {
+	color: rgba(0, 0, 0, 0.5);
+}
+
+.unsaved-changes-warning {
+	background-color: var(--slds-g-color-brand-base-90);
+	margin-bottom: 1rem;
+	padding: .5rem 1rem;
+	border-radius: 0.25rem;
+}
+
+.row-wrapper {
+	display: flex;
+	align-items: center;
+}
+
+.spacer {
+	padding-right: 2.6rem;
+}
+
+.period-switcher {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: .25rem;
+}

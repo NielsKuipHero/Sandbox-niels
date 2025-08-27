@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Declaration_of_truthfulness_is_required",
+    "id": "03dW5000000FCTtIAO",
+    "object": "Dossier_item__c",
+    "errorMessage": "Declaration_on_truthfulness_is_required",
+    "errorDisplayLocation": "Field",
+    "formula": "AND(\n    $Permission.Portal_user, \n    NOT(I_declare_the_provided_info_is_true__c),\nDossier_item_definition__r.Declaration_of_truthfulness_required__c \n)",
+    "errorDisplayField": "I_declare_the_provided_info_is_true__c"
+  }
+]

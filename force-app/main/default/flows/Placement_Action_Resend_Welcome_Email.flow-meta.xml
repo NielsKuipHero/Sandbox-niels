@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <actionCalls>
+        <name>Re_send_Welcome_Email</name>
+        <label>Re-send Welcome Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>PlacementWelcomeEmailInvocable</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Assign_Placement_Reason_Field</targetReference>
+        </connector>
+        <faultConnector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>placementIds</name>
+            <value>
+                <elementReference>PlacementIds</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>PlacementWelcomeEmailInvocable</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <assignments>
+        <name>Add_RecordId_to_List</name>
+        <label>Add RecordId to List</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>PlacementIds</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Re_send_Welcome_Email</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Placement_Reason_Field</name>
+        <label>Assign Placement Reason Field</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>recordId.Resend_Welcome_Email_Reason__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Reason</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Placement</targetReference>
+        </connector>
+    </assignments>
+    <dynamicChoiceSets>
+        <name>ResendWelcomeEmailReason</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Resend_Welcome_Email_Reason__c</picklistField>
+        <picklistObject>Placement__c</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <interviewLabel>Placement: Action: Resend Welcome Email {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Placement: Action: Resend Welcome Email</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordUpdates>
+        <name>Update_Placement</name>
+        <label>Update Placement</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <faultConnector>
+            <targetReference>Error_Screen</targetReference>
+        </faultConnector>
+        <inputReference>recordId</inputReference>
+    </recordUpdates>
+    <screens>
+        <name>Error_Screen</name>
+        <label>Error Screen</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Error_Message_Display</name>
+            <fieldText>&lt;p&gt;Something went wrong. Please contact your administrator with the following details:&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>false</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Resend_Welcome_Email_Confirmation</name>
+        <label>Resend Welcome Email - Confirmation</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Add_RecordId_to_List</targetReference>
+        </connector>
+        <fields>
+            <name>Confirmation_Message</name>
+            <fieldText>&lt;p&gt;Are you sure you want to re-send the Placement Welcome Email?&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Reason</name>
+            <choiceReferences>ResendWelcomeEmailReason</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Reason</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Resend_Welcome_Email_Confirmation</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>PlacementIds</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Placement__c</objectType>
+    </variables>
+</Flow>

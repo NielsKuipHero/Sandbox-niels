@@ -1,0 +1,74 @@
+<template>
+	<div class="upload-list">
+		<div class="upload-input">
+			<template lwc:if={allowUpload}>
+				<lightning-input
+					type="file"
+					variant="label-hidden" 
+					onchange={handleInputFileChange} 
+					name="fileUpload"
+					accept={acceptedFileTypes}
+					multiple
+				></lightning-input>
+			</template>
+		</div>
+
+		<div class="file-list">
+			<template lwc:if={files}>
+				<template for:each={files} for:item="f">
+					<div key={f.ContentDocumentId} class="slds-col slds-size_1-of-1 slds-m-bottom_xx-small">
+						<div class={f.fileContainerClasses}>
+							<div class="file-info-container" title={f.fileName}>
+								<div class="file-name slds-truncate">
+									{f.fileName}
+								</div>
+
+								<template lwc:if={f.uploading}>
+									<!-- <lightning-progress-bar value={f.progress} size="small" variant="circular"></lightning-progress-bar> -->
+									<div class="slds-progress-bar slds-progress-bar_circular">
+										<span class="slds-progress-bar__value" style={f.progressWidthStyle}></span>
+									</div>
+								</template>
+
+								<template lwc:if={f.error}>
+									<div class="slds-text-color_error">{f.error}</div>
+								</template>
+							</div>
+
+							<template lwc:if={f.uploaded}>
+								<div class="action-buttons">
+									<template lwc:if={allowPreview}>
+										<lightning-icon
+											icon-name="utility:preview"
+											size="x-small"
+											class="preview-button"
+											title={labels.preview}
+											onclick={previewFileHandler}
+											data-record-id={f.recordId}
+											data-document-id={f.ContentDocumentId}
+										></lightning-icon>
+									</template>
+
+									<template lwc:if={f.allowDelete}>
+										<lightning-icon
+											icon-name="utility:delete"
+											size="x-small"
+											class="delete-button"
+											title={labels.deleteFile}
+											onclick={deleteFileHandler}
+											data-content-id={f.ContentDocumentId}
+										></lightning-icon>
+									</template>
+								</div>
+							</template>
+
+							<template lwc:if={f.spinner}>
+								<lightning-spinner></lightning-spinner>
+							</template>
+						</div>
+					</div>
+				</template>
+			</template>
+		</div>
+	</div>
+</template>

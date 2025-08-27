@@ -1,0 +1,64 @@
+<template>
+	<template if:true={allFiles.length}>
+		<div class="file-list-header">
+			<lightning-icon icon-name="utility:list" size="x-small" class="list-icon"></lightning-icon>
+			<p>Files</p>
+		</div>
+
+		<div class="file-list">
+		<!-- Single unified list for both uploading and completed files -->
+			<template for:each={allFiles} for:item="f">
+				<div key={f.uniqueId} class="file-list-item">
+					<div class={f.fileContainerClasses}>
+						<div class="file-info-container" title={f.fileName}>
+							<div class="file-name slds-truncate">
+								{f.fileName}
+							</div>
+
+							<template lwc:if={f.uploading}>
+								<div class="slds-progress-bar slds-progress-bar_circular">
+									<span class="slds-progress-bar__value" style={f.progressWidthStyle}></span>
+								</div>
+							</template>
+
+							<template lwc:if={f.error}>
+								<div class="slds-text-color_error">{f.error}</div>
+							</template>
+						</div>
+
+						<template lwc:if={f.uploaded}>
+							<div class="action-buttons">
+								<template lwc:if={allowPreview}>
+									<lightning-icon
+										icon-name="utility:preview"
+										size="x-small"
+										class="preview-button"
+										title={labels.preview}
+										onclick={handlePreviewFile}
+										data-record-id={recordId}
+										data-document-id={f.ContentDocumentId}
+									></lightning-icon>
+								</template>
+
+								<template lwc:if={f.allowDelete}>
+									<lightning-icon
+										icon-name="utility:delete"
+										size="x-small"
+										class="delete-button"
+										title={labels.deleteFile}
+										onclick={handleDeleteFile}
+										data-content-id={f.ContentDocumentId}
+									></lightning-icon>
+								</template>
+							</div>
+						</template>
+
+						<template lwc:if={f.spinner}>
+							<lightning-spinner></lightning-spinner>
+						</template>
+					</div>
+				</div>
+			</template>
+		</div>
+	</template>
+</template>

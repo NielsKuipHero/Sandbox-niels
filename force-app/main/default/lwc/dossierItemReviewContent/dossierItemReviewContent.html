@@ -1,0 +1,35 @@
+<template>
+    <template lwc:if={dossierItem}>
+        <div class="slds-text-heading_medium slds-m-bottom_small"><b>{dossierItem.Name}</b></div>
+    </template>
+    <template lwc:if={isURL}>
+        <div class="slds-float_left">
+            <lightning-button 
+                variant="neutral"
+                label={labels.openReviewSite}
+                title={labels.openReviewSite}
+                onclick={handleOpenURL}
+            ></lightning-button>
+        </div>
+        <div class="add-margin-top"></div>
+        <c-related-files-fullscreen-viewer
+            record-id={dossierItemId}
+        ></c-related-files-fullscreen-viewer>
+    </template>
+    <template lwc:if={isDocument}>
+        <div class="add-margin-top"></div>
+        <c-related-files-fullscreen-viewer
+            record-id={dossierItemId}
+        ></c-related-files-fullscreen-viewer>
+    </template>
+    <template lwc:if={isMutation}>
+        <div class="add-margin-top">
+            <c-mutation-request-review-form
+                lwc:ref="mutationViewForm"
+                mutation-request-id={mutationRequestId}
+                view-mode="fields"
+            ></c-mutation-request-review-form>
+        </div>
+    </template>
+    
+</template>

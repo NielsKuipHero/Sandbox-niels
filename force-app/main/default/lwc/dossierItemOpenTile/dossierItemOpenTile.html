@@ -1,0 +1,168 @@
+<template>
+	<div class={tileClass} data-status={item.status} data-professional={item.professional} data-placement={item.placement}>
+		<div class="tile-header">
+			<div class="tile-header-info">
+				<h4 class="header-info-container" onclick={handleTileToggle} data-collapse-id={item.Id} data-tile-type="item" data-expanded={item.itemExpanded}>
+					<div class="title-container">
+						<template lwc:if={item.itemExpanded}>
+							<lightning-icon icon-name="utility:chevronup" size="small" class="chevron-button"></lightning-icon>
+						</template>
+						<template lwc:else>
+							<lightning-icon icon-name="utility:chevrondown" size="small" class="chevron-button"></lightning-icon>
+						</template>
+
+						<div class="tile-title slds-truncate" title={item.Name}>{item.Name}</div>
+						<div class="slds-badge" title={item.translatedStatus}>{item.translatedStatus}</div>
+					</div>
+
+					<div class="subtitle-container">
+						<div class="tile-action-buttons">
+                            <lightning-button
+                                lwc:if={showFileDownloadLink}
+                                label="Download form"
+                                variant="base"
+                                class="download-button slds-m-right_x-small"
+                                title={labels.download}
+                                onclick={handleDownloadFile}
+                                data-record-id={item.Id}
+                                data-download-link={item.formDownloadLink}
+                                icon-name="utility:download"
+                            ></lightning-button>
+
+							<template lwc:if={allowUpload}>
+                                <c-file-upload-new
+                                    allow-upload={allowUpload}
+                                    onfileadded={handleFileAdded}
+                                    record-id={item.Id}
+                                    accepted-file-types={item.Dossier_item_definition__r.Accepted_file_types__c}
+                                    variant="minimal"
+                                    class="portal-upload-minimal"
+                                ></c-file-upload-new>
+							</template>
+
+							<template lwc:if={allowCancel}>
+								<lightning-button
+									variant="brand"
+									label={labels.notInterested}
+									onclick={handleCancel}
+									data-record-id={item.Id}
+								></lightning-button>
+							</template>
+
+							<template lwc:if={showSubmitButton}>
+								<lightning-button
+									variant="brand"
+									label={labels.submit}
+									onclick={handleSubmit}
+									data-record-id={item.Id}
+									disabled={submitDisabled}
+									title={labels.submit}
+								></lightning-button>
+							</template>
+
+							<template lwc:if={allowRecall}>
+								<lightning-button
+									variant="brand"
+									label={labels.recall}
+									onclick={handleRecall}
+									data-record-id={item.Id}
+									disabled={item.recallWarning}
+									title={labels.recall}
+								></lightning-button>
+							</template>
+						</div>
+					</div>
+				</h4>
+			</div>
+		</div>
+
+		<div class={tileBodyClass}>
+			<div class="slds-grid slds-wrap">
+				<template lwc:if={isRejected}>
+					<div class="slds-col slds-size_1-of-1">
+						<div class="slds-form-element rejected-reason">
+							<span class="slds-form-element__label">{labels.reasonRejection}</span>
+
+							<div class="slds-form-element__static">
+								<lightning-formatted-rich-text value={item.Reason_rejected_clarification__c}></lightning-formatted-rich-text>
+							</div>
+						</div>
+					</div>
+				</template>
+			</div>
+
+			<div class="slds-grid slds-wrap">
+				<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+					<template lwc:if={showRequirements}>
+						<div class="slds-form-element slds-form-element_readonly">
+							<span class="slds-form-element__label">{labels.requirements}</span>
+
+							<div class="slds-form-element__static">
+								<lightning-formatted-rich-text value={item.Dossier_item_definition__r.Requirements__c}></lightning-formatted-rich-text>
+								<lightning-formatted-rich-text value={item.Requirements_display__c}></lightning-formatted-rich-text>
+							</div>
+						</div>
+					</template>
+					
+					<template lwc:if={item.Dossier_item_applicability__c}>
+						<template lwc:if={item.Dossier_item_applicability__r.Share_with_customer__c}>
+							<div class="slds-form-element slds-form-element_readonly">
+								<span class="slds-form-element__label" title={labels.sharedWithCustomer}>{labels.sharedWithCustomer}</span>
+								
+								<div class="slds-form-element__control">
+									<div class="slds-form-element__static" title={labels.yes}>{labels.yes}</div>
+								</div>
+							</div>
+						</template>
+					</template>
+				</div>
+
+				<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+					<template lwc:if={item.Dossier_item_definition__r.Reason_requested__c}>
+						<div class="slds-form-element slds-form-element_readonly">
+							<span class="slds-form-element__label">{labels.reasonRequested}</span>
+
+							<div class="slds-form-element__static">
+								<lightning-formatted-rich-text value={item.Dossier_item_definition__r.Reason_requested__c}></lightning-formatted-rich-text>
+							</div>
+						</div>
+					</template>
+				</div>
+			</div>
+
+            <c-file-upload-list
+				lwc:if={submitTypeIsDocument}
+				allow-delete=true
+                onfilesetfordeletion={handleFileSetForDeletion}
+				record-id={item.Id}
+				allow-preview="true"
+				files-input={item.files}
+				class="portal-upload-list-only"
+			></c-file-upload-list>
+			
+			<c-edit-form
+				lwc:if={showEditForm}
+				data-form-id={item.Id}
+				record-id={item.Id}
+				layout-name={layoutName}
+				save-mode="mutation"
+				view-mode="fields"
+				show-save-button=true
+				onmutationrequestcreated={handleMutationRequestCreated}
+			></c-edit-form>
+
+			<c-mutation-request-edit-form
+				lwc:if={showMutationEditForm}
+				data-form-id={item.Id}
+				mutation-request-id={item.Mutation_request__c}
+				layout-name={layoutName}
+				show-save-button=true
+				show-cancel-button=true
+				onmutationrequestcreated={handleMutationRequestCreated}
+			></c-mutation-request-edit-form>
+			
+		</div>
+
+		<lightning-spinner lwc:if={item.loading} size="large"></lightning-spinner>
+	</div>
+</template>

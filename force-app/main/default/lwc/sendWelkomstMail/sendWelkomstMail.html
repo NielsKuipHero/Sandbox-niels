@@ -1,0 +1,73 @@
+<template>
+    <lightning-card class="sizeBig" title="Welkomstmail">
+        
+        <template if:true={isError}>
+            <article class="slds-card" data-show={showCard}>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-media">
+                        <div class="slds-media__figure">
+                            <lightning-icon
+                                icon-name="standard:incident"
+                                alternative-text="An incident occurred"
+                                size="medium"
+                                style="padding: 5px;"
+                                title="An incident occurred">
+                            </lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <p style="font-size: 1.01rem;">De volgende velden ontbreken nog: {errorMessage}</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </template>
+        
+        
+        
+        <div if:false={isError} class="slds-var-p-left_medium slds-var-p-bottom_medium slds-var-p-right_medium">
+            <lightning-input if:false={isError} class="" type="email" value={email} onchange={handleEmailChange} label="Aan:" read-only="true"></lightning-input>
+            <lightning-input if:false={isError} class="" type="text" value={subject} onchange={handleOnderwerpChange} label="Onderwerp" required="true"></lightning-input>
+            <lightning-input if:false={isError} class="slds-p-top_xx-small" type="text" value={otherRelevantDetails} label="Andere relevante details" read-only="true"></lightning-input>
+            <div class="slds-form-element__label slds-p-top_xx-small">
+                Hoofdtekst
+            </div>
+            <div if:false={isError} class="richText"></div>
+            
+            <lightning-input-rich-text if:false={isError} label="Hoofdtekst" style="font-size: 10px; font-family: sans-serif;" min-height="250px" class="slds-p-top_xx-small richText" onchange={handleBodyChange} value={body} formats="font, bold, italic, underline, strike,
+            list, indent, align, link, image, clean, code, code-block, background, header">     
+            </lightning-input-rich-text>
+            <div class="slds-p-top_xx-small">
+            <template if:false={isError} for:each={standardDocumentsAttachment} for:item="doc" for:index="index">
+                <div  if:false={isError} key={doc.Id}>
+                    <lightning-icon id={doc.Id} onclick={handleDeleteStandardFileAttachment} icon-name="utility:clear" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>
+                    <lightning-icon icon-name="utility:attach" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>{doc.Title}.{doc.FileExtension}
+                </div>
+            </template>
+            <template for:each={extraDocumentsAttachment} for:item="doc" for:index="index">
+                <div key={doc.documentId}>
+                    <lightning-icon id={doc.documentId} onclick={handleDeleteFileAttachment} icon-name="utility:clear" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>
+                    <lightning-icon icon-name="utility:attach" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>{doc.name}
+                </div>
+            </template>
+        </div>
+            <div if:false={isError} class="slds-p-top_xx-small">
+                <lightning-file-upload
+                    class="slds-p-top_xx-small"
+                    name="fileUploader"
+                    accept=".doc, .png, .jpg, .jpeg, .docx, .pdf, .mov, .ogg, .mpg, .mp4, .mp3, .wav"
+                    onuploadfinished={handleUploadAttachmentFinished}
+                    label="Bijlage toevoegen"
+                    multiple>
+                </lightning-file-upload>
+            </div>
+        </div>
+        <div if:false={isError} class="slds-grid slds-grid_align-center">
+            <template if:true={loading}>
+                <lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+            </template> 
+            <div class="slds-col slds-p-top_small">
+                <lightning-button if:false={isError} variant="brand" label="Verstuur" onclick={send} class=""></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

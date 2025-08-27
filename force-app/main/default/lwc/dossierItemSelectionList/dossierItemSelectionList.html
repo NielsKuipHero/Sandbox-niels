@@ -1,0 +1,87 @@
+<template>
+    <template lwc:if={dossierItemsPerPhase}>
+        <template for:each={dossierItemsPerPhase} for:item="phase">
+            <div key={phase.name} class="slds-p-around_small">
+                <div class="slds-text-heading_small slds-p-bottom_small overflow-hidden">{phase.label}</div>
+                <div class="slds-border_top" style="border-width: medium"></div>
+                <template for:each={phase.dossierItems} for:item="dossierItem">
+                    <div key={dossierItem.Id} class="slds-is-relative slds-size_1-of-1 slds-border_bottom">
+                        <div data-dossier-item-id={dossierItem.Id} class={dossierItem.styling.Class}>
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4 slds-large-size_4-of-5 slds-grid slds-grid_vertical slds-align-content-center">
+                                    <div class="slds-truncate item-name slds-vertical-align_center" title={dossierItem.Name}>{dossierItem.Name}</div>
+                                    <template lwc:if={dossierItem.hasActions}>
+                                        <div class="subtext slds-truncate" title={dossierItem.actions.LastActionBy}>{dossierItem.actions.Precursor}: {dossierItem.actions.LastActionBy}</div>
+                                        <div class="subtext slds-truncate">{labels.on}: <lightning-formatted-date-time value={dossierItem.actions.LastActionAt} month="short" day="2-digit" year="numeric"></lightning-formatted-date-time></div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+</template>
+
+<!-- <template>
+    <template lwc:if={dossierItemsPerPhase}>
+        <template for:each={dossierItemsPerPhase} for:item="phase">
+            <div key={phase.name} class="slds-p-around_small">
+                <div class="slds-text-heading_small slds-p-bottom_small overflow-hidden">{phase.label}</div>
+                <template for:each={phase.dossierItems} for:item="dossierItem">
+                    <div key={dossierItem.Id} class="slds-is-relative slds-size_1-of-1">
+                        <div data-dossier-item-id={dossierItem.Id} class={dossierItem.styling.Class}>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-grid slds-grid_vertical slds-align-content-center">
+                                    <div class="slds-truncate item-name slds-vertical-align_center" title={dossierItem.Name}>{dossierItem.Name}</div>
+                                    <template lwc:if={dossierItem.hasActions}>
+                                        <div class="subtext">{dossierItem.actions.Precursor}: {dossierItem.actions.LastActionBy}</div>
+                                        <div class="subtext">{labels.on}: <lightning-formatted-date-time value={dossierItem.actions.LastActionAt} month="short" day="2-digit" year="numeric"></lightning-formatted-date-time></div>
+                                    </template>
+                                </div>
+                                <div class="slds-col slds-grid slds-grid_vertical slds-align-content-center" data-label="Status">
+                                    <div class="slds-truncate slds-vertical-align_center slds-text-align_right" title={dossierItem.Status__c}>
+                                        <lightning-icon class={dossierItem.styling.IconClass} size="small" icon-name={dossierItem.styling.Icon}></lightning-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+</template> -->
+
+<!-- <template>
+    <template lwc:if={dossierItemsPerPhase}>
+        <table class="slds-table slds-table_cell-buffer">
+            <tbody>
+                <template for:each={dossierItemsPerPhase} for:item="phase">
+                    <tr key={phase.name}>
+                        <td colspan="2" class="slds-p-around_small">
+                            <div class="slds-text-heading_small overflow-hidden">{phase.label}</div>
+                        </td>
+                    </tr>
+                    <template for:each={phase.dossierItems} for:item="dossierItem">
+                        <tr key={dossierItem.Id} data-dossier-item-id={dossierItem.Id} class={dossierItem.styling.Class}>
+                            <td class="slds-cell-wrap">
+                                <div class="slds-truncate item-name" title={dossierItem.Name}>{dossierItem.Name}</div>
+                                <template lwc:if={dossierItem.hasActions}>
+                                    <div class="subtext">{dossierItem.actions.Precursor}: {dossierItem.actions.LastActionBy}</div>
+                                    <div class="subtext">{labels.on}: <lightning-formatted-date-time value={dossierItem.actions.LastActionAt} month="short" day="2-digit" year="numeric"></lightning-formatted-date-time></div>
+                                </template>
+                            </td>
+                            <td class="slds-cell-shrink">
+                                <div class="slds-truncate slds-text-align_right" title={dossierItem.Status__c}>
+                                    <lightning-icon class={dossierItem.styling.IconClass} size="small" icon-name={dossierItem.styling.Icon}></lightning-icon>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                </template>
+            </tbody>
+        </table>
+    </template>
+</template> -->

@@ -1,0 +1,61 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="ProjectController">
+  <lightning:notificationsLibrary aura:id="notifLib" />
+
+  <!--Let op dit is een externe resource. Dit moet meegenomen worden naar de productie.-->
+  <ltng:require styles="{!$Resource.multilineToastCSS}" />
+
+  <aura:attribute name="strProjectId" type="String" />
+  <aura:attribute name="strTypeOfUpdate" type="String" />
+  <aura:attribute name="strOkButtonLabel" type="String" />
+  <aura:attribute name="strMinumTerminationDate" type="String" />
+  <aura:attribute name="arrUpdateRecordStatus" type="ProjectResponseClass[]" />
+  <aura:attribute name="arrProjects" type="ProjectClass[]" />
+  <aura:handler name="init" value="{! this }" action="{! c.init }" />
+  <lightning:overlayLibrary aura:id="overlayLib" />
+  <div class="slds-form_horizontal slds-form slds-grid slds-wrap">
+    <div class="slds-size_1-of-3">
+      Naam
+    </div>
+    <div class="slds-size_1-of-3">
+      Functie
+    </div>
+    <div class="slds-size_1-of-3">
+      <aura:renderIf isTrue="{!v.strTypeOfUpdate == 'Prolongation'}">
+        Nieuwe contractdatum
+        <aura:set attribute="else">
+          Contractdatum beëindiging
+        </aura:set>
+      </aura:renderIf>
+    </div>
+  </div>
+  <hr />
+  <aura:iteration items="{! v.arrProjects}" var="item">
+    <div class="slds-form_horizontal slds-form slds-grid slds-wrap">
+      <div class="slds-size_1-of-3">
+        {! item.description }
+      </div>
+      <div class="slds-size_1-of-3">
+        {! item.functionDescription }
+      </div>
+      <aura:renderIf isTrue="{!v.strTypeOfUpdate == 'Prolongation'}">
+        <lightning:input type="date" class="slds-size_1-of-3" name="dateBusinessNew" label="contractdatum"
+          value="{! item.dateBusinessNew}" readonly="{! item.setReadOnly }"
+          fieldLevelHelp="{! item.SetReadOnlyText }" />
+        <aura:set attribute="else">
+          <aura:renderIf isTrue="{!v.strMinumTerminationDate > item.dateBusinessNew}">
+            <lightning:input type="date" class="slds-size_1-of-3" min="{!item.dateBusinessNew}" name="dateBusiness"
+              label="contractdatum" value="{! item.dateBusiness}" readonly="{! item.setReadOnly }" />
+
+            <aura:set attribute="else">
+              <lightning:input type="date" class="slds-size_1-of-3" min="{!v.strMinumTerminationDate}"
+                name="dateBusiness" label="contractdatum" value="{! item.dateBusiness}"
+                readonly="{! item.setReadOnly }" />
+            </aura:set>
+          </aura:renderIf>
+        </aura:set>
+      </aura:renderIf>
+    </div>
+  </aura:iteration>
+  <lightning:button name="cancel" label="Anuleer" onclick="{!c.handleCancel}" />
+  <lightning:button name="ok" label="{!v.strOkButtonLabel}" variant="brand" onclick="{!c.handleOK}" />
+</aura:component>

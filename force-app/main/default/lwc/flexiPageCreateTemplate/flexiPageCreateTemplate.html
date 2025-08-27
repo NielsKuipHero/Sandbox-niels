@@ -1,0 +1,180 @@
+<template>
+    <template lwc:if={section}>
+        <lightning-record-edit-form 
+            object-api-name={objectName} 
+            >
+            <div class="slds-grid slds-gutters">
+                <template 
+                    for:each={section.columns} 
+                    for:item="column">
+                    <div 
+                        class={column.class} 
+                        key={column.columnId}>
+                        <template 
+                            for:each={column.fields} 
+                            for:item="field">
+                            <!-- Related object fields in create mode -->
+                            <template lwc:if={field.onOtherObject}>
+                                <lightning-record-edit-form 
+                                    key={field.fieldId} 
+                                    object-api-name={field.objectName}>
+                                    <!-- Address fields -->
+                                    <template lwc:if={field.isAddress}>
+                                        <template lwc:if={field.usePicklistValues}>
+                                            <lightning-input-address 
+                                                show-address-lookup
+                                                address-label={field.addressLabel} 
+                                                street-label={labels.streetAddress}
+                                                city-label={labels.city} 
+                                                country-label={labels.country}
+                                                province-label={labels.province} 
+                                                postal-code-label={labels.postalCode}
+                                                onchange={handleAddressChange} 
+                                                data-field-id={field.fieldId}
+                                                data-field-name={field.objectRelativeFieldName}
+                                                data-object-name={field.objectName}
+                                                data-has-picklist-values={field.usePicklistValues}
+                                                province-options={field.provincePicklistValues}
+                                                country-options={field.countryPicklistValues}
+                                                street={field.value.street} 
+                                                city={field.value.city}
+                                                province={field.value.provinceCode} 
+                                                postal-code={field.value.postalCode}
+                                                country={field.value.countryCode} 
+                                                required={field.isRequired}
+                                                hide-province>
+                                            </lightning-input-address>
+                                        </template>
+                                        <template lwc:else>
+                                            <lightning-input-address 
+                                                show-address-lookup
+                                                address-label={field.addressLabel} 
+                                                street-label={labels.streetAddress}
+                                                city-label={labels.city} 
+                                                country-label={labels.country}
+                                                province-label={labels.province} 
+                                                postal-code-label={labels.postalCode}
+                                                onchange={handleAddressChange}
+                                                data-field-id={field.fieldId}
+                                                data-field-name={field.objectRelativeFieldName}
+                                                data-object-name={field.objectName}
+                                                data-has-picklist-values={field.usePicklistValues}
+                                                street={field.value.street} 
+                                                city={field.value.city}
+                                                province={field.value.province} 
+                                                postal-code={field.value.postalCode}
+                                                country={field.value.country} 
+                                                required={field.isRequired}
+                                                hide-province>
+                                            </lightning-input-address>
+                                        </template>
+                                    </template>
+                                    <!-- Regular fields -->
+                                    <template lwc:else>
+                                        <lightning-input-field 
+                                            field-name={field.objectRelativeFieldName}
+                                            onchange={handleFieldChange} 
+                                            data-field-id={field.fieldId}
+                                            data-field-name={field.objectRelativeFieldName}
+                                            data-object-name={field.objectName} 
+                                            value={field.value}
+                                            class={field.class}
+                                            required={field.isRequired}>
+                                        </lightning-input-field>
+                                        <div 
+                                            lwc:if={field.hasError} 
+                                            class="slds-form-element__help"
+                                            aria-live="assertive">
+                                            <span class="slds-p-left_xx-small slds-text-color_error">
+                                                {field.errorMessage}
+                                            </span>
+                                        </div>
+                                    </template>
+                                </lightning-record-edit-form>
+                            </template>
+
+                            <!-- Main object fields in create mode -->
+                            <template lwc:else>
+                                <!-- Address fields -->
+                                <template lwc:if={field.isAddress}>
+                                    <template lwc:if={field.usePicklistValues}>
+                                        <lightning-input-address 
+                                            key={field.fieldId} 
+                                            show-address-lookup
+                                            address-label={field.addressLabel} 
+                                            street-label={labels.streetAddress}
+                                            city-label={labels.city} 
+                                            country-label={labels.country}
+                                            province-label={labels.province} 
+                                            postal-code-label={labels.postalCode}
+                                            onchange={handleAddressChange} 
+                                            data-field-id={field.fieldId}
+                                            data-field-name={field.objectRelativeFieldName}
+                                            data-object-name={field.objectName}
+                                            data-has-picklist-values={field.usePicklistValues}
+                                            province-options={field.provincePicklistValues}
+                                            country-options={field.countryPicklistValues} 
+                                            street={field.value.street}
+                                            city={field.value.city} 
+                                            province={field.value.provinceCode}
+                                            postal-code={field.value.postalCode} 
+                                            country={field.value.countryCode}
+                                            required={field.isRequired}
+                                            hide-province>
+                                        </lightning-input-address>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-input-address 
+                                            key={field.fieldId} 
+                                            show-address-lookup
+                                            address-label={field.addressLabel} 
+                                            street-label={labels.streetAddress}
+                                            city-label={labels.city} 
+                                            country-label={labels.country}
+                                            province-label={labels.province} 
+                                            postal-code-label={labels.postalCode}
+                                            onchange={handleAddressChange} 
+                                            data-field-id={field.fieldId}
+                                            data-field-name={field.objectRelativeFieldName}
+                                            data-object-name={field.objectName}
+                                            data-has-picklist-values={field.usePicklistValues}
+                                            street={field.value.street} 
+                                            city={field.value.city}
+                                            province={field.value.province} 
+                                            postal-code={field.value.postalCode}
+                                            country={field.value.country}
+                                            required={field.isRequired}
+                                            hide-province>
+                                        </lightning-input-address>
+                                    </template>
+                                </template>
+                                <!-- Regular fields -->
+                                <template lwc:else>
+                                    <lightning-input-field 
+                                        key={field.fieldId}
+                                        field-name={field.objectRelativeFieldName} 
+                                        onchange={handleFieldChange}
+                                        data-field-id={field.fieldId} 
+                                        value={field.value}
+                                        data-object-name={field.objectName}
+                                        class={field.class} 
+                                        required={field.isRequired}>
+                                    </lightning-input-field>
+                                    <div 
+                                        key={field.fieldId} 
+                                        lwc:if={field.hasError} 
+                                        class="slds-form-element__help"
+                                        aria-live="assertive">
+                                        <span class="slds-p-left_xx-small slds-text-color_error">
+                                            {field.errorMessage}
+                                        </span>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </lightning-record-edit-form>
+    </template>
+</template>

@@ -1,0 +1,128 @@
+<template>
+    <lightning-button variant="brand" label={labels.activateUser} onclick={handleClick}></lightning-button>
+
+    <template if:true={isModalOpen}>
+        <template lwc:if={loaded}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={handleCancel}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close"
+                                size="small"></lightning-icon>
+                            <span class="slds-assistive-text">{labels.close}</span>
+                        </button>
+                        <h2 class="slds-modal__title slds-hyphenate">{labels.title}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning-spinner lwc:if={isLoading} alternative-text="Loading" size="small"></lightning-spinner>
+
+                        <!-- Confirmation screen -->
+                        <template lwc:if={showConfirmationScreen}>
+                            <div lwc:if={hasErrors}
+                                class="slds-notify slds-notify_alert slds-alert_error slds-p-bottom_medium"
+                                role="alert">
+                                <span class="slds-assistive-text">Error</span>
+                                <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small">
+                                    <lightning-icon icon-name="utility:error" size="small"
+                                        variant="inverse"></lightning-icon>
+                                </span>
+                                <ul>
+                                    <template for:each={errors} for:item="error">
+                                        <li key={error}>{error}</li>
+                                    </template>
+                                </ul>
+                            </div>
+                            <lightning-record-form mode="readonly" record-id={candidateId}
+                                object-api-name="cxsrec__cxsCandidate__c"
+                                fields={candidateFields}></lightning-record-form>
+                            <lightning-record-form mode="readonly" record-id={vendorId}
+                                object-api-name="Inkooprelatie__c" fields={vendorFields}></lightning-record-form>
+                        </template>
+                        <!-- Duplicate selection screen -->
+                        <template lwc:if={showDuplicateSelection}>
+                            <div class="slds-text-heading_small slds-m-bottom_medium">
+                                {labels.duplicateContactsFound}
+                            </div>
+                            <div class="slds-form-element__control">
+                                <fieldset class="slds-form-element" role="radiogroup">
+                                    <div class="slds-form-element__control">
+                                        <template for:each={duplicateContacts} for:item="contact">
+                                            
+                                            <div key={contact.Id} class="slds-visual-picker slds-visual-picker_vertical">
+                                                <input 
+                                                    type="radio" 
+                                                    id={contact.Id}
+                                                    value={contact.Id}
+                                                    name="contactSelection" 
+                                                    onchange={handleContactSelection}/>
+                                                <label for={contact.Id}>
+                                                    <span
+                                                        class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center">
+                                                        
+                                                        <article class="slds-tile slds-media">
+                                                            <div class="slds-media__figure">
+                                                                <span class="slds-icon_container" title="group">
+                                                                    <svg class="slds-icon slds-icon-standard-groups" aria-hidden="true">
+                                                                      <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#groups"></use>
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                            
+                                                            
+                                                            <div class="slds-media__body">
+                                                                <h3 class="slds-tile__title slds-truncate" title={contact.Name}>
+                                                                    <a href={contact.url} target="_blank">{contact.Name}</a>
+                                                                </h3>
+                                                                <div class="slds-tile__detail">
+                                                                    <dl class="slds-list_horizontal slds-wrap">
+                                                                    <dt class="slds-item_label slds-text-color_weak slds-truncate" title={labels.name}>{labels.name}:</dt>
+                                                                    <dd class="slds-item_detail slds-truncate" title="Description for first label">{contact.Name}</dd>
+                                                                    <dt class="slds-item_label slds-text-color_weak slds-truncate" title={labels.email}>{labels.email}:</dt>
+                                                                    <dd class="slds-item_detail slds-truncate" title="Description for second label">{contact.Email}</dd>
+                                                                    </dl>
+                                                                </div>
+                                                            </div>
+                                                        </article>
+
+                                                    </span>
+                                                    <span class="slds-icon_container slds-visual-picker__text-check">
+                                                        <svg class="slds-icon slds-icon-text-check slds-icon_x-small"
+                                                            aria-hidden="true">
+                                                            <use
+                                                                xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#check">
+                                                            </use>
+                                                        </svg>
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <template lwc:if={showConfirmationScreen}>
+                            <lightning-button label={labels.cancel} onclick={handleCancel}
+                                class="slds-m-right_x-small"></lightning-button>
+                            <lightning-button variant="brand" label={labels.confirm} onclick={handleConfirm}
+                                disabled={hasErrors}></lightning-button>
+                        </template>
+                        <template lwc:if={showDuplicateSelection}>
+                            <lightning-button label={labels.cancel} onclick={handleCancel}
+                                class="slds-m-right_x-small"></lightning-button>
+                            <lightning-button variant="brand" label={labels.confirm}
+                                onclick={handleConfirmContactSelection} disabled={noContactSelected}></lightning-button>
+                        </template>
+                    </footer>
+                </div>
+
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+        <template lwc:else>
+            <lightning-spinner></lightning-spinner>
+        </template>
+    </template>
+</template>

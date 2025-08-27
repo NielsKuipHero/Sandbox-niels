@@ -1,0 +1,23 @@
+.submitted   {
+    background-color: var(--slds-g-color-palette-blue-80);
+}
+
+.open {
+    background-color: var(--slds-g-color-palette-neutral-95);
+}
+
+.approved {
+    background-color: var(--slds-g-color-success-base-80);
+}
+
+.rejected { 
+    background-color: var(--slds-g-color-error-base-70);
+}
+
+.cancelled {
+    background-color: var(--slds-g-color-palette-neutral-65);
+}
+
+.completed {
+    background-color: var(--slds-g-color-success-base-80);
+}

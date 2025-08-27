@@ -1,0 +1,38 @@
+:host(.no-form-element-margin) .slds-form-element {
+	margin-bottom: 0;
+}
+
+.time-input-container {
+	position: relative;
+}
+
+.time-input-wrapper {
+	display: flex;
+	align-items: center;
+}
+
+.hours-input {
+	flex: 1;
+}
+
+.time-separator {
+	margin: 0 4px;
+	font-weight: bold;
+	align-self: flex-end;
+	padding-bottom: 7px;
+}
+
+.minutes-input {
+	flex: 1;
+}
+
+.time-mask-input {
+	font-family: monospace;
+	letter-spacing: 1px;
+}
+
+.error-message {
+	color: #c23934;
+	font-size: 0.75rem;
+	margin-top: 0.25rem;
+}

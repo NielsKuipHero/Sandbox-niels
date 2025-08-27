@@ -1,0 +1,71 @@
+<template>
+	<div class="slds-m-bottom_small">
+		<div class="slds-grid slds-gutters slds-wrap">
+			<div class="slds-col slds-size_1-of-3">
+				<div class="slds-grid slds-gutters slds-wrap">
+					<div class="slds-col slds-size_1-of-2">
+						<c-searchable-combobox
+							lwc:if={costCenterEnabled}
+							class="no-form-element-margin"
+							label={labels.costCenter}
+							variant="label-hidden"
+							options={costCenterOptions}
+							onchange={handleInputChange}
+							value={rowData.Timesheet_entry_specification__c}
+							disabled={isDisabled}
+							data-uuid={rowData.uuid}
+							data-field="Timesheet_entry_specification__c"
+						></c-searchable-combobox>
+					</div>
+
+					<div class="slds-col slds-size_1-of-2">
+						<c-searchable-combobox
+							class="no-form-element-margin"
+							label={labels.rate}
+							variant="label-hidden"
+							options={ratePercentageOptions}
+							onchange={handleInputChange}
+							value={rowData.Rate_percentage__c}
+							required="true"
+							disabled={isDisabled}
+							data-uuid={rowData.uuid}
+							data-field="Rate_percentage__c"
+							choose-first-as-default="true"
+						></c-searchable-combobox>
+					</div>
+				</div>
+			</div>
+
+			<div class="slds-col slds-size_2-of-3 row-wrapper">
+				<div class="slds-grid slds-gutters slds-wrap">
+					<template for:each={rowData.days} for:item="day">
+						<div key={day.Date__c} class={day.class}>
+							<c-time-input
+								lwc:if={day.render}
+								label={labels.time}
+								variant="label-hidden"
+								onchange={handleInputChange}
+								value={day.Duration__c}
+								class="no-form-element-margin"
+								disabled={isDisabled}
+								data-uuid={day.uuid}
+								data-field="Duration__c"
+							></c-time-input>
+
+							<input lwc:else type="text" class="slds-input" disabled />
+						</div>
+					</template>
+				</div>
+
+				<template lwc:if={isDisabled}></template>
+				<lightning-icon
+					lwc:else
+					icon-name="utility:close"
+					class="remove-row-icon"
+					onclick={handleRemoveRow}
+					size="x-small"
+				></lightning-icon>
+			</div>
+		</div>
+	</div>
+</template>

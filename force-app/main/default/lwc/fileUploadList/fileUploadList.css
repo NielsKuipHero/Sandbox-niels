@@ -1,0 +1,115 @@
+/* Host styles for different variants */
+:host(.portal-upload-list-only) .file-list .file-list-item {
+	padding: .5rem 1rem;
+	background: #efefef;
+	border-radius: .5rem;
+	border: 1px solid #ccc;
+}
+
+/* File list container */
+.file-list {
+	padding: .5rem 0;
+}
+
+/* File list header */
+.file-list-header {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+/* File list items */
+.file-list .file-list-item {
+	margin-top: .5rem;
+	position: relative;
+}
+
+/* Progress bar */
+.file-list .slds-progress-bar__value {
+    transition: width .5s ease-in-out;
+}
+
+/* File container */
+.file-container {
+	display: flex;
+	gap: .5rem;
+	align-items: center;
+}
+
+.file-container .file-info-container {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.file-container.uploading .file-info-container {
+	flex : 1;
+}
+
+.file-container.uploaded .file-info-container {
+	flex: 0 1 auto;
+}
+
+/* Action buttons */
+.file-container .action-buttons{
+	display: flex;
+	flex-direction: row;
+	gap: .25rem;
+	align-items: center;
+}
+
+/* Preview and delete buttons */
+.preview-button,
+.delete-button {
+	cursor: pointer;
+	padding: 1px 2px;
+}
+
+.preview-button:active,
+.delete-button:active {
+	box-shadow: inset 0 0 3px rgba(0, 0, 0, .1);
+    outline: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+}
+
+.preview-button:hover {
+	--sds-c-icon-color-foreground-default: var(--color-brand);
+}
+
+.preview-button:focus,
+.preview-button:active {
+	--sds-c-icon-color-background: var(--color-brand);
+	--sds-c-icon-color-foreground-default: #fff;
+}
+
+.delete-button:hover {
+	--sds-c-icon-color-foreground-default: var(--color-error);
+}
+
+.delete-button:focus,
+.delete-button:active {
+	--sds-c-icon-color-background: var(--color-error);
+	--sds-c-icon-color-foreground-default: #fff;
+}
+
+/* UNUSED STYLES - COMMENTED OUT */
+/*
+.file-list .slds-col {
+	position: relative;
+}
+
+:host(.portal-upload) .file-info-container {
+	font-size: 1.1rem;
+}
+
+:host(.portal-upload-minimal) {
+	display: inline-block;
+}
+
+:host(.portal-upload-minimal) .portal-upload-minimal {
+	margin-bottom: 0;
+}
+
+.file-counter {
+	position: relative;
+}
+*/

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <assignments>
+        <description>Converts Date to string with format &quot;DD-MM-YYYY</description>
+        <name>Convert_date_to_string</name>
+        <label>Convert date to string</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>Converted_date</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>String_from_date</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Converts Date to string in &quot;DD-MM-YYYY&quot; format</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>String_from_date</name>
+        <dataType>String</dataType>
+        <expression>TEXT(DAY({!Date_to_convert}))+&apos;-&apos;+TEXT(MONTH({!Date_to_convert}))+&apos;-&apos;+TEXT(YEAR({!Date_to_convert}))</expression>
+    </formulas>
+    <interviewLabel>Date to string convert {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Date to string convert</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Convert_date_to_string</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Date as string &quot;DD-MM-YYYY&quot;</description>
+        <name>Converted_date</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Provide a Date field. It will be returned as a string with format &quot;DD-MM-YYYY&quot;</description>
+        <name>Date_to_convert</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

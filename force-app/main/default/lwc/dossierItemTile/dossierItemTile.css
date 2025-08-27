@@ -1,0 +1,178 @@
+/* Main tile container */
+.tile {
+	background: #fff;
+	border: 1px solid var(--slds-g-color-neutral-base-90, #e5e5e5);
+	border-radius: .25rem;
+	padding: 1rem;
+	position: relative; /* For spinner positioning */
+}
+
+.tile + .tile {
+	margin-top: 1rem;
+}
+
+.tile.loading {
+	position: relative;
+}
+
+/* Status styling */
+.tile.status-rejected {
+	padding-left: 1rem;
+	border-left: 3px solid var(--color-status-rejected);
+}
+
+.tile.status-submitted {
+	padding-left: 1rem;
+	border-left: 3px solid var(--color-status-submitted);
+}
+
+.tile.status-approved {
+	padding-left: 1rem;
+	border-left: 3px solid var(--color-status-approved);
+}
+
+/* Badge styling */
+.slds-badge {
+	display: inline-block;
+}
+
+.tile.status-rejected .slds-badge,
+.slds-badge.badge-rejected {
+	color: #fff;
+	background-color: rgba(var(--color-status-rejected-rgb), .8);
+	border-color: var(--color-status-rejected);
+}
+
+.tile.status-submitted .slds-badge,
+.slds-badge.badge-submitted {
+	color: #fff;
+	background-color: rgba(var(--color-status-submitted-rgb), .8);
+	border-color: var(--color-status-submitted);
+}
+
+.tile.status-approved .slds-badge,
+.slds-badge.badge-approved {
+	color: #fff;
+	background-color: rgba(var(--color-status-approved-rgb), .8);
+	border-color: var(--color-status-approved);
+}
+
+/* Global styles */
+:host {
+	--dxp-c-spinner-color-background: rgba(255,255,255,.7);
+}
+
+/* Tile header */
+.tile-header {
+	/* padding-bottom: 1rem; */ /* Commented out as it's commented in original */
+}
+
+.tile-header-info {
+	flex-grow: 1;
+	overflow: hidden;
+}
+
+/* Header info container */
+.header-info-container {
+	display: flex;
+	gap: .5rem;
+	cursor: pointer;
+	align-items: center;
+}
+
+.header-info-container .title-container,
+.header-info-container .subtitle-container {
+	display: flex;
+	flex-direction: row;
+	gap: .5rem;
+	align-items: center;
+}
+
+.header-info-container .title-container {
+	min-width: 0;
+	flex: 0 1 auto;
+}
+
+@media (min-width: 1024px) {
+	.header-info-container .subtitle-container {
+		flex: 1
+	}
+}
+
+@media (max-width: 1023px) {
+	.header-info-container {
+		flex-direction: column;
+		align-items: stretch;
+		gap: .25rem;
+		margin-bottom: .5rem;
+	}
+
+	.header-info-container .subtitle-container {
+		flex: 1
+	}
+}
+
+/* Chevron button */
+.chevron-button:hover,
+.chevron-button:focus {
+	--sds-c-icon-color-foreground-default: var(--color-brand);
+}
+
+/* Item name */
+.tile-title {
+	font-weight: 600;
+}
+
+/* Action buttons */
+.tile-action-buttons {
+	margin-left: auto;
+	display: flex;
+	gap: .5rem;
+	align-items: center;
+}
+
+@media (max-width: 1023px) {
+	.tile-action-buttons {
+		margin-left: 0;
+		margin-top: .5rem;
+	}
+}
+
+/* Tile body */
+.tile-body.show {
+	padding: 1rem 2rem 0;
+	display: block;
+}
+
+.tile-body.hide {
+	display: none;
+}
+
+/* Rejected reason styling */
+.rejected-reason {
+	background: rgba(var(--color-status-rejected-rgb), .2);
+	border: 1px solid var(--color-status-rejected);
+	padding: .25rem .5rem;
+	border-radius: .25rem;
+}
+
+.pending-disclaimer {
+	background: rgba(var(--color-warning-softer-rgb), .2);
+	border: 1px solid var(--color-warning-softer);
+	padding: .25rem .5rem;
+	border-radius: .25rem;
+}
+
+/* Form elements */
+.slds-form-element_readonly {
+	border-bottom: none;
+}
+
+/* File upload components */
+/* .portal-upload-minimal {
+	margin-right: 0.5rem;
+} */
+
+.portal-upload-list-only {
+	margin-top: 1rem;
+}

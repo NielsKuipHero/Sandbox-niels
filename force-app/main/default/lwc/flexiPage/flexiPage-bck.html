@@ -1,0 +1,301 @@
+<template>
+    <template lwc:if={configLoaded}>
+        <template lwc:if={dataLoaded}>
+            <!-- SECTIONS -->
+            <template lwc:if={asSections}>
+                <template for:each={sections} for:item="section">
+                    <section key={section.sectionId} class={section.class}>
+                        <template lwc:if={hideSections}>
+                        </template>
+                        <template lwc:else>
+                            <div class="slds-section__title">
+                                <button aria-expanded={section.isOpen} class="slds-button slds-section__title-action"
+                                    data-name={section.sectionName} onclick={toggleSection}>
+                                    <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left"
+                                        aria-hidden="true">
+                                        <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                                    </svg>
+                                    <span class="slds-truncate" title={section.sectionName}>{section.sectionName}</span>
+                                </button>
+                            </div>
+                        </template>
+                        <div class="slds-section__content slds-m-left_small slds-m-right_small">
+                            <template lwc:if={readOnly}>
+                                <lightning-record-view-form record-id={recordId} object-api-name={objectApiName}>
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <template for:each={section.columns} for:item="column">
+                                            <div key={column.columnId} class={column.class}>
+                                                <template for:each={column.fields} for:item="field">
+                                                    <template lwc:if={field.onOtherObject}>
+                                                        <lightning-record-view-form key={field.fieldId}
+                                                            record-id={field.recordId}
+                                                            object-api-name={field.objectName}>
+                                                            <lightning-output-field
+                                                                field-name={field.fieldName}></lightning-output-field>
+                                                        </lightning-record-view-form>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <lightning-output-field key={field.fieldId}
+                                                            field-name={field.fieldId}>
+                                                        </lightning-output-field>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </lightning-record-view-form>
+                            </template>
+                            <template lwc:else>
+                                <lightning-record-edit-form 
+                                    record-id={recordId} 
+                                    object-api-name={objectApiName}
+                                    onsuccess={handleSuccess}
+                                    onerror={handleError}>
+                                    <lightning-messages></lightning-messages>
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <template for:each={section.columns} for:item="column">
+                                            <div key={column.columnId} class={column.class}>
+                                                <template for:each={column.fields} for:item="field">
+                                                    <template lwc:if={field.onOtherObject}>
+                                                        <!-- on other -->
+                                                        <lightning-record-edit-form key={field.fieldId}
+                                                            record-id={field.recordId}
+                                                            object-api-name={field.objectName}
+                                                            onsuccess={handleSuccess}
+                                                            onerror={handleError}>
+                                                            <!-- is address
+                                                            {field.isAddress} -->
+                                                            <template lwc:if={field.isAddress}>
+                                                                <lightning-input-address
+                                                                    show-address-lookup
+                                                                    show-compact-address
+                                                                    address-label="Address"
+                                                                    street-label="Street Line 1"
+                                                                    subpremise-label="Street Line 2"
+                                                                    city-label="City"
+                                                                    country-label="Country"
+                                                                    province-label="Province"
+                                                                    postal-code-label="Postal Code">
+                                                                </lightning-input-address>
+                                                            </template>
+                                                            <template lwc:else>
+                                                                <lightning-input-field field-name={field.fieldName}
+                                                                    onchange={handleFieldChange}
+                                                                    required={field.isRequired}></lightning-input-field>
+                                                            </template>
+                                                            <div class="slds-var-m-top_medium slds-hide">
+                                                                <lightning-button variant="brand" type="submit"
+                                                                    label="Save"
+                                                                    class="slds-hide hidden-button"></lightning-button>
+                                                            </div>
+                                                        </lightning-record-edit-form>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <template lwc:if={field.isReadOnly}>
+                                                            <lightning-output-field key={field.fieldId}
+                                                                field-name={field.fieldId}></lightning-output-field>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <lightning-input-field key={field.fieldId}
+                                                                field-name={field.fieldId} onchange={handleFieldChange}
+                                                                required={field.isRequired}></lightning-input-field>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    <div class="slds-var-m-top_medium slds-hide">
+                                        <lightning-button variant="brand" type="submit" label="Save"
+                                            class="slds-hide hidden-button"></lightning-button>
+                                    </div>
+                                </lightning-record-edit-form>
+                            </template>
+                        </div>
+                    </section>
+                </template>
+            </template>
+
+            <!-- TABS -->
+            <template lwc:if={asTabs}>
+                <lightning-tabset>
+                    <template for:each={sections} for:item="section">
+                        <lightning-tab label={section.sectionName} key={section.sectionId} class={section.class}>
+                            <template lwc:if={hideSections}>
+                            </template>
+                            <template lwc:else>
+                            </template>
+                            <div class="slds-section__content slds-m-left_small slds-m-right_small">
+                                <template lwc:if={readOnly}>
+                                    <lightning-record-view-form record-id={recordId} object-api-name={objectApiName}>
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <template for:each={section.columns} for:item="column">
+                                                <div key={column.columnId} class={column.class}>
+                                                    <template for:each={column.fields} for:item="field">
+                                                        <template lwc:if={field.onOtherObject}>
+                                                            <lightning-record-view-form key={field.fieldId}
+                                                                record-id={field.recordId}
+                                                                object-api-name={field.objectName}>
+                                                                <lightning-output-field
+                                                                    field-name={field.fieldName}></lightning-output-field>
+                                                            </lightning-record-view-form>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <lightning-output-field key={field.fieldId}
+                                                                field-name={field.fieldId}></lightning-output-field>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </lightning-record-view-form>
+                                </template>
+                                <template lwc:else>
+                                    <lightning-record-edit-form 
+                                        record-id={recordId} 
+                                        object-api-name={objectApiName}
+                                        onsuccess={handleSuccess}
+                                        onerror={handleError}>
+                                        <div class="slds-grid slds-wrap slds-gutters">
+                                            <template for:each={section.columns} for:item="column">
+                                                <div key={column.columnId} class={column.class}>
+                                                    <template for:each={column.fields} for:item="field">
+                                                        <template lwc:if={field.onOtherObject}>
+                                                            <lightning-record-edit-form 
+                                                                key={field.fieldId}
+                                                                record-id={field.recordId}
+                                                                object-api-name={field.objectName}
+                                                                onsuccess={handleSuccess}
+                                                                onerror={handleError}>
+                                                                <lightning-input-field field-name={field.fieldName}
+                                                                    onchange={handleFieldChange}
+                                                                    required={field.isRequired}></lightning-input-field>
+                                                                <div class="slds-var-m-top_medium slds-hide">
+                                                                    <lightning-button variant="brand" type="submit"
+                                                                        label="Save"
+                                                                        class="slds-hide hidden-button"></lightning-button>
+                                                                </div>
+                                                            </lightning-record-edit-form>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <template lwc:if={field.isReadOnly}>
+                                                                <lightning-output-field key={field.fieldId}
+                                                                    field-name={field.fieldId}></lightning-output-field>
+                                                            </template>
+                                                            <template lwc:else>
+                                                                <lightning-input-field key={field.fieldId}
+                                                                    field-name={field.fieldId}
+                                                                    onchange={handleFieldChange}
+                                                                    required={field.isRequired}></lightning-input-field>
+                                                            </template>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        <div class="slds-var-m-top_medium slds-hide">
+                                            <lightning-button variant="brand" type="submit" label="Save"
+                                                class="slds-hide hidden-button"></lightning-button>
+                                        </div>
+                                    </lightning-record-edit-form>
+                                </template>
+                            </div>
+                        </lightning-tab>
+                    </template>
+                </lightning-tabset>
+            </template>
+
+            <!-- FIELDS -->
+            <template lwc:if={asFields}>
+                <template for:each={sections} for:item="section">
+                    <!-- <lightning-tab label={section.sectionName} key={section.sectionId} class={section.class}>
+                        <template lwc:if={hideSections}>
+                        </template>
+                        <template lwc:else>
+                        </template>
+                        <div class="slds-section__content slds-m-left_small slds-m-right_small"> -->
+                    <template lwc:if={readOnly}>
+                        <lightning-record-view-form key={section.sectionId} record-id={recordId}
+                            object-api-name={objectApiName}>
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <template for:each={section.columns} for:item="column">
+                                    <div key={column.columnId} class={column.class}>
+                                        <template for:each={column.fields} for:item="field">
+                                            <template lwc:if={field.onOtherObject}>
+                                                <lightning-record-view-form key={field.fieldId}
+                                                    record-id={field.recordId} object-api-name={field.objectName}>
+                                                    <lightning-output-field
+                                                        field-name={field.fieldName}></lightning-output-field>
+                                                </lightning-record-view-form>
+                                            </template>
+                                            <template lwc:else>
+                                                <lightning-output-field key={field.fieldId}
+                                                    field-name={field.fieldId}></lightning-output-field>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-record-view-form>
+                    </template>
+                    <template lwc:else>
+                        <lightning-record-edit-form 
+                            key={section.sectionId} 
+                            record-id={recordId}
+                            object-api-name={objectApiName}
+                            onsuccess={handleSuccess}
+                            onerror={handleError}>
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <template for:each={section.columns} for:item="column">
+                                    <div key={column.columnId} class={column.class}>
+                                        <template for:each={column.fields} for:item="field">
+                                            <template lwc:if={field.onOtherObject}>
+                                                <lightning-record-edit-form 
+                                                    key={field.fieldId}
+                                                    record-id={field.recordId} 
+                                                    object-api-name={field.objectName}
+                                                    onsuccess={handleSuccess}
+                                                    onerror={handleError}>
+                                                    <lightning-input-field field-name={field.fieldName}
+                                                        onchange={handleFieldChange}
+                                                        required={field.isRequired}></lightning-input-field>
+                                                    <div class="slds-var-m-top_medium slds-hide">
+                                                        <lightning-button variant="brand" type="submit" label="Save"
+                                                            class="slds-hide hidden-button"></lightning-button>
+                                                    </div>
+                                                </lightning-record-edit-form>
+                                            </template>
+                                            <template lwc:else>
+                                                <template lwc:if={field.isReadOnly}>
+                                                    <lightning-output-field key={field.fieldId}
+                                                        field-name={field.fieldId}></lightning-output-field>
+                                                </template>
+                                                <template lwc:else>
+                                                    <lightning-input-field key={field.fieldId}
+                                                        field-name={field.fieldId} onchange={handleFieldChange}
+                                                        required={field.isRequired}></lightning-input-field>
+                                                </template>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="slds-var-m-top_medium slds-hide">
+                                <lightning-button variant="brand" type="submit" label="Save"
+                                    class="slds-hide hidden-button"></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </template>
+                    <!-- </div>
+                    </lightning-tab> -->
+                </template>
+            </template>
+            <!-- </template> -->
+            <template if:false={dataLoaded}>
+                <!-- <div style="position: relative; min-height: 80px;"> -->
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                <!-- </div> -->
+            </template>
+        </template>
+    </template>
+</template>

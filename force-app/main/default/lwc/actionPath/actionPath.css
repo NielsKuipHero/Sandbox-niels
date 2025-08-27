@@ -1,0 +1,12 @@
+.status-container {
+    display: flex;
+    justify-content: center;
+}
+
+.complete-icon {
+    --slds-c-icon-color-foreground-default: #fff;
+}
+
+.inactive {
+    color: #c2c2c2;
+}

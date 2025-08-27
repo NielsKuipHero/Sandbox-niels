@@ -1,0 +1,57 @@
+.row-wrapper {
+	display: flex;
+	align-items: center;
+}
+
+.registration-cell {
+	position: relative;
+}
+
+.edit-popup-icon {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+	cursor: pointer;
+	font-size: 0.75rem;
+	color: #706e6b;
+}
+
+.edit-popup-icon:hover,
+.edit-popup-icon:focus {
+	color: #0070d2;
+}
+
+/* TODO vertically align icon */
+.edit-popup-icon {
+	cursor: pointer;
+	font-size: 1rem;
+	color: #706e6b;
+}
+
+.edit-popup-icon:hover,
+.edit-popup-icon:focus {
+	color: #0070d2;
+}
+
+.remove-row-icon {
+	cursor: pointer;
+	--sds-c-icon-color-foreground-default: #444;
+	width: 1.1rem;
+    text-align: right;
+    margin-left: 1rem;
+}
+
+.remove-row-icon:hover,
+.remove-row-icon:focus {
+	--sds-c-icon-color-foreground-default: var(--color-error-softer);
+}
+
+.is-weekend {
+	/* background-color: #f3f3f3; */
+}
+
+.registration-cell {
+	display: flex;
+	/* padding-right: 1.5rem; */
+	align-items: center;
+}

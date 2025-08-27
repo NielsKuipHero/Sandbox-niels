@@ -1,0 +1,566 @@
+/* Host Styles */
+:host {
+  --step-transition-duration: 0.3s;
+  --step-transition-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* Hero palette */
+  --hero-blue: #00447C;
+  --hero-orange: #F37321;
+  --hero-light: #D3E6F0;
+  /* Map primary brand tokens locally to hero blue */
+  --slds-c-color-brand: var(--hero-blue);
+  --slds-c-color-border-brand: var(--hero-blue);
+  --slds-c-color-background-brand-10: rgba(0, 68, 124, 0.06);
+}
+
+/* Step Container Animations */
+.step-container {
+  opacity: 0;
+  transform: translateX(1rem);
+  transition: all var(--step-transition-duration) var(--step-transition-easing);
+}
+
+.step-container--active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.step-container--complete {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Card Enhancements */
+.step-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--slds-c-card-shadow, 0 2px 2px 0 rgba(0, 0, 0, 0.1));
+}
+
+.step-card:hover {
+  box-shadow: var(--slds-c-card-shadow-hover, 0 4px 8px 0 rgba(0, 0, 0, 0.12));
+  transform: translateY(-1px);
+}
+
+.step-card--packages { border-top: 3px solid var(--hero-blue); }
+.step-card--info { border-top: 3px solid var(--hero-blue); }
+.step-card--services { border-top: 3px solid var(--hero-blue); }
+.step-card--summary { border-top: 3px solid var(--hero-blue); }
+.step-card--placements { border-top: 3px solid var(--hero-blue); }
+
+/* Bundle Cards */
+.bundle-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  background-color: var(--slds-c-color-background-alt);
+}
+
+.bundle-card[class*="--selected"],
+.bundle-card.bundle-card--selected {
+  border-color: var(--slds-c-color-brand);
+  background-color: var(--slds-c-color-background-brand-10, rgba(1, 118, 211, 0.1));
+  box-shadow: 0 0 0 1px var(--slds-c-color-brand);
+}
+
+/* Horizontal Bundle Cards */
+.bundle-card-horizontal {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid var(--slds-c-color-border);
+  background-color: var(--slds-c-color-background);
+  min-height: 300px;
+}
+
+/* Top blue accent for all bundle cards (including highlighted) */
+.bundle-card-horizontal::before {
+  content: '';
+  position: absolute;
+  top: 2px; /* align inside border */
+  left: 2px;
+  right: 2px;
+  height: 3px;
+  background-color: var(--hero-blue);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.bundle-card-horizontal:hover {
+  border-color: var(--hero-blue);
+  background-color: rgba(0, 68, 124, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.12);
+}
+
+.bundle-card-horizontal:focus {
+  outline: 2px solid var(--slds-c-color-brand);
+  outline-offset: 2px;
+}
+
+.bundle-card-horizontal[data-bundle-id] {
+  position: relative;
+}
+
+/* Selected state for horizontal bundle cards */
+.bundle-card-horizontal.bundle-card--selected,
+.bundle-card-horizontal[class*="--selected"] {
+  border-color: var(--hero-blue);
+  background-color: rgba(0, 68, 124, 0.1);
+  box-shadow: 0 0 0 2px var(--hero-blue);
+}
+
+/* Highlighted bundle */
+/* Highlighted bundle uses orange sparingly */
+.bundle-card--highlight {
+  border-color: var(--hero-blue) !important;
+  background: linear-gradient(180deg, rgba(243, 115, 33, 0.12) 0%, rgba(243, 115, 33, 0.06) 100%);
+  box-shadow: 0 0 0 2px var(--hero-blue);
+  position: relative;
+}
+
+/* Keep orange background even when highlighted card is selected */
+.bundle-card-horizontal.bundle-card--highlight.bundle-card--selected {
+  border-color: var(--hero-blue) !important;
+  background: linear-gradient(180deg, rgba(243, 115, 33, 0.12) 0%, rgba(243, 115, 33, 0.06) 100%);
+  box-shadow: 0 0 0 2px var(--hero-blue);
+}
+
+.bundle-card--highlight .slds-card__header h3 { color: var(--hero-blue); }
+
+/* Consistent plain text prices (no pills) */
+/* Other services row price */
+.service-option .price-badge,
+.service-option .service-price {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: var(--hero-blue);
+  font-weight: 700;
+}
+
+/* Bundle price/footer pinned bottom-right */
+.bundle-price-footer {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.bundle-price-footer .price-badge {
+  position: static; /* no absolute */
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: var(--hero-blue);
+  font-weight: 400; /* not bold */
+  font-size: 1.25rem; /* prominent, similar to title */
+  line-height: 1.2;
+}
+
+.bundle-price-footer .bundle-discount {
+  position: static;
+  transform: none;
+  margin-top: 0.15rem;
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: var(--slds-c-color-text-success);
+  font-weight: 500;
+  font-size: 0.95rem; /* slightly smaller under price */
+  padding: 0;
+}
+
+.highlight-badge {
+  background-color: var(--hero-orange);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Bundle Grid */
+.bundle-grid {
+  justify-content: center;
+}
+
+.bundle-grid .slds-col {
+  display: flex;
+}
+
+.bundle-grid .bundle-card-horizontal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bundle-grid .bundle-card-horizontal .slds-card__body {
+  flex: 1;
+  padding-bottom: 3rem; /* make space for bottom price/footer */
+}
+
+/* Service List in Bundle Cards */
+.service-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.service-list .slds-media {
+  align-items: flex-start;
+}
+
+.bundle-card:hover {
+  border-color: var(--hero-blue);
+  background-color: rgba(0, 68, 124, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.12);
+}
+
+.bundle-card:focus {
+  outline: 2px solid var(--slds-c-color-brand);
+  outline-offset: 2px;
+}
+
+.bundle-card--selected {
+  border-color: var(--hero-blue);
+  background-color: rgba(0, 68, 124, 0.1);
+  box-shadow: 0 0 0 1px var(--hero-blue);
+}
+
+/* Placement Cards */
+.placement-card {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  background-color: var(--slds-c-color-background-alt);
+}
+
+.placement-card:hover {
+  border-color: var(--hero-blue);
+  background-color: rgba(0, 68, 124, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.12);
+}
+
+.placement-card:focus { outline: 2px solid var(--hero-blue); outline-offset: 2px; }
+
+.placement-card--selected {
+  border-color: var(--hero-blue);
+  background-color: rgba(0, 68, 124, 0.1);
+  box-shadow: 0 0 0 1px var(--hero-blue);
+}
+
+/* Selection Indicator */
+.selection-indicator {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--hero-blue);
+  border-radius: 50%;
+  background-color: var(--hero-light);
+  transition: all 0.2s ease;
+}
+
+.selection-indicator--disabled {
+  opacity: 0.4;
+  background-color: var(--slds-c-color-background-alt-2);
+  border-color: var(--slds-c-color-border-weak);
+}
+
+/* Service Options */
+.service-option {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.service-option:hover {
+  background-color: var(--slds-c-color-background-brand-10, rgba(1, 118, 211, 0.05));
+  border-color: var(--slds-c-color-border-brand);
+}
+
+.service-option--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: var(--slds-c-color-background-alt-2);
+}
+
+.service-option--disabled:hover {
+  background-color: var(--slds-c-color-background-alt-2);
+  border-color: transparent;
+}
+
+.service-option--selected {
+  background-color: var(--slds-c-color-background-brand-10, rgba(1, 118, 211, 0.1));
+  border-color: var(--slds-c-color-brand);
+}
+
+.service-option--auto-selected {
+  background-color: var(--slds-c-color-background-success-10, rgba(75, 202, 129, 0.1));
+  border-color: var(--slds-c-color-success);
+}
+
+/* Price Badges */
+.price-badge {
+  font-weight: var(--slds-c-font-weight-bold, 700);
+  font-size: var(--slds-c-font-size-2, 0.75rem);
+}
+
+.price-highlight {
+  color: var(--slds-c-color-text-success);
+  font-weight: var(--slds-c-font-weight-bold, 700);
+}
+
+/* Emphasized total (services step) */
+.services-total-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #ffffff; /* clean white */
+  border: none; /* no borders */
+  border-radius: 0; /* no rounding */
+  box-shadow: none; /* no shadow */
+}
+
+.services-total-label {
+  color: var(--hero-blue);
+  font-weight: 600;
+}
+
+.services-total-amount {
+  color: var(--hero-blue);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* Sticky footer for services step */
+.services-footer {
+  position: sticky;
+  bottom: 0;
+  background: var(--slds-c-color-background);
+  padding-top: var(--slds-c-spacing-medium, 1rem);
+  border-top: 1px solid var(--slds-c-color-border);
+  z-index: 1;
+}
+
+/* Progress Indicator - Removed for simplified flow */
+
+/* Enhanced Datatable */
+.enhanced-datatable {
+  --slds-c-datatable-row-hover-color-background: var(--slds-c-color-background-brand-10, rgba(1, 118, 211, 0.05));
+}
+
+.enhanced-datatable tbody tr:nth-child(even) {
+  background-color: var(--slds-c-color-background-alt-2);
+}
+
+/* Skeleton Loading */
+.skeleton-card {
+  height: 200px;
+  background: linear-gradient(90deg, 
+    var(--slds-c-color-background-alt) 25%, 
+    var(--slds-c-color-background-alt-2) 50%, 
+    var(--slds-c-color-background-alt) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* Lightweight transition overlay */
+.transition-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Total Summary */
+.total-summary {
+  border-radius: var(--slds-c-border-radius-medium, 0.25rem);
+  padding: var(--slds-c-spacing-medium, 1rem);
+}
+
+/* Live Pricing */
+.pricing-breakdown {
+  border: 1px solid var(--slds-c-color-border);
+  border-radius: var(--slds-c-border-radius-medium, 0.25rem);
+  padding: var(--slds-c-spacing-small, 0.5rem);
+  background-color: var(--slds-c-color-background-alt);
+}
+
+/* Compact Placement Cards */
+.placement-card--compact {
+  padding: var(--slds-c-spacing-x-small, 0.25rem) var(--slds-c-spacing-small, 0.5rem);
+}
+
+.placement-card--compact .slds-text-body_small {
+  font-size: 0.7rem;
+}
+
+.placement-card--compact .slds-text-body_x-small {
+  font-size: 0.65rem;
+}
+
+/* Receipt Page Styles */
+.receipt-card {
+  border: 2px solid var(--slds-c-color-border-success);
+  box-shadow: var(--slds-c-card-shadow-hover, 0 4px 8px 0 rgba(0, 0, 0, 0.12));
+}
+
+.receipt-table {
+  --slds-c-datatable-row-color-background: var(--slds-c-color-background-success-10, rgba(75, 202, 129, 0.05));
+}
+
+/* Service State Indicators */
+.bundle-only-badge {
+  font-size: 0.65rem;
+  padding: 0.125rem 0.25rem;
+}
+
+/* Enhanced Visual States */
+.service-option[data-bundle-only="true"] {
+  position: relative;
+}
+
+.service-option[data-bundle-only="true"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 15px 15px 0;
+  border-color: transparent var(--slds-c-color-warning) transparent transparent;
+}
+
+/* Success Animation */
+.success-icon {
+  animation: success-bounce 0.6s ease-in-out;
+}
+
+@keyframes success-bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Focus States */
+.bundle-card:focus-within,
+.placement-card:focus-within,
+.service-option:focus-within {
+  outline: 2px solid var(--slds-c-color-brand);
+  outline-offset: 2px;
+}
+
+/* No Interest Checkbox */
+.no-interest-checkbox {
+  border-top: 1px solid var(--slds-c-color-border);
+  padding-top: var(--slds-c-spacing-medium, 1rem);
+  margin-top: var(--slds-c-spacing-medium, 1rem);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .step-card {
+    margin-bottom: var(--slds-c-spacing-medium, 1rem);
+  }
+  
+  .bundle-card,
+  .placement-card {
+    margin-bottom: var(--slds-c-spacing-small, 0.5rem);
+  }
+  
+  .slds-button_stretch-sm {
+    width: 100%;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .bundle-card,
+  .placement-card {
+    border-width: 3px;
+  }
+  
+  .bundle-card--selected,
+  .placement-card--selected {
+    border-width: 4px;
+  }
+  
+  .step-card {
+    border-width: 2px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .step-container,
+  .bundle-card,
+  .placement-card,
+  .service-option,
+  .step-card {
+    transition: none;
+  }
+  
+  .success-icon {
+    animation: none;
+  }
+  
+  .skeleton-card {
+    animation: none;
+  }
+}
+
+/* New Layout Responsive Adjustments */
+@media (max-width: 1024px) {
+  .pricing-breakdown {
+    margin-top: var(--slds-c-spacing-medium, 1rem);
+  }
+  
+  .placement-card--compact {
+    margin-bottom: var(--slds-c-spacing-x-small, 0.25rem);
+  }
+  
+  .bundle-card-horizontal {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .bundle-grid .slds-col {
+    margin-bottom: var(--slds-c-spacing-medium, 1rem);
+  }
+  
+  .bundle-card-horizontal {
+    min-height: 200px;
+  }
+  
+  .service-list {
+    max-height: 150px;
+  }
+  
+  .pricing-breakdown {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .bundle-grid {
+    flex-direction: column;
+  }
+  
+  .bundle-card-horizontal {
+    min-height: auto;
+    margin-bottom: var(--slds-c-spacing-small, 0.5rem);
+  }
+}

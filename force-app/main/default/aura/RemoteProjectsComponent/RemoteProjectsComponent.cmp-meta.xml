@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuraDefinitionBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>48.0</apiVersion>
+    <description>Component voor het ophalen van projecten voor een hiring manager of voor een volledige klant op basis van Email of klantId</description>
+</AuraDefinitionBundle>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Taak_houdbaarheidsdatum</name>
+        <label>Taak houdbaarheidsdatum</label>
+        <locationX>295</locationX>
+        <locationY>50</locationY>
+        <actionName>NewTask</actionName>
+        <actionType>quickAction</actionType>
+        <inputParameters>
+            <name>OwnerId</name>
+            <value>
+                <elementReference>Get_knowledge_articles.HERO_responsible__r.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ActivityDate</name>
+            <value>
+                <elementReference>Today_and_2_weeks</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>HERO_Knowledge_article__c</name>
+            <value>
+                <elementReference>Get_knowledge_articles.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Status</name>
+            <value>
+                <elementReference>Status_Not_Started</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Subject</name>
+            <value>
+                <stringValue>Update Knowledge artikel</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>NewTask</nameSegment>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <constants>
+        <description>Not Started</description>
+        <name>Status_Not_Started</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Not Started</stringValue>
+        </value>
+    </constants>
+    <formulas>
+        <name>Today_and_2_weeks</name>
+        <dataType>Date</dataType>
+        <expression>Today() + 14</expression>
+    </formulas>
+    <interviewLabel>Task due date Knowledge article {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Task due date Knowledge article</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_knowledge_articles</name>
+        <label>Get knowledge articles</label>
+        <locationX>179</locationX>
+        <locationY>49</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Taak_houdbaarheidsdatum</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Houdbaarheidsdatum__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>PublishStatus</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Online</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Knowledge__kav</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Get_knowledge_articles</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Link_Knowledge_article</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>https://heroint.lightning.force.com/lightning/r/Knowledge__kav/{!Get_knowledge_articles.Id}/view</text>
+    </textTemplates>
+</Flow>

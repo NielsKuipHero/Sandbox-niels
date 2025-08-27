@@ -1,0 +1,40 @@
+<template>
+	<div class="slds-p-horizontal_medium slds-p-vertical_medium">
+		<h3 class="slds-text-heading_medium">Inschrijvingen om te versturen</h3>
+
+        <template lwc:if={applicationsVisible}>
+            <h3 class="slds-text-heading_small slds-p-top_medium">Inschrijvingen</h3>
+
+            <div class="slds-p-top_small">
+				<template for:each={applications} for:item="data">
+					<div key={data.Id}>
+						<div class="slds-form-element">
+							<div class="slds-form-element__control">
+								<div class="slds-checkbox">
+									<input type="checkbox" name="options" id={data.Id} value={data.Id} checked="checked" onchange={handleCheckboxChange} />
+									<label class="slds-checkbox__label" for={data.Id}>
+										<span class="slds-checkbox_faux"></span>
+										<span class="slds-form-element__label">{data.cxsrec__Candidate__r.cxsrec__Nice_name__c}</span>
+									</label>
+
+									<small class="status">({data.cxsrec__Status__c})</small>
+								</div>
+							</div>
+						</div>
+					</div>
+				</template>
+            </div>
+
+            <div class="slds-p-top_medium">
+                <lightning-button variant="brand" label="Verstuur inschrijvingen" title="Primary action" onclick={handleSubmit} disabled={disabled}></lightning-button>
+                    <template lwc:if={loading}>
+                    <lightning-spinner variant="brand" size="large"> </lightning-spinner>
+                </template>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <h3 class="slds-text-heading_small slds-p-top_medium">Geen openstaande inschrijvingen gevonden</h3>
+        </template>
+	</div>
+</template>

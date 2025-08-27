@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>First Name + Last Name =&gt; Nice Name (First + middle + Last)</description>
+    <environments>Default</environments>
+    <interviewLabel>Job Application - Kopieer {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Job Application - Aanbieding Kopiëren</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Get_Job_Application</name>
+        <label>Get Job Application</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Kandidaat_Aanbieding_kopi_ren</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>cxsrec__cxsJob_application__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Kandidaat_Aanbieding_kopi_ren</name>
+        <label>Kandidaat - Aanbieding kopiëren</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>showfields</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Kandidaat&lt;/strong&gt;: {!Get_Job_Application.cxsrec__Candidate__r.cxsrec__Nice_name__c} &lt;/p&gt;&lt;p&gt;&lt;strong&gt;Woonplaats&lt;/strong&gt;: {!Get_Job_Application.cxsrec__Candidate__r.cxsrec__Town_city__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Beschikbaarheid&lt;/strong&gt;: {!Get_Job_Application.Hero_Candidate_Availability__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Tarief&lt;/strong&gt;: €{!Get_Job_Application.HERO_Agreed_rate__c} excl.&amp;nbsp;btw&amp;nbsp;incl. reis- en verblijfskosten&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Vakantie gepland&lt;/strong&gt;: {!Get_Job_Application.Holiday__c}&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Andere intakes&lt;/strong&gt;: Onder voorbehoud van lopende aanbiedingen en procedures&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Extra info&lt;/strong&gt;: {!Get_Job_Application.HERO_Notification_by_Hero__c}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Job_Application</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <assignments>
+        <name>Hero_urenstaat_in_plaatsing</name>
+        <label>Hero urenstaat in plaatsing</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Urenregistratie_via__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Hero Urenstaat</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_plaatsing</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>UrenstaatvanKlant</name>
+        <label>Urenstaat van klant in plaatsing</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Urenregistratie_via__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Urenstaat van klant</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>UpdateKlant</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>YoobiUrenInPlaats</name>
+        <label>Yoobi urenstaat in plaatsing</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Urenregistratie_via__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Yoobi</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Yoobi</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Update_urenregistratie</name>
+        <label>Update urenregistratie</label>
+        <locationX>446</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Hero_Uren</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Verkooprelatie__r.Urenregistratie_via__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hero Urenstaat</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Hero_urenstaat_in_plaatsing</targetReference>
+            </connector>
+            <label>Hero uren</label>
+        </rules>
+        <rules>
+            <name>Yoobi_uren</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Verkooprelatie__r.Urenregistratie_via__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yoobi</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>YoobiUrenInPlaats</targetReference>
+            </connector>
+            <label>Yoobi uren</label>
+        </rules>
+        <rules>
+            <name>Klant_uren</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Verkooprelatie__r.Urenregistratie_via__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Urenstaat van klant</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>UrenstaatvanKlant</targetReference>
+            </connector>
+            <label>Klant uren</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Verkooprelatie als standaardwaarde in plaatsing {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Verkooprelatie als standaardwaarde in plaatsing</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_plaatsing</name>
+        <label>Update plaatsing</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Urenregistratie_via__c</field>
+            <value>
+                <stringValue>Hero Urenstaat</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Yoobi</name>
+        <label>Update Yoobi</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Urenregistratie_via__c</field>
+            <value>
+                <stringValue>Yoobi</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>UpdateKlant</name>
+        <label>Update Klant in plaatsing</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Urenregistratie_via__c</field>
+            <value>
+                <stringValue>Urenstaat van klant</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_urenregistratie</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Verkooprelatie__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>cxsrec__Placement__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

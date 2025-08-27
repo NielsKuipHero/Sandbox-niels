@@ -1,0 +1,134 @@
+<template>
+	<template lwc:if={isOpen}>
+		<c-dossier-item-open-tile
+			item={item}
+			onsubmit={handleSubmit}
+			onrecall={handleRecall}
+			oncancel={handleCancel}
+			onfileadded={handleFileAdded}
+			onfiledeleted={handleFileDeleted}
+			onfilesetfordeletion={handleFileSetForDeletion}
+			onnotapplicable={handleNotApplicable}
+		></c-dossier-item-open-tile>
+	</template>
+	<template lwc:else>
+		<div class={tileClass} data-status={item.status} data-professional={item.professional} data-placement={item.placement}>
+			<div class="tile-header">
+				<div class="tile-header-info">
+					<h4 class="header-info-container" onclick={handleTileToggle} data-collapse-id={item.Id} data-tile-type="item" data-expanded={item.itemExpanded}>
+						<div class="title-container">
+							<template lwc:if={item.itemExpanded}>
+								<lightning-icon icon-name="utility:chevronup" size="small" class="chevron-button"></lightning-icon>
+							</template>
+							<template lwc:else>
+								<lightning-icon icon-name="utility:chevrondown" size="small" class="chevron-button"></lightning-icon>
+							</template>
+	
+							<div class="tile-title slds-truncate" title={item.Name}>{item.Name}</div>
+							<div class="slds-badge" title={item.translatedStatus}>{item.translatedStatus}</div>
+						</div>
+	
+						<div class="subtitle-container">
+							<div class="tile-action-buttons">
+								<lightning-button
+									lwc:if={showFileDownloadLink}
+									label="Download form"
+									variant="base"
+									class="download-button slds-m-right_x-small"
+									title={labels.download}
+									onclick={handleDownloadFile}
+									data-record-id={item.Id}
+									data-download-link={item.formDownloadLink}
+									icon-name="utility:download"
+								></lightning-button>
+	
+								<template lwc:if={allowRecall}>
+									<lightning-button
+										variant="brand"
+										label={labels.recall}
+										onclick={handleRecall}
+										data-record-id={item.Id}
+										disabled={item.recallWarning}
+										title={labels.recall}
+									></lightning-button>
+								</template>
+							</div>
+						</div>
+					</h4>
+				</div>
+			</div>
+	
+			<div class={tileBodyClass}>
+				<div class="slds-grid slds-wrap">
+					<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-2">
+						<template lwc:if={showPendingDisclaimer}>
+							<div class="slds-col slds-size_1-of-1">
+								<div class="slds-form-element pending-disclaimer">
+									<span class="slds-form-element__label">{labels.pendingDisclaimer}</span>
+		
+									<div class="slds-form-element__static">
+										<lightning-formatted-rich-text value={labels.pendingDisclaimerText}></lightning-formatted-rich-text>
+									</div>
+								</div>
+							</div>
+						</template>
+					</div>
+					<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+						<template lwc:if={item.Dossier_item_definition__r.Requirements__c}>
+							<div class="slds-form-element slds-form-element_readonly">
+								<span class="slds-form-element__label">{labels.requirements}</span>
+	
+								<div class="slds-form-element__static">
+									<lightning-formatted-rich-text value={item.Dossier_item_definition__r.Requirements__c}></lightning-formatted-rich-text>
+									<lightning-formatted-rich-text value={item.Requirements_display__c}></lightning-formatted-rich-text>
+								</div>
+							</div>
+						</template>
+						
+						<template lwc:if={item.Dossier_item_applicability__c}>
+							<template lwc:if={item.Dossier_item_applicability__r.Share_with_customer__c}>
+								<div class="slds-form-element slds-form-element_readonly">
+									<span class="slds-form-element__label" title={labels.sharedWithCustomer}>{labels.sharedWithCustomer}</span>
+									
+									<div class="slds-form-element__control">
+										<div class="slds-form-element__static" title={labels.yes}>{labels.yes}</div>
+									</div>
+								</div>
+							</template>
+						</template>
+					</div>
+	
+					<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+						<template lwc:if={item.Dossier_item_definition__r.Reason_requested__c}>
+							<div class="slds-form-element slds-form-element_readonly">
+								<span class="slds-form-element__label">{labels.reasonRequested}</span>
+	
+								<div class="slds-form-element__static">
+									<lightning-formatted-rich-text value={item.Dossier_item_definition__r.Reason_requested__c}></lightning-formatted-rich-text>
+								</div>
+							</div>
+						</template>
+					</div>
+				</div>
+	
+				<c-file-upload-list
+					allow-delete=false
+					record-id={item.Id}
+					allow-preview="true"
+					files-input={item.files}
+					class="portal-upload-list-only"
+				></c-file-upload-list>
+
+				<template lwc:if={showMutationRequest}>
+					<c-mutation-request-view-form
+						mutation-request-id={item.Mutation_request__c}
+						view-mode="fields"
+						values-settable=true
+					></c-mutation-request-view-form>
+				</template>
+			</div>
+			<lightning-spinner lwc:if={item.loading} size="large"></lightning-spinner>
+		</div>
+	</template>
+	
+</template>

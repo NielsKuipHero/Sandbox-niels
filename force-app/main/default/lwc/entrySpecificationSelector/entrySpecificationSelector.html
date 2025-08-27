@@ -1,0 +1,40 @@
+<template>
+	<article class="slds-card">
+		<c-incl-card-header
+			title={labels.header}
+			object-api-name="Timesheet_entry_specification__c"
+			fallback-icon="standard:calibration"
+		>
+		</c-incl-card-header>
+		
+		<div class="slds-card__body slds-card__body_inner">
+			<template lwc:if={view}>
+				<ul class="slds-has-dividers_bottom-space">
+					<template for:each={selectedItems} for:item="i">
+						<li key={i.Id} class="slds-item">{i.Name}</li>
+					</template>
+				</ul>
+				<div class="slds-var-m-top_large">
+					<lightning-button variant="Neutral" label={labels.edit} onclick={handleEditClick} ></lightning-button>
+				</div>
+			</template>
+			<template lwc:else>
+				<lightning-dual-listbox
+					name="Timesheet entry specifications"
+					label={labels.selectOptions}
+					source-label={labels.available}
+					selected-label={labels.selected}
+					options={options}
+					required-options={requiredOptions}
+					value={values}
+					onchange={handleChange}
+				>
+				</lightning-dual-listbox>
+				
+				<div class="slds-var-m-top_large">
+					<lightning-button variant="Brand" label={labels.save} onclick={handleSaveClick} class="slds-var-m-top_large"></lightning-button>
+				</div>
+			</template> 
+		</div>
+	</article>
+</template>

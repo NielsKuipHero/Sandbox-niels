@@ -1,0 +1,101 @@
+.hide {
+	display: none;
+}
+ 
+.phase-bar-container {
+	padding-bottom: 0.5rem;
+	background: var(--slds-g-color-neutral-base-95);
+	/* border-bottom-right-radius: var(--lwc-borderRadiusLarge, 0.5rem);
+	border-bottom-left-radius: var(--lwc-borderRadiusLarge, 0.5rem); */
+}
+ 
+.toggle-flexbox {
+	display: flex;
+	margin: .5rem 0;
+}
+ 
+.toggle-flexbox .align-toggle-right {
+	margin-left: auto;
+}
+ 
+.status-background-submitted {
+	background-color: rgba(var(--color-brand-softest-rgb), .7);
+}
+ 
+/* .status-background-submitted:hover th,
+.status-background-submitted:hover td {
+	background-color: rgba(170, 203, 255, 1);
+} */
+ 
+.status-background-approved {
+	background-color: rgba(var(--color-success-softest-rgb), .6);
+}
+ 
+/* .status-background-approved:hover th,
+.status-background-approved:hover td {
+	background-color: rgba(145, 219, 139, .8);
+} */
+ 
+.slds-card.slds-card_boundary {
+	margin-top: 1rem;
+}
+ 
+.file-upload-button:hover,
+.file-upload-button:focus {
+	cursor: pointer;
+	--sds-c-icon-color-foreground-default: var(--color-brand-softer);
+}
+ 
+.upload-row.hide {
+	display: none;
+}
+ 
+.upload-row > td {
+	border-top: var(--lwc-borderWidthThin, 1px) solid var(--slds-g-color-border-base-1, var(--lwc-colorBorder, rgb(229, 229, 229)));
+	border-bottom: var(--lwc-borderWidthThin, 1px) solid var(--slds-g-color-border-base-1, var(--lwc-colorBorder, rgb(229, 229, 229)));
+	border-left: 2px solid var(--slds-g-color-border-base-1);
+	border-right: 2px solid var(--slds-g-color-border-base-1);
+}
+ 
+.table-cell-truncate {
+	/* max-width: 100%; */
+	max-width: 1px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+ 
+.table-cell-no-wrap {
+	white-space: nowrap;
+}
+ 
+.slds-table_bordered .dossier-item-row:hover > th,
+.slds-table_bordered .dossier-item-row:hover > td,
+.slds-table_bordered .upload-row:hover > td {
+	box-shadow: none;
+}
+ 
+.slds-table_bordered .dossier-item-row:has(+ .upload-row.show) > * {
+	border-top: 2px solid var(--slds-g-color-border-base-1);
+}
+ 
+.slds-table_bordered .dossier-item-row:has(+ .upload-row.show) > *:first-child {
+	border-left: 2px solid var(--slds-g-color-border-base-1);
+}
+ 
+.slds-table_bordered .dossier-item-row:has(+ .upload-row.show) > *:last-child {
+	border-right: 2px solid var(--slds-g-color-border-base-1);
+}
+ 
+/* .slds-table_bordered .dossier-item-row + .upload-row {
+	background-color: var(--slds-g-color-neutral-base-95, var(--lwc-colorBackgroundRowHover, rgb(243, 243, 243)));
+	border-top: 2px solid var(--slds-g-color-border-base-1);
+} */
+ 
+/* .slds-table_bordered .dossier-item-row:hover + .upload-row {
+	background-color: var(--slds-g-color-neutral-base-95, var(--lwc-colorBackgroundRowHover, rgb(243, 243, 243)));
+} */
+ 
+/* .slds-table_bordered .dossier-item-row:has(+ .upload-row:hover) {
+	background-color: var(--slds-g-color-neutral-base-95, var(--lwc-colorBackgroundRowHover, rgb(243, 243, 243)));
+} */

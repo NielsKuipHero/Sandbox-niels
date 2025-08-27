@@ -1,0 +1,124 @@
+<template>
+	<lightning-spinner lwc:if={loading} variant="brand" size="large"></lightning-spinner>
+
+	<div class="slds-grid slds-wrap">
+		<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-4">
+			<lightning-vertical-navigation selected-item={selectedMenuItem} onselect={handleSelectMenuItem} class="navigation">
+				<lightning-vertical-navigation-section class="no-heading">
+					<lightning-vertical-navigation-item-badge label={labels.openActions} name="openActions" badge-count={openItems.length}></lightning-vertical-navigation-item-badge>
+					<lightning-vertical-navigation-item-badge label={labels.submitted} name="submitted" badge-count={submittedItems.length}></lightning-vertical-navigation-item-badge>
+					<lightning-vertical-navigation-item-badge label={labels.approved} name="approved" badge-count={approvedItems.length} class="navigation-approved"></lightning-vertical-navigation-item-badge>
+				</lightning-vertical-navigation-section>
+			</lightning-vertical-navigation>
+		</div>
+
+		<div class="slds-col slds-size_1-of-1 slds-large-size_3-of-4 margin-fix">
+			<template lwc:if={showOpenItems}>
+				<template lwc:if={itemsInOpenList}>
+					<div class="flexbox-wrapper spacing-fix">
+						<div>
+							<lightning-input
+								type="toggle"
+								label={uploadModeToggleLabel}
+								checked={uploadModeToggleState}
+								onchange={handleUploadModeToggle}
+								message-toggle-active=""
+								message-toggle-inactive=""
+							></lightning-input>
+						</div>
+					</div>
+
+					<ul class="slds-has-dividers_around-space">
+						<template lwc:if={openItems.length}>
+							<template for:each={openItems} for:item="i">
+								<li key={i.Id}>
+									<c-dossier-item-tile
+										item={i}
+										onitemtoggle={handleItemToggle}
+										onsubmit={handleSubmit}
+										onrecall={handleRecall}
+										onfilesetfordeletion={handleFileSetForDeletion}
+										onfileadded={handleFileAdded}
+										onfiledeleted={handleFileDeleted}
+										oncancel={handleCancel}
+									></c-dossier-item-tile>
+								</li>
+							</template>
+						</template>
+
+						<template lwc:if={pendingSpecificationItems.length}>
+							<template for:each={pendingSpecificationItems} for:item="i">
+								<li key={i.Id}>
+									<c-dossier-item-tile
+										item={i}
+										onitemtoggle={handleItemToggle}
+									></c-dossier-item-tile>
+								</li>
+							</template>
+						</template>
+					</ul>
+					
+				</template>
+
+				<template lwc:else>
+					<div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light" role="status">
+						<div class="slds-media__figure">
+							<lightning-icon icon-name="utility:info" size="small" alternative-text="Info" title="Info"></lightning-icon>
+						</div>
+						
+						<div class="slds-media__body">
+							<p>{labels.noDossierItemsFound}</p>
+						</div>
+					</div>
+				</template>
+			</template>
+
+			<template lwc:elseif={showSubmittedItems}>
+				<template lwc:if={submittedItems.length}>
+					<c-dossier-submitted-items-table
+						items={submittedItems}
+						labels={labels}
+						ampm={ampm}
+						onpreviewfile={handlePreviewFile}
+						onrecall={handleRecall}
+					></c-dossier-submitted-items-table>
+				</template>
+
+				<template lwc:else>
+					<div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light" role="status">
+						<div class="slds-media__figure">
+							<lightning-icon icon-name="utility:info" size="small" alternative-text="Info" title="Info"></lightning-icon>
+						</div>
+
+						<div class="slds-media__body">
+							<p>{labels.noDossierItemsFound}</p>
+						</div>
+					</div>
+				</template>
+			</template>
+
+			<template lwc:elseif={showApprovedItems}>
+				<template lwc:if={approvedItems.length}>
+					<c-dossier-approved-items-table
+						items={approvedItems}
+						labels={labels}
+						ampm={ampm}
+						onpreviewfile={handlePreviewFile}
+					></c-dossier-approved-items-table>
+				</template>
+
+				<template lwc:else>
+					<div class="slds-scoped-notification slds-media slds-media_center slds-scoped-notification_light" role="status">
+						<div class="slds-media__figure">
+							<lightning-icon icon-name="utility:info" size="small" alternative-text="Info" title="Info"></lightning-icon>
+						</div>
+
+						<div class="slds-media__body">
+							<p>{labels.noDossierItemsFound}</p>
+						</div>
+					</div>
+				</template>
+			</template>
+		</div>
+	</div>
+</template>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Dossier Item List</masterLabel>
+    <description>Component to display a list of dossier items</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="allowCreation" type="Boolean" label="Allow dossier item creation" description="Allow the creation of dossier items" default="false"/>
+            <property name="showTypeColumn" type="Boolean" label="Show Type Column" description="Display the type column in the dossier items table" default="false"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "supplier_must_be_filled_or_mobile_email",
+    "id": "03d0X0000001VozQAE",
+    "object": "cxsrec__cxsCandidate__c",
+    "errorMessage": "Let op, je dient een mobiel nummer en mailadres in te voeren als de kandidaat niet via een leverancier binnenkomt.",
+    "errorDisplayLocation": "Top",
+    "formula": "ISBLANK(cxsrec__mobilePhone__c) &&  ISBLANK(  cxsrec__E_mail_address__c)\r\n&& ISBLANK(Supplier_contact__c)",
+    "errorDisplayField": null
+  },
+  {
+    "name": "Dit_is_geen_geldig_mailadres",
+    "id": "03dbg0000003jNBAAY",
+    "object": "cxsrec__cxsCandidate__c",
+    "errorMessage": "Dit lijkt me niet het mailadres van een kandidaat.",
+    "errorDisplayLocation": "Field",
+    "formula": "cxsrec__E_mail_address__c = 'contracts@hero.eu' ||\ncxsrec__E_mail_address__c = 'Megan.Wools@hero.eu' ||\ncxsrec__E_mail_address__c = 'Fenna.Wilcke@hero.eu' ||\ncxsrec__E_mail_address__c = 'lol@lol.lol'",
+    "errorDisplayField": "cxsrec__E_mail_address__c"
+  },
+  {
+    "name": "Portal_phone_number",
+    "id": "03dbg00000048mzAAA",
+    "object": "cxsrec__cxsCandidate__c",
+    "errorMessage": "Validation_rule_portal_invalid_phone",
+    "errorDisplayLocation": "Field",
+    "formula": "NOT(REGEX(cxsrec__Private_phone__c, \"^\\\\+?[0-9]+(\\\\-?[0-9]+)?$\"))",
+    "errorDisplayField": "cxsrec__Private_phone__c"
+  }
+]

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <environments>Default</environments>
+    <interviewLabel>Job - Defensie velden vullen {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Job - Defensie velden vullen</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_record</name>
+        <label>Update record</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Defensie_voorwaarden__c</field>
+            <value>
+                <stringValue>	 &lt;p&gt;&lt;strong style=&quot;font-size: 16px;&quot;&gt;Ministerie van Defensie&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Inzetten bij Defensie zijn doorgaans voor langere tijd (1 tot maximaal 4 jaar). Voor deze functie moet een B- screening worden doorlopen met een gemiddelde duur van 6-8 weken.&lt;/li&gt;&lt;li&gt;Bij de aanbieding van een kandidaat is het invullen van het aanbiedingsformulier verplicht. Hierbij wordt ook gevraagd om de eisen en de wensen toe te lichten + een verwijzing naar het cv te vermelden.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;strong&gt;Specifiek voor leveranciers&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Wanneer u bij ons een professional aanbiedt en deze wordt geplaatst, hebben we informatie van u als contractpartij nodig. Onder andere met betrekking tot de Wet Ketenaansprakelijkheid. De ‘WKA’ heeft als doel om misbruik te voorkomen bij de afdracht van loonheffingen bij alle schakels in de keten; van leverancier tot eindklant.&lt;/p&gt;&lt;p&gt;Brokerpartijen dekken deze risico’s voor hun klanten af. Om de aansprakelijkheid te beperken, dienen er maatregelen genomen te worden. Zo ook door Hero. Belangrijk hierbij is dat er een WAADI-registratie is en gebruik gemaakt wordt van een geblokkeerde rekening, de G-rekening. Dit is de rekening waarop alleen loonheffingen en BTW worden gestort die vervolgens worden betaald aan de Belastingdienst. De G-rekening kunt u aanvragen bij de Belastingdienst.&lt;/p&gt;&lt;p&gt;Heeft u hier vragen over, dan kunt u ons altijd bellen op 085-222 1996 of mailen naar &lt;a href=&quot;mailto:defensie@hero.eu&quot; target=&quot;_blank&quot;&gt;defensie@hero.eu&lt;/a&gt;.&lt;/p&gt;</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>cxsrec__Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0010X00004LS7sYQAT</stringValue>
+            </value>
+        </filters>
+        <object>cxsrec__cxsPosition__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "GAccountPercentage25SNA",
+    "id": "03dbd000000D6XRAA0",
+    "object": "Account",
+    "errorMessage": "Error_SNA_required_if_25_percent",
+    "errorDisplayLocation": "Field",
+    "formula": "AND(\r\n$Permission.Portal_user,\r\n NOT(SNA_certified__c),\r\n ISPICKVAL( G_account_percentage__c , '25%')\r\n)",
+    "errorDisplayField": "G_account_percentage__c"
+  },
+  {
+    "name": "G_account_validation_portal",
+    "id": "03dbd000000D6h8AAC",
+    "object": "Account",
+    "errorMessage": "G_account",
+    "errorDisplayLocation": "Field",
+    "formula": "AND(\r\n    $Permission.Portal_user, \r\n    ISPICKVAL(Vendor_type__c, 'Vendor'),\r\n    NOT(REGEX(G_account__c, \"^NL\\\\d{2}[A-Z]{4}099\\\\d{7}$\"))\r\n)",
+    "errorDisplayField": "G_account__c"
+  },
+  {
+    "name": "Iban_format_portal",
+    "id": "03dbd000000D6hAAAS",
+    "object": "Account",
+    "errorMessage": "Iban_format",
+    "errorDisplayLocation": "Field",
+    "formula": "AND($Permission.Portal_user, NOT(REGEX( Bank_account_number__c , \"^NL\\\\d{2}[A-Z]{4}\\\\d{10}$|^BE\\\\d{14}$|^DE\\\\d{20}$\")))",
+    "errorDisplayField": "Bank_account_number__c"
+  }
+]

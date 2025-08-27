@@ -1,0 +1,45 @@
+.category-container {
+    margin-bottom: 1rem;
+}
+
+.category-header {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    margin-bottom: 0.25rem;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+.category-header:hover {
+    background-color: #e9ecef;
+}
+
+.category-header:active {
+    background-color: #dee2e6;
+}
+
+.items-container {
+    margin-left: 1.5rem;
+}
+
+.item-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    margin: 0.125rem 0;
+}
+
+.item-row:hover {
+    background-color: #f3f2f2;
+}
+
+.item-row:active {
+    background-color: #e5e5e5;
+}
+
+.category-icon {
+    transition: transform 0.2s ease;
+}

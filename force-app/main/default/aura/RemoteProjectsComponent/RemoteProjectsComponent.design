@@ -1,0 +1,5 @@
+<design:component label="Remote Projects grid">
+	<design:attribute name="email" label="email" description="Enter email of the currentuser" />
+    <design:attribute name="Checkbox" label="verberg checkboxes" />
+
+</design:component>

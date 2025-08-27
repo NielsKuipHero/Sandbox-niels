@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Document Text Extractor">
+        <div class="slds-p-around_medium">
+            <lightning-button label="Extract Document Text" onclick={handleButtonClick}></lightning-button>
+        </div>
+        <template if:true={isLoading}>
+            <p><strong>Extracting Data</strong></p>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+        <template if:true={outputJson}>
+            <div class="slds-p-around_medium">
+                <p><strong>JSON:</strong> {outputJson}</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>

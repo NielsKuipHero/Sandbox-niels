@@ -1,0 +1,70 @@
+<template>
+    <template lwc:if={loaded}>
+        <template lwc:if={saving}>
+            <div class="slds-spinner_container">
+                <lightning-spinner alternative-text="Saving" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <!-- Tabs -->
+        <template lwc:if={asTabs}>
+            <lightning-tabset lwc:if={asTabs}>
+                <template for:each={visibleSections} for:item="section">
+                    <lightning-tab key={section.id} label={section.label} class={section.class}>
+                        <c-flexi-page-edit-template 
+                            object-name={objectName} 
+                            onfieldchange={handleFieldChange}
+                            record-id={recordId}
+                            section={section} read-only={readOnly}></c-flexi-page-edit-template>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+
+        <!-- Sections -->
+        <template lwc:if={asSections}>
+            <template for:each={visibleSections} for:item="section">
+                <template lwc:if={asSections}>
+                    <section key={section.id} class={section.class}>
+                        <div class="slds-section__title">
+                            <button aria-expanded={section.isOpen} class="slds-button slds-section__title-action"
+                                data-id={section.id} onclick={toggleSection}>
+                                <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left"
+                                    aria-hidden="true">
+                                    <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                                </svg>
+                                <span class="slds-truncate" title={section.label}>{section.label}</span>
+                            </button>
+                        </div>
+                        <div class="slds-section__content slds-m-left_small slds-m-right_small">
+                            <c-flexi-page-edit-template 
+                                object-name={objectName} 
+                                onfieldchange={handleFieldChange}
+                                record-id={recordId} section={section} 
+                                read-only={readOnly}>
+                            </c-flexi-page-edit-template>
+                        </div>
+                    </section>
+                </template>
+            </template>
+        </template>
+
+        <!-- Fields -->
+        <template lwc:if={asFields}>
+            <template for:each={visibleSections} for:item="section">
+                <div key={section.id}>
+                    <c-flexi-page-edit-template 
+                        object-name={objectName} 
+                        onfieldchange={handleFieldChange}
+                        record-id={recordId} 
+                        section={section}>
+                    </c-flexi-page-edit-template>
+                </div>
+            </template>
+        </template>
+    </template>
+    <template lwc:else>
+        <div class="slds-spinner_container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+</template>

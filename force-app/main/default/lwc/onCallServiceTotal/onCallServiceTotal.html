@@ -1,0 +1,33 @@
+<template>
+	<div lwc:if={timesheetOnCalls} class="slds-p-bottom_medium">
+		<div class="slds-text-heading_small">{labels.onCallServicesLabel}</div>
+		
+		<template for:each={timesheetOnCalls.services} for:item="service">
+			<div class="slds-p-top_x-small" key={service.name}>
+				<strong>{service.name}</strong>
+
+				<div class="slds-form_horizontal slds-form slds-grid slds-wrap">
+					<div class="slds-size_4-of-6">
+						<p>{labels.amountLabel}:</p>
+					</div>
+					
+					<div class="slds-size_2-of-6" style="text-align: right;">
+						<lightning-formatted-number maximum-fraction-digits="2" value={service.total}></lightning-formatted-number>
+					</div>
+				</div>
+			</div>
+		</template>
+
+		<div class="slds-m-top_x-small slds-border_top"></div>
+
+		<div class="slds-p-top_x-small slds-form_horizontal slds-form slds-grid slds-wrap">
+			<div class="slds-size_4-of-6">
+				<p><strong>{labels.totalLabel}:</strong></p>
+			</div>
+			
+			<div class="slds-size_2-of-6" style="text-align: right;">
+				<strong><lightning-formatted-number maximum-fraction-digits="2" value={timesheetOnCalls.total}></lightning-formatted-number></strong>
+			</div>
+		</div>
+	</div>
+</template>

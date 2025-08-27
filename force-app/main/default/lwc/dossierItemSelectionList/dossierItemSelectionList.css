@@ -1,0 +1,90 @@
+:host{
+    --open-background: rgba(253, 253, 253, 0.25);
+    --approved-background: rgba(170, 253, 188, 0.4);
+    --rejected-background: rgba(252, 192, 3, .25);
+    --submitted-background: rgba(152, 185, 237, 0.4);
+    --pending-specification-background: rgba(252, 192, 3, .25);
+
+    --open-background-selected: rgba(219, 219, 219, 0.4);
+    --approved-background-selected: rgba(170, 253, 188, 0.8);
+    --rejected-background-selected: rgba(252, 192, 3, 0.35);
+    --submitted-background-selected: rgba(152, 185, 237, 0.6);
+    --pending-specification-background-selected: rgba(252, 192, 3, 0.35);
+}
+
+.itemSelected {
+    opacity: 1;
+    padding: .75rem .5rem .75rem .5rem;
+}
+
+.menuItem {
+    cursor: pointer;
+    opacity: 0.8;
+    padding: .5rem .5rem .5rem .5rem;
+}
+
+.menuItem:not(.itemSelected):hover {
+    opacity: 1;
+    transition: padding .3s ease-in-out;
+}
+
+.subtext {
+    display: none;
+}
+
+.itemSelected .subtext {
+    display: block;
+    font-size: x-small;
+    color: rgb(39, 39, 39);
+    font-weight: normal;
+}
+
+/* Status: Open */
+.status-open {
+    background-color: var(--open-background);
+}
+
+.status-open.itemSelected,
+.menuItem.status-open:not(.itemSelected):hover {
+    background-color: var(--open-background-selected);
+}
+
+/* Status: Pending specification */
+.status-pending-specification {
+    background-color: var(--pending-specification-background);
+}
+
+.status-open.itemSelected,
+.menuItem.status-pending-specification:not(.itemSelected):hover {
+    background-color: var(--pending-specification-background-selected);
+}
+
+/* Status: Approved */
+.status-approved {
+    background-color: var(--approved-background);
+}
+
+.status-approved.itemSelected,
+.menuItem.status-approved:not(.itemSelected):hover {
+    background-color: var(--approved-background-selected);
+}
+
+/* Status: Rejected */
+.status-rejected {
+    background-color: var(--rejected-background);
+}
+
+.status-rejected.itemSelected,
+.menuItem.status-rejected:not(.itemSelected):hover {
+    background-color: var(--rejected-background-selected);
+}
+
+/* Status: Submitted */
+.status-submitted {
+    background-color: var(--submitted-background);
+}
+
+.status-submitted.itemSelected,
+.menuItem.status-submitted:not(.itemSelected):hover {
+    background-color: var(--submitted-background-selected);
+}

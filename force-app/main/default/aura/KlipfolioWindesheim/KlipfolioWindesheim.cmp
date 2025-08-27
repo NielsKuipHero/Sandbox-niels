@@ -1,0 +1,6 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" description="communityExample">
+    <iframe id="theFrame" allowfullscreen="true" referrerpolicy="same-origin" 
+            sandbox="allow-scripts allow-same-origin allow-forms" scrolling="true" 
+            width="1280" height="720" frameborder="0" 
+            src="https://app.klipfolio.com/published/71644ec80677be61efaec513863a456d"></iframe>
+</aura:component>

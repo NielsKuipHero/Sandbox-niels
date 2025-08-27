@@ -1,0 +1,811 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Verstuur_email_naar_contracts_in_html</name>
+        <label>Verstuur email naar contracts in html</label>
+        <locationX>730</locationX>
+        <locationY>694</locationY>
+        <actionName>SendHTMLEmail</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Verstuur_HTML_Email_naar_Ingelogde_Gebruiker</targetReference>
+        </connector>
+        <inputParameters>
+            <name>HTMLbody</name>
+            <value>
+                <elementReference>EmailTemplate_Intern</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>orgWideEmailAddressId</name>
+            <value>
+                <stringValue>0D20X000000L1qB</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderDisplayName</name>
+            <value>
+                <stringValue>Corona Flexbureau</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SendTOthisOneEmailAddress</name>
+            <value>
+                <stringValue>vincent.boots@hero.eu</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subject</name>
+            <value>
+                <stringValue>Flexbureau inzet</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>SendHTMLEmail</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <name>Verstuur_HTML_Email_naar_Ingelogde_Gebruiker</name>
+        <label>Verstuur HTML Email naar Ingelogde Gebruiker</label>
+        <locationX>730</locationX>
+        <locationY>836</locationY>
+        <actionName>SendHTMLEmail</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Bedankt_Screen</targetReference>
+        </connector>
+        <inputParameters>
+            <name>HTMLbody</name>
+            <value>
+                <elementReference>EmailTemplate_Extern</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>orgWideEmailAddressId</name>
+            <value>
+                <stringValue>0D20X000000L1qB</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderDisplayName</name>
+            <value>
+                <stringValue>Hero Contracts</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>SendTOthisOneEmailAddress</name>
+            <value>
+                <elementReference>CurrentUser_Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>subject</name>
+            <value>
+                <stringValue>Aanmelding inzet</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>SendHTMLEmail</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>49.0</apiVersion>
+    <assignments>
+        <name>Inzet_is_Assign</name>
+        <label>Assign inzet is</label>
+        <locationX>396</locationX>
+        <locationY>162</locationY>
+        <assignmentItems>
+            <assignToReference>Inzet_is_variable</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Inzet_is_input</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Inzet_specifieke_velden_decision</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <name>Afdeling_test</name>
+        <choiceText>Test afdeling</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Test afdeling</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseArtsinopleidingtospecialist</name>
+        <choiceText>Arts in opleiding tot specialist - 02010302</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Arts in opleiding tot specialist - 02010302</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseBureauField</name>
+        <choiceText>In dienst bij bureau</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>In dienst bij bureau</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseCoassistent</name>
+        <choiceText>Co-assistent - 08010401</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Co-assistent - 08010401</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseHelpende</name>
+        <choiceText>Helpende - 15010110</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Helpende - 15010110</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseHuisarts</name>
+        <choiceText>Huisarts - 15010110</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Huisarts - 15010110</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoisePlaatsvanwerkzaamhedenAlkmaar</name>
+        <choiceText>Alkmaar</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Alkmaar</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoisePlaatsvanwerkzaamhedenDenHelder</name>
+        <choiceText>Den Helder</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Den Helder</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseRegieverpleegkundige</name>
+        <choiceText>Regieverpleegkundige - 02030211&lt;p&gt;&lt;br&gt;&lt;/p&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Regieverpleegkundige - 02030211</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseReiskostenvergoedingJa</name>
+        <choiceText>Ja</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ja</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseReiskostenvergoedingNee</name>
+        <choiceText>Nee</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Nee</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseSEHarts</name>
+        <choiceText>Seh-arts - 02010303</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Seh-arts - 02010303</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseSeniorVerpleegkundige</name>
+        <choiceText>Senior Verpleegkundige - 02030207</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Senior Verpleegkundige - 02030207</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseUurtariefbekendJa</name>
+        <choiceText>Ja</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ja</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseUurtariefbekendNee</name>
+        <choiceText>Nee</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Nee</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseVerpleegkundige</name>
+        <choiceText>Verpleegkundige - 02030201</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Verpleegkundige - 02030201</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseVerpleegkundigeintensievezorg</name>
+        <choiceText>Verpleegkundige intensieve zorg - 02030202</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Verpleegkundige intensieve zorg - 02030202</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseVerpleegkundigespecialistischezorg</name>
+        <choiceText>Verpleegkundige specialistische zorg - 02030203</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Verpleegkundige specialistische zorg - 02030203</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>ChoiseVerpleegkundigspecialist</name>
+        <choiceText>Verpleegkundig specialist - 02030101</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Verpleegkundig specialist - 02030101</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>VOG_ja</name>
+        <choiceText>Ja</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Ja</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>VOG_Nee</name>
+        <choiceText>Nee</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Nee</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <name>zzp_choise_field</name>
+        <choiceText>Zzp&apos;er</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Zzp&apos;er</stringValue>
+        </value>
+    </choices>
+    <constants>
+        <name>CurrentUser_ContactID_testvalue</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>0030X00002uaonoQAA</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <description>4855 (Flexbureau)</description>
+        <name>KostenplaatsNWZ_constante</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>4855 (Flexbureau)</stringValue>
+        </value>
+    </constants>
+    <constants>
+        <name>NoordWestZiekenhuisAccountID</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>0010X00004CFUAZQA5</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>Inzet_specifieke_velden_decision</name>
+        <label>Inzet_specifieke_velden</label>
+        <locationX>545</locationX>
+        <locationY>164</locationY>
+        <defaultConnector>
+            <targetReference>Functiegegevens_scr</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Inzet is ZZP&apos;er</defaultConnectorLabel>
+        <rules>
+            <name>Inzet_is_bureau_decision</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Inzet_is_variable</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In dienst bij bureau</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Gegevens_Bureau_scr</targetReference>
+            </connector>
+            <label>Inzet is bureau</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>CurrentUser_ContactId</name>
+        <dataType>String</dataType>
+        <expression>{!$User.ContactId}</expression>
+    </formulas>
+    <formulas>
+        <name>CurrentUser_Email</name>
+        <dataType>String</dataType>
+        <expression>{!$User.Email}</expression>
+    </formulas>
+    <formulas>
+        <name>Formule_is_inzet_via_bureau</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!Inzet_is_input} , &quot;In dienst bij bureau&quot;) , {!Emailbody_bureau}, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>Formule_VOG_verplicht</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!Functie_Field}, &quot;Co-assistent&quot;) , {!emailbody_VOG}, &quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>Corona Flexbureau {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Corona Flexbureau</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordLookups>
+        <name>Ophalen_huidig_contact</name>
+        <label>Ophalen huidig contact</label>
+        <locationX>151</locationX>
+        <locationY>163</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Persoonsgegevens_Scr</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>CurrentUser_ContactId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Administratie</name>
+        <label>Administratie</label>
+        <locationX>731</locationX>
+        <locationY>454</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>validatie_screen</targetReference>
+        </connector>
+        <fields>
+            <name>Administratie_kop</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;font-size: 14px; color: rgb(0, 68, 124);&quot;&gt;Administratie&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Afdeling</name>
+            <choiceReferences>Afdeling_test</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Afdeling</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Grootboekrekening</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255); font-size: 14px; color: rgb(0, 68, 124);&quot;&gt;Grootboekrekening &lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 12px; color: rgb(0, 68, 124);&quot;&gt;4182100&amp;nbsp;&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Kostenplaats</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;color: rgb(0, 68, 124); font-size: 14px;&quot;&gt;Kostenplaats&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;4855&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Bedankt_Screen</name>
+        <label>Bedankt</label>
+        <locationX>732</locationX>
+        <locationY>980</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>BedanktHeading_DisplayFiel</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 20px;&quot;&gt;Bedankt!&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>BedanktInfo_DisplayField</name>
+            <fieldText>&lt;p&gt;Bedankt voor het aanmelden van {!Voornaam_input} {!Achternaam_input}.&lt;/p&gt;&lt;p&gt;We hebben een bevestiging gestuurd naar: {!CurrentUser_Email}.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Mochten deze gegevens onverhoopt onjuist zijn dan kun je contact opnemen met &lt;/span&gt;&lt;a href=&quot;mailto:Contracts@hero.eu&quot; target=&quot;_blank&quot;&gt;contracts@hero.eu&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;img src=&quot;https://heroint--c.documentforce.com/sfc/servlet.shepherd/version/download/0680X00000Ene3V?asPdf=false&amp;amp;operationContext=CHATTER&quot;&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Functiegegevens_scr</name>
+        <label>Functiegegevens_scr</label>
+        <locationX>735</locationX>
+        <locationY>220</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Screen_Opdrachtgever</targetReference>
+        </connector>
+        <fields>
+            <name>Functie_DisplayField</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Functiegegevens&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Functie_Field</name>
+            <choiceReferences>ChoiseArtsinopleidingtospecialist</choiceReferences>
+            <choiceReferences>ChoiseCoassistent</choiceReferences>
+            <choiceReferences>ChoiseHelpende</choiceReferences>
+            <choiceReferences>ChoiseHuisarts</choiceReferences>
+            <choiceReferences>ChoiseRegieverpleegkundige</choiceReferences>
+            <choiceReferences>ChoiseSEHarts</choiceReferences>
+            <choiceReferences>ChoiseSeniorVerpleegkundige</choiceReferences>
+            <choiceReferences>ChoiseVerpleegkundigspecialist</choiceReferences>
+            <choiceReferences>ChoiseVerpleegkundige</choiceReferences>
+            <choiceReferences>ChoiseVerpleegkundigeintensievezorg</choiceReferences>
+            <choiceReferences>ChoiseVerpleegkundigespecialistischezorg</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Functie</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Is_een_VOG_noodzakelijk</name>
+            <choiceReferences>VOG_ja</choiceReferences>
+            <choiceReferences>VOG_Nee</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Is een VOG noodzakelijk?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Link_VOG_regels</name>
+            <fieldText>&lt;p&gt;&lt;a href=&quot;https://bijzijn.nwz.nl/umbraco/weten-regelen/personeel-organisatie/indiensttreding/screeningsbeleid/&quot; target=&quot;_blank&quot; style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt;Klik hier&lt;/a&gt;&lt;span style=&quot;font-size: 14px; background-color: rgb(255, 255, 255);&quot;&gt; om te controleren of voor deze functie een VOG noodzakelijk is.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Plaats_van_werkzaamheden_input</name>
+            <choiceReferences>ChoisePlaatsvanwerkzaamhedenAlkmaar</choiceReferences>
+            <choiceReferences>ChoisePlaatsvanwerkzaamhedenDenHelder</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Plaats van werkzaamheden</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Startdatum_input</name>
+            <dataType>Date</dataType>
+            <fieldText>Startdatum</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(193, 58, 56);&quot;&gt;De startdatum kan niet verder dan 14 dagen in het verleden liggen. &lt;/span&gt;&lt;/p&gt;</errorMessage>
+                <formulaExpression>IF({!Startdatum_input}&gt;TODAY()-14, true, false)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Einddatum_input</name>
+            <dataType>Date</dataType>
+            <fieldText>Einddatum (eerste contract)</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(193, 58, 56);&quot;&gt;Voer een datum in groter dan de startdatum. &lt;/span&gt;&lt;/p&gt;</errorMessage>
+                <formulaExpression>IF({!Einddatum_input}&gt;{!Startdatum_input}, true, false)</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Uur_per_week_input</name>
+            <dataType>Number</dataType>
+            <fieldText>Uren per week</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+        </fields>
+        <fields>
+            <name>MaxTarIfCosassistentDisplayField</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;color: rgb(62, 62, 60); background-color: rgb(255, 255, 255);&quot;&gt;Voor deze functie geldt een minimum tarief van €&amp;nbsp;1,-  en een maximum tarief van €&amp;nbsp;98,- .&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Functie_Field</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>ChoiseArtsinopleidingtospecialist</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>MaxTarIfArtsInOpleidingDisplayField</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;background-color: rgb(255, 255, 255); color: rgb(62, 62, 60);&quot;&gt;Voor deze functie geldt een minimum tarief van €&amp;nbsp;0,- en een maximum tarief van €&amp;nbsp;99,- .&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Functie_Field</leftValueReference>
+                    <operator>NotEqualTo</operator>
+                    <rightValue>
+                        <elementReference>ChoiseArtsinopleidingtospecialist</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Uurtarief_NWZ</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;color: rgb(0, 68, 124); background-color: rgb(255, 255, 255);&quot;&gt;Uurtarief:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124); font-size: 12px; background-color: rgb(255, 255, 255);&quot;&gt;Hero onderhandelt het tarief binnen de gestelde marges.&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>ReisKostenVergoedingRadioField</name>
+            <choiceReferences>ChoiseReiskostenvergoedingNee</choiceReferences>
+            <choiceReferences>ChoiseReiskostenvergoedingJa</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>ChoiseReiskostenvergoedingNee</defaultSelectedChoiceReference>
+            <fieldText>Reiskostenvergoeding</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>KilometerVergoeding_DisplayField</name>
+            <fieldText>&lt;p&gt;&lt;b&gt;Er zal € 0,19 per kilometer vergoed worden aan de inzet.&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>ReisKostenVergoedingRadioField</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <elementReference>ChoiseReiskostenvergoedingJa</elementReference>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Gegevens_Bureau_scr</name>
+        <label>Gegevens bureau</label>
+        <locationX>735</locationX>
+        <locationY>50</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Functiegegevens_scr</targetReference>
+        </connector>
+        <fields>
+            <name>Bureau_DisplayField</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Bureaugegevens&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Naam_Bureau_Input</name>
+            <dataType>String</dataType>
+            <fieldText>Naam bureau</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Voornaam_contactpersoon_bureau_input</name>
+            <dataType>String</dataType>
+            <fieldText>Voornaam contactpersoon</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Achternaam_contactpersoon_bureau_input</name>
+            <dataType>String</dataType>
+            <fieldText>Achternaam contactpersoon</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>E_mailadres_contactpersoon_input</name>
+            <dataType>String</dataType>
+            <fieldText>E-mailadres contactpersoon</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Phone_contactpersoon_bureau_input</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <stringValue>+31</stringValue>
+            </defaultValue>
+            <fieldText>Telefoonnummer contactpersoon</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Ongeldig mobiel telefoonnummer.&amp;nbsp;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Een mobiel telefoonnummer dient als volgt genoteerd te worden; +31612345678.&lt;/p&gt;</errorMessage>
+                <formulaExpression>NOT(REGEX({!Phone_contactpersoon_bureau_input}, &quot;\\D*?(\\d\\D*?){10}&quot;))</formulaExpression>
+            </validationRule>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Persoonsgegevens_Scr</name>
+        <label>Persoonsgegevens Scr</label>
+        <locationX>260</locationX>
+        <locationY>164</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Inzet_is_Assign</targetReference>
+        </connector>
+        <fields>
+            <name>Persoongegevens_DisplayField</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;font-size: 14px;&quot;&gt;Persoonsgegevens inzet&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Voornaam_input</name>
+            <dataType>String</dataType>
+            <fieldText>Voornaam</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Achternaam_input</name>
+            <dataType>String</dataType>
+            <fieldText>Achternaam</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Email_Input</name>
+            <dataType>String</dataType>
+            <fieldText>E-mail</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Telefoon_Input</name>
+            <dataType>String</dataType>
+            <defaultValue>
+                <stringValue>+31</stringValue>
+            </defaultValue>
+            <fieldText>Telefoonnummer</fieldText>
+            <fieldType>InputField</fieldType>
+            <isRequired>false</isRequired>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Ongeldig mobiel telefoonnummer.&amp;nbsp;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;Een mobiel telefoonnummer dient als volgt genoteerd te worden; +31612345678.&lt;/p&gt;</errorMessage>
+                <formulaExpression>NOT(REGEX({!Telefoon_Input}, &quot;\\D*?(\\d\\D*?){10}&quot;))</formulaExpression>
+            </validationRule>
+        </fields>
+        <fields>
+            <name>Inzet_is_input</name>
+            <choiceReferences>zzp_choise_field</choiceReferences>
+            <choiceReferences>ChoiseBureauField</choiceReferences>
+            <dataType>String</dataType>
+            <defaultSelectedChoiceReference>zzp_choise_field</defaultSelectedChoiceReference>
+            <fieldText>Inzet is</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Screen_Opdrachtgever</name>
+        <label>Opdrachtgever</label>
+        <locationX>734</locationX>
+        <locationY>343</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Administratie</targetReference>
+        </connector>
+        <fields>
+            <name>Show_loggedinuser_name</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;color: rgb(0, 68, 124); font-size: 14px;&quot;&gt;Opdrachtgever:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Opdrachtgever: {!Ophalen_huidig_contact.Account.Name}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Contactpersoon: {!Ophalen_huidig_contact.Name}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;E-mailadres contactpersoon: {!Ophalen_huidig_contact.Email}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Telefoonnummer contactpersoon: {!Ophalen_huidig_contact.MobilePhone}&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Tekenbevoegde_van_opdrachtgever</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;color: rgb(0, 68, 124); background-color: rgb(255, 255, 255); font-size: 14px;&quot;&gt;Tekenbevoegde van opdrachtgever:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Naam: Petra Verbeek&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;E-mailadres: p.verbeek@nwz.nl&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Telefoonnummer: +31619266707&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>validatie_screen</name>
+        <label>validatie</label>
+        <locationX>729</locationX>
+        <locationY>563</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Verstuur_email_naar_contracts_in_html</targetReference>
+        </connector>
+        <fields>
+            <name>Controle_kop</name>
+            <fieldText>&lt;p&gt;&lt;b style=&quot;font-size: 14px; color: rgb(0, 68, 124); background-color: rgb(255, 255, 255);&quot;&gt;Controleer de ingevoerde gegevens&lt;/b&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <fields>
+            <name>Screen_Body_DisplayField</name>
+            <fieldText>&lt;p&gt;De onderstaande gegevens worden naar Hero verzonden als je op &apos;Volgende&apos; klikt:&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!EmailBody}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>49</locationX>
+        <locationY>163</locationY>
+        <connector>
+            <targetReference>Ophalen_huidig_contact</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>bureau_text_only</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;In dienst bij bureau&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EmailBody</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;b style=&quot;font-size: 14px; color: rgb(0, 68, 124);&quot;&gt;Persoonsgegevens:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Voornaam: {!Voornaam_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Achternaam: {!Achternaam_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;E-mailadres: {!Email_Input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Telefoonnummer: {!Telefoon_Input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Inzet is: {!Inzet_is_variable}&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124); background-color: rgb(255, 255, 255);&quot;&gt;{!Formule_is_inzet_via_bureau}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;b style=&quot;font-size: 14px; color: rgb(0, 68, 124);&quot;&gt;Functiegegevens:&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Functie: {!Functie_Field}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124); background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255)); font-size: var(--lwc-fontSize3,0.8125rem); font-family: var(--lwc-fontFamily,&amp;quot;Salesforce Sans&amp;quot;, Arial, sans-serif);&quot;&gt;Afdeling: {!Afdeling}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124); background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255)); font-size: var(--lwc-fontSize3,0.8125rem); font-family: var(--lwc-fontFamily,&amp;quot;Salesforce Sans&amp;quot;, Arial, sans-serif);&quot;&gt;Is een VOG noodzakelijk: {!Is_een_VOG_noodzakelijk}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124); background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255)); font-size: var(--lwc-fontSize3,0.8125rem); font-family: var(--lwc-fontFamily,&amp;quot;Salesforce Sans&amp;quot;, Arial, sans-serif);&quot;&gt;Plaats van werkzaamheden: {!Plaats_van_werkzaamheden_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Startdatum: {!Startdatum_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Einddatum: {!Einddatum_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Uur per week: {!Uur_per_week_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-family: var(--lwc-fontFamily,&amp;quot;Salesforce Sans&amp;quot;, Arial, sans-serif); font-size: var(--lwc-fontSize3,0.8125rem); background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255)); color: rgb(0, 68, 124);&quot;&gt;Reiskostenvergoeding: {!ReisKostenVergoedingRadioField}&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(0, 68, 124);&quot;&gt;{!Uurtarief_NWZ}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: var(--lwc-fontFamily,&amp;quot;Salesforce Sans&amp;quot;, Arial, sans-serif); font-size: var(--lwc-fontSize3,0.8125rem); background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255)); color: rgb(0, 68, 124);&quot;&gt;{!Kostenplaats}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-family: var(--lwc-fontFamily,&amp;quot;Salesforce Sans&amp;quot;, Arial, sans-serif); font-size: var(--lwc-fontSize3,0.8125rem); background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255)); color: rgb(0, 68, 124);&quot;&gt;{!Grootboekrekening}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 38, 124);&quot;&gt;{!Show_loggedinuser_name}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;{!Tekenbevoegde_van_opdrachtgever}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>Emailbody_bureau</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;b style=&quot;color: rgb(0, 68, 124);&quot;&gt;Bureau&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Naam bureau: {!Naam_Bureau_Input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Voornaam contactpersoon: {!Voornaam_contactpersoon_bureau_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Achternaam contactpersoon: {!Achternaam_contactpersoon_bureau_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;E-mailadres contactpersoon: {!E_mailadres_contactpersoon_input}&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Telefoonnummer contactpersoon: {!Phone_contactpersoon_bureau_input}&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>emailbody_VOG</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;b style=&quot;color: rgb(0, 68, 124);&quot;&gt;VOG&lt;/b&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;color: rgb(0, 68, 124); background-color: rgb(255, 255, 255);&quot;&gt;Voor deze functie is een VOG vereist. Hero geeft aan de inzet door dat deze opgevraagd moet worden.&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EmailTemplate_Extern</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Beste {!Ophalen_huidig_contact.FirstName},&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Bedankt voor het aanmelden van {!Voornaam_input} {!Achternaam_input}.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Mochten deze gegevens niet kloppen neem dan contact op met &lt;/span&gt;&lt;a href=&quot;mailto:Contracts@hero.eu&quot; target=&quot;_blank&quot; style=&quot;color: rgb(0, 68, 124);&quot;&gt;contracts@hero.eu&lt;/a&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;{!EmailBody}&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Met vriendelijke groet,&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Hero&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Afdeling Contracts&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;085 - 222 1900&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EmailTemplate_Intern</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;Er is een nieuwe kandidaat aangemeld via het Portal:&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;color: rgb(0, 68, 124);&quot;&gt;{!EmailBody}&lt;/span&gt;&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>Inzet_is_variable</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

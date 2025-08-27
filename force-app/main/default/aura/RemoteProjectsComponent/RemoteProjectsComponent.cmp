@@ -1,0 +1,39 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="ProjectController">
+    <!--Declareren van scherm variabelen  -->
+    <lightning:overlayLibrary aura:id="overlayLib" />
+    <lightning:notificationsLibrary aura:id="notifLib" />
+
+
+    <!--declareren van variablen die worden getoond in datatable screen -->
+    <aura:attribute name="email" type="String" />
+    <aura:attribute name="strButtnProlongation" type="String" default="Verleng contract" />
+    <aura:attribute name="strButtnTermiation" type="String" default="Beindig contract" />
+
+    <aura:attribute name="Checkbox" type="Boolean" default="false" />
+    <aura:attribute name="isLoading" type="Boolean" default="true" />
+    <aura:attribute name="boolDisableActionBtn" type="Boolean" default="true" />
+
+    <aura:handler name="init" value="{! this }" action="{! c.init }" />
+
+    <!--declareren van spinner -->
+
+    <aura:if isTrue="{! v.isLoading }">
+        <lightning:spinner variant="brand" size="large" />
+    </aura:if>
+    <aura:If isTrue="{! v.showProjectTable }">
+    </aura:If>
+
+    <!--declareren van grid -->
+    <aura:attribute name="mydata" type="ProjectClass[]" />
+    <aura:attribute name="mycolumns" type="List" />
+    <lightning:datatable data="{! v.mydata }" columns="{! v.mycolumns }" keyField="projectId"
+        hideCheckboxColumn="{! v.Checkbox }" aura:id="projectsTable" onrowaction="{! c.handleRowAction }"
+        onrowselection="{! c.updateProlongationButtonAndText }" />
+    <br />
+    <lightning:buttonGroup>
+        <lightning:button label="{! v.strButtnProlongation }" title="Verleng contract(en)"
+            onclick="{!c.handleProjectProlongation}" disabled="{! v.boolDisableActionBtn }" variant="brand" />
+        <lightning:button label="{! v.strButtnTermiation }" title="Beindig contract(en)"
+            onclick="{!c.handleProjectTermination}" disabled="{! v.boolDisableActionBtn }" />
+    </lightning:buttonGroup>
+</aura:component>

@@ -1,0 +1,37 @@
+<template>
+	<template lwc:if={variantNormal}>
+		<div class="upload-input">
+			<template lwc:if={allowUpload}>
+				<lightning-input
+					type="file"
+					variant="label-hidden" 
+					onchange={handleInputFileChange} 
+					name="fileUpload"
+					accept={acceptedFileTypes}
+					multiple
+				></lightning-input>
+			</template>
+		</div>
+	</template>
+
+	<template lwc:if={variantMinimal}>
+		<template lwc:if={allowUpload}>
+			<lightning-input
+				class="portal-upload-minimal"
+				type="file"
+				variant="label-hidden" 
+				onchange={handleInputFileChange} 
+				name="fileUpload"
+				accept={acceptedFileTypes}
+				multiple
+			></lightning-input>
+
+			<div lwc:if={isUploading} class="file-counter">
+				<div class="file-counter-spinner">
+					<lightning-spinner size="small" variant="brand" alternative-text="Loading"></lightning-spinner>
+				</div>
+				<div class="file-counter-count">{activeUploads}</div>
+			</div>
+		</template>
+	</template>
+</template>

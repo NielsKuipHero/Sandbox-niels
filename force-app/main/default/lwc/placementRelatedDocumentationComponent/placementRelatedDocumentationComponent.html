@@ -1,0 +1,92 @@
+<template>
+    <template lwc:if={showComponent}>
+        <div class="slds-card">
+            <div class="slds-card__header">
+                <h2 class="slds-card__header-title">
+                    <span class="slds-text-heading_large">{labels.information}</span>
+                </h2>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_1-of-3">
+                        <div class="slds-p-top_small">
+                            <template for:each={parsedDocumentationItems} for:item="category">
+                                <template lwc:if={category.items.length}>
+                                    <div key={category.name} class="category-container">
+                                        <!-- Category Header (Expandable/Collapsible) -->
+                                        <div class="slds-p-around_xx-small category-header" data-category={category.name}
+                                            onclick={handleCategoryClick}>
+                                            <lightning-icon icon-name={category.iconName} size="x-small"
+                                                class="slds-m-right_x-small category-icon">
+                                            </lightning-icon>
+                                            <span
+                                                class="slds-text-heading_small slds-text-color_weak">{category.label}</span>
+                                        </div>
+
+                                        <!-- Category Items -->
+                                        <div class="items-container">
+                                            <template for:each={category.items} for:item="item">
+                                                <div key={item.name} class="item-row custom-tree-item" data-id={item.name}
+                                                    onclick={handleSelect}>
+                                                    <lightning-icon icon-name="utility:file" size="x-small"
+                                                        class="slds-m-right_x-small">
+                                                    </lightning-icon>
+                                                    <span class="slds-text-body_regular">{item.label}</span>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="slds-col slds-size_2-of-3 slds-p-around_small">
+                        <!-- Selected Item Content -->
+                        <template lwc:if={selectedItem}>
+                            <div>
+                                <h1 class="slds-text-heading_large slds-m-bottom_large">{selectedItem.label}</h1>
+
+                                <!-- Action Buttons -->
+                                <div class="slds-grid slds-grid_align-start slds-m-bottom_medium">
+                                    <!-- PDF Content -->
+                                    <template lwc:if={selectedItem.isContentDocument}>
+                                        <lightning-button label={labels.download} variant="brand"
+                                            data-id={selectedItem.content} icon-name="utility:download"
+                                            onclick={downloadContentDocument} class="slds-m-right_small">
+                                        </lightning-button>
+                                    </template>
+
+                                    <!-- URL Content -->
+                                    <template lwc:if={selectedItem.isUrl}>
+                                        <lightning-button label={labels.openLink} data-url={selectedItem.content}
+                                            variant="brand" icon-name="utility:open" onclick={openUrl}
+                                            class="slds-m-right_small">
+                                        </lightning-button>
+                                    </template>
+                                </div>
+
+                                <!-- Rich Text Content -->
+                                <template lwc:if={selectedItem.isRichtext}>
+                                    <div class="slds-box slds-theme_default">
+                                        <lightning-formatted-rich-text value={selectedItem.content}>
+                                        </lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- No Selection State -->
+                        <template lwc:else>
+                            <div class="slds-text-align_center slds-p-vertical_xx-large">
+                                <lightning-icon icon-name="utility:info" size="medium"
+                                    class="slds-m-bottom_small"></lightning-icon>
+                                <p class="slds-text-body_regular slds-text-color_weak">{labels.selectItem}</p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

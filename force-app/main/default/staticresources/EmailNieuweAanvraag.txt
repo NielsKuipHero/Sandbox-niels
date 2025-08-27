@@ -1,0 +1,56 @@
+Beste {firstNameToMailTo}, <br/>
+<br/>
+{introtext}<br/>
+<br/>
+{startVoorkeurskandidaatvelden}
+<b>Voorkeurskandidaat Opdrachtgever</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Naam: &nbsp;</td><td style="border: none;"> {voorkeursKandidaatName}</td></tr>
+    <tr style="border: none;"><td style="border: none;">E-mail: &nbsp;</td><td style="border: none;"> {voorkeursKandidaatEmail}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Tel.:&nbsp; </td><td style="border: none;"> {voorkeursKandidaatTel}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Indicatie uurtarief:&nbsp; </td><td style="border: none;"> &#8364;{voorkeursKandidaatTarief}</td></tr>
+{eindeVoorkeurskandidaatvelden}
+</table>
+<br/>
+<b>Aanvraag gegevens</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Functie: &nbsp;</td><td style="border: none;"> {functieTitel}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Functie-eisen: &nbsp;</td><td style="border: none;"> {functieEisen}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Standplaats: &nbsp;</td><td style="border: none;"> {standplaats}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Werkzaamheden: &nbsp;</td><td style="border: none;"> {werkzaamheden}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Uurtarief:&nbsp; </td><td style="border: none;"> &#8364;{uurTarief}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Uren per week: &nbsp;</td><td style="border: none;"> {aantalUren}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Startdatum: &nbsp;</td><td style="border: none;"> {startDatum}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Duur opdracht: &nbsp;</td><td style="border: none;"> {duurOpdracht}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Mogelijkheid verlengen: &nbsp;</td><td style="border: none;"> {mogelijkheidVerlengen}</td></tr>
+    {startMogelijkheidOvernemen}<tr style="border: none;"><td style="border: none;">Mogelijkheid Overnemen: &nbsp;</td><td style="border: none;"> {mogelijkheidOvernemen}</td></tr>{eindMogelijkheidOvernemen}
+    <tr style="border: none;"><td style="border: none;">Duur verlenging evt.:&nbsp; </td><td style="border: none;"> {duurVerlenging}</td></tr>
+    {startDeadlineCV}<tr style="border: none;"><td style="border: none;">Deadline CV: &nbsp;</td><td style="border: none;"> {deadlineCV}</td></tr>{eindeDeadlineCV}
+    <tr style="border: none;"><td style="border: none;">Aanvulling: &nbsp;</td><td style="border: none;"> {aanvulling}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Aanvullende documenten: &nbsp;</td><td style="border: none;"> {aanvullendeDocumenten}</td></tr>
+</table>    
+<br/>
+<b>Contactpersoon Opdrachtgever</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Opdrachtgever: &nbsp;</td><td style="border: none;"> {naamOpdrachtgever}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Contactpersoon: &nbsp;</td><td style="border: none;"> {contactpersoon}</td></tr>
+    <tr style="border: none;"><td style="border: none;">E-mail contactpersoon: &nbsp;</td><td style="border: none;"> {emailContactPersoon}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Tel. contactpersoon:&nbsp; </td><td style="border: none;"> {telContactPersoon}</td></tr>
+    {startGoedkeurdervelden}
+    <tr style="border: none;"><td style="border: none;">Naam goedkeurder 1::&nbsp; </td><td style="border: none;"> {goedkeurderNaam1}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email goedkeurder 1:&nbsp; </td><td style="border: none;"> {goedkeurderEmail1}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Naam goedkeurder 2:&nbsp; </td><td style="border: none;"> {goedkeurderNaam2}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email goedkeurder 2:&nbsp; </td><td style="border: none;"> {goedkeurderEmail2}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Naam tekeningsbevoegde:&nbsp; </td><td style="border: none;"> {tekeningsBevoegdeNaam}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email tekeningsbevoegde:&nbsp; </td><td style="border: none;"> {tekeningsBevoegdeEmail}</td></tr>
+    {eindeGoedkeurdervelden}
+</table>
+<br/>
+
+
+<br/>
+Met vriendelijke groet,<br/>
+<br/>
+Hero<br/>
+<br/>
+085 - 222 1999

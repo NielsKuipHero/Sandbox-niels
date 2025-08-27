@@ -1,0 +1,51 @@
+<template>
+    <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+        <colgroup>
+            <col width="100%" />
+            <col width="0%" />
+            <col width="0%" />
+            <col width="0%" />
+        </colgroup>
+        <thead>
+            <tr class="slds-line-height_reset">
+                <th scope="col" title={labels.name}>{labels.name}</th>
+                <th scope="col" title={labels.files}>{labels.files}</th>
+                <th scope="col" title={labels.approvedOn}>{labels.approvedOn}</th>
+                <th scope="col" title={labels.approvedBy}>{labels.approvedBy}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <template for:each={items} for:item="item">
+                <tr key={item.Id} class={item.classList}>
+                    <th data-label={labels.name} class="table-cell-truncate" title={item.Name}>{item.Name}</th>
+                    <td data-label={labels.files} class="table-cell-no-wrap files-count" title={item.filesCount}>
+                        {item.filesCount}
+                        <lightning-button-menu lwc:if={item.hasFiles} alternative-text="Show menu" menu-alignment="auto" class="slds-m-left_x-small">
+                            <template for:each={item.files} for:item="file">
+                                <lightning-menu-item
+                                    key={file.contentDocumentId}
+                                    value={file.title}
+                                    label={file.title}
+                                    data-record-id={item.Id}
+                                    data-document-id={file.contentDocumentId}
+                                    onclick={handlePreviewFile}
+                                ></lightning-menu-item>
+                            </template>
+                        </lightning-button-menu>
+                    </td>
+                    <td data-label={labels.approvedOn} class="table-cell-no-wrap" title={item.Timestamp_approval__c}>
+                        <lightning-formatted-date-time
+                            value={item.Timestamp_approval__c}
+                            year="numeric"
+                            month="numeric"
+                            day="numeric"
+                            hour="2-digit"
+                            minute="2-digit"
+                            hour12={ampm}
+                        ></lightning-formatted-date-time>
+                    </td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

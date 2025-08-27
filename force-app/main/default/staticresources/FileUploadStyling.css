@@ -1,0 +1,27 @@
+/* .file-upload-modal > div.slds-modal__content {
+    overflow: unset;
+    overflow-y: unset;
+}
+
+.file-list-col {
+    overflow: hidden;
+    overflow-y: auto;
+    max-height: inherit;
+}
+
+.file-new-version {
+    font-weight: bold;
+}
+
+.file-new-version-divider {
+    margin: var(--lwc-spacingMedium,2rem) 0;
+} */
+
+.upload-row.status-background-submitted .file-list .slds-item,
+.upload-row.status-background-submitted .upload-input .slds-button {
+    background-color: rgba(255, 255, 255, .7);
+}
+
+.community_byo-scoped-header-and-footer__main .upload-list .file-list .slds-item .slds-truncate.file-name {
+    vertical-align: -8px !important;
+}

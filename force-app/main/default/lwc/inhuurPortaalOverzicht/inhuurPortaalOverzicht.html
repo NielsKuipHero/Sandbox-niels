@@ -1,0 +1,183 @@
+<template>
+    <lightning-card title="">
+        <div class="slds-var-p-around_small">
+            
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="slds-text-align_right" scope="col" style="width:3.25rem">
+                            <div class="slds-truncate slds-assistive-text" id="column-group-header1" title="Choose a row to select">Choose a row to select</div>
+                          </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Medewerker">Medewerker</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Functieomschrijving">Functieomschrijving</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Inhuurtarief">Inhuurtarief</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Inhuurtarief">Aantal uren</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Startdatum">Startdatum</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="(Verwachte) Einddatum">(Verwachte) Einddatum</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="Werkelijke Einddatum">Werkelijke Einddatum</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template if:true={placements}>
+                        <template for:each={placements} for:item="pl">
+                            <tr key={pl.Id}>
+                                <td class="slds-text-align_right" role="gridcell">
+                                    <span class="slds-radio">
+                                        <input type="radio" onclick={handleRadioClick} id={pl.Id} value={pl.Id} name="projectSelector" tabindex="-1"/>
+                                        <label class="slds-radio__label" for={pl.Id} id={pl.Id}>
+                                            <span class="slds-radio_faux"></span>
+                                            <span class="slds-form-element__label slds-assistive-text"></span>
+                                        </label>
+                                    </span>
+                                </td>
+                                <td>{pl.Professional__r.Name}</td>
+                                <td>{pl.Function_professional__c}</td>
+                                <td><lightning-formatted-number value={pl.Purchase_rate__c} format-style="currency" currency-code="EUR"></lightning-formatted-number></td>
+                                <td>{pl.Hours__c}</td>
+                                <td><lightning-formatted-date-time value={pl.Start_date__c} month="numeric" day="numeric" year="numeric"></lightning-formatted-date-time></td>
+                                <td><lightning-formatted-date-time value={pl.Expected_end_date__c} month="numeric" day="numeric" year="numeric"></lightning-formatted-date-time></td>
+                                <td>{pl.End_date__c}</td>
+                            </tr>
+                        </template>
+                    </template>
+                </tbody>
+            </table>
+            <template if:true={showSelecteerProjectError}>
+                <div class="slds-grid slds-grid_align-center slds-text-color_error">
+                    Selecteer eerst een project.
+                </div>
+            </template>
+            <div class="slds-grid slds-grid_align-center">
+                <div class="slds-var-p-right_small slds-var-p-top_small">
+                    <lightning-button label="Beëindig" disabled={disableBeeindig} onclick={handleBeeindig} class="slds-button_text-destructive"></lightning-button>
+                </div>
+                <div class="slds-var-p-right_small slds-var-p-top_small">
+                    <lightning-button variant="brand" disabled={disableBeeindig} label="Wijzig" onclick={handleWijzig} class=""></lightning-button>
+                </div>
+                <div class="slds-var-p-top_small">
+                    <lightning-button variant="brand" disabled={disableBeeindig} label="Verleng" onclick={handleVerleng} class=""></lightning-button>
+                </div>
+            </div>
+            <div class="slds-grid slds-grid_align-center slds-var-p-top_small">
+                <i>Wijzigingsverzoeken worden niet direct verwerkt in het overzicht.</i>
+            </div>
+        </div>
+    </lightning-card>
+
+    <template if:true={verlengModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container ">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeVerlengModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Contractverlenging aanvragen</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium" id="modal-content-id-1">
+                    Pas de verwachte einddatum aan naar de nieuwe verwachtte einddatum. Dit zal door Hero worden verwerkt. </br><b> Let op! </b> De aanpassing zal niet direct zichtbaar worden in het overzicht.  </br></br>
+                    Onder "wijzigen" kunt u wijzigingsverzoeken sturen en het aantal uren per week aanpassen. </br> </br>
+                    Hiermee wordt de (verwachte) einddatum verlengt voor <b>{selectedPlacement.Professional__r.Name}</b>.
+                    <lightning-input class="validateVerlenging slds-var-p-top_x-small slds-var-p-bottom_x-small" value={selectedPlacement.Expected_end_date__c} min={selectedPlacement.Expected_end_date__c} type="date" label="(Verwachte) Einddatum" onchange={handleEinddatumChange} required="true"></lightning-input>
+                    Let op! (Verwachte) Einddatum voor het verlengen van het contract is gebonden aan voorwaarden.
+                    <template if:true={verlengError}>
+                        <div class="slds-grid slds-grid_align-center slds-text-color_error">
+                            U kunt de (verwachte) einddatum niet verlengen tot de al verwachte einddatum. Kies een datum verder in de toekomst.
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer modalBodySpinner">
+                    <template if:true={loading}>
+                        <lightning-spinner variant="brand" size="large"> </lightning-spinner>
+                    </template>
+                    <button class="slds-button slds-button_neutral" onclick={closeVerlengModal} title="Cancel">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={submitVerlenging} title="OK">Verzend aanvraag</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={wijzigModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeWijzigModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Contractwijziging aanvragen</h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium" id="modal-content-id-2">
+                    Pas hier het aantal uren aan, of vraag een andere wijziging aan. Dit zal door Hero worden verwerkt.  </br><b> Let op! </b> De aanpassing zal niet direct zichtbaar worden in het overzicht.  </br></br>
+                    Onder "verlengen" kunt u verlengingsverzoeken sturen. </br> </br>
+                    Hiermee worden deze wijzigingen aangevraagd voor <b>{selectedPlacement.Professional__r.Name}</b>.
+                    <lightning-input class="validateWijziging slds-var-p-top_x-small slds-var-p-bottom_x-small" value={selectedPlacement.Hours__c} min="0" type="Integer" label="Nieuw aantal uren per week" onchange={handleNieuwAantalUrenChange} required="true"></lightning-input>
+                    <lightning-textarea class="validateWijziging slds-var-p-top_xx-small" value={comment} label="Ik wil graag de volgende extra wijzigingen doorgeven:" onchange={handleCommentChange}></lightning-textarea>
+ 
+                    Let op! Wijzigingen zijn verbonden aan voorwaarden.
+                </div>
+                <footer class="slds-modal__footer modalBodySpinner">
+                    <template if:true={loading}>
+                        <lightning-spinner variant="brand" size="large"> </lightning-spinner>
+                    </template>
+                    <button class="slds-button slds-button_neutral" onclick={closeWijzigModal} title="Cancel">Annuleren</button>
+                    <button class="slds-button slds-button_brand" onclick={submitWijziging} title="OK">Verzend aanvraag</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={beeindigModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeBeeindigModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">Contractbeëindiging aanvragen </h2>
+                </header>
+                <div class="slds-modal__content slds-var-p-around_medium" id="modal-content-id-3">
+                    Beëindig hier het contract. Dit zal door Hero worden verwerkt. </br><b> Let op! </b> De aanpassing zal niet direct zichtbaar worden in het overzicht.
+                   </br> </br>
+                    Hiermee wordt het contract beëindigt voor <b>{selectedPlacement.Professional__r.Name} </b> op de hieronder ingevulde datum. <br/>
+                    <lightning-input class="validateBeeindig slds-var-p-top_x-small slds-var-p-bottom_x-small" type="date" label="Einddatum" onchange={handleWerkelijkeEinddatumChange} required="true"></lightning-input>
+                    Let op! Beëindigen van het contract is gebonden aan voorwaarden.
+                </div>
+                <footer class="slds-modal__footer modalBodySpinner">
+                    <template if:true={loading}>
+                        <lightning-spinner   variant="brand" size="large"> </lightning-spinner>
+                    </template>
+                    <button class="slds-button slds-button_neutral" onclick={closeBeeindigModal} title="Cancel">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={submitBeeindiging} title="OK">Verzend aanvraag</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

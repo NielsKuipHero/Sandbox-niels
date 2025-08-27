@@ -1,0 +1,192 @@
+/* Modern container styling */
+.slds-card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: none;
+}
+
+.slds-card__body_inner {
+    padding: 1rem;
+}
+
+.status-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    position: relative;
+}
+
+/* Prevent extra spacing from combobox */
+.slds-combobox_container {
+    margin: 0;
+    padding: 0;
+}
+
+.slds-combobox__form-element {
+    margin: 0;
+    padding: 0;
+}
+
+.slds-dropdown {
+    margin: 0;
+    padding: 0;
+}
+
+.status-list {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.inactive {
+    color: #747474;
+    font-weight: normal;
+}
+
+.active {
+    color: #03111c;
+    font-weight: bold;
+}
+
+/* Path stage colors with transitions */
+.slds-path__item {
+    transition: all 0.3s ease-in-out;
+}
+
+.slds-path__item:before,
+.slds-path__item:after {
+    transition: background-color 0.3s ease-in-out;
+}
+
+.slds-path__item .slds-path__title {
+    transition: color 0.3s ease-in-out;
+}
+
+.slds-path__item .slds-path__stage {
+    transition: background-color 0.3s ease-in-out;
+}
+
+.slds-path__item.slds-is-current {
+    background-color: #0070d2;
+}
+
+.slds-path__item.slds-is-current:before,
+.slds-path__item.slds-is-current:after {
+    background-color: #0070d2;
+}
+
+.slds-path__item.slds-is-current .slds-path__title {
+    color: #ffffff;
+}
+
+/* Negotiation button */
+.negotiation-button {
+    margin-left: 0.5rem;
+    margin-top: 0.25rem;
+    position: relative;
+    top: 0;
+    transition: none;
+    transform: translateZ(0);
+    will-change: transform;
+    min-width: 100px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Paused stage styling with transitions */
+.slds-path__item.paused-stage {
+    background-color: #d8dde6 !important;
+}
+
+.slds-path__item.paused-stage:before,
+.slds-path__item.paused-stage:after {
+    background-color: #d8dde6 !important;
+}
+
+.slds-path__item.paused-stage .slds-path__title {
+    color: #54698d !important;
+}
+
+.slds-path__item.paused-stage .slds-path__stage {
+    background-color: #d8dde6 !important;
+}
+
+.slds-path__item.paused-stage .slds-path__stage .slds-icon {
+    display: none !important;
+}
+
+/* Active phase styling when paused */
+.slds-path__item.paused-stage.paused-active {
+    background-color: #c23934 !important;
+}
+
+.slds-path__item.paused-stage.paused-active:before,
+.slds-path__item.paused-stage.paused-active:after {
+    background-color: #c23934 !important;
+}
+
+.slds-path__item.paused-stage.paused-active .slds-path__title {
+    color: #ffffff !important;
+}
+
+.slds-path__item.paused-stage.paused-active .slds-path__stage {
+    background-color: #c23934 !important;
+}
+
+/* Picklist animation */
+.slds-m-left_small {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: slideIn 0.3s ease-out forwards;
+    position: relative;
+    z-index: 9001;
+    margin-top: 0.2rem;
+    min-width: 200px;
+}
+
+.slds-m-left_small.fade-out {
+    animation: slideOut 0.3s ease-out forwards;
+}
+
+/* Ensure picklist dropdown appears above other elements */
+.slds-dropdown {
+    z-index: 9001 !important;
+}
+
+.slds-combobox__form-element {
+    z-index: 9001 !important;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* Button and picklist container */
+.slds-grid.slds-grid_align-end {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}

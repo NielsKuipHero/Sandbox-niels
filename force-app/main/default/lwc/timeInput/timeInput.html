@@ -1,0 +1,29 @@
+<template>
+	<div class="slds-form-element">
+		<label lwc:if={showLabel} for="time-input" class="slds-form-element__label">
+			<abbr lwc:if={required} title="required" class="slds-required">*</abbr>
+			{label}
+		</label>
+		
+		<div class="slds-form-element__control">
+			<input 
+				type="text"
+				class="slds-input time-mask-input"
+				placeholder={effectivePlaceholder}
+				value={displayValue}
+				disabled={disabled}
+				required={required}
+				onfocus={handleFocus}
+				onblur={handleBlur}
+				oninput={handleInput}
+				onkeydown={handleKeyDown}
+				pattern="[0-9:]*"
+				inputmode="numeric"
+			/>
+		</div>
+
+		<div lwc:if={hasError} class="slds-form-element__help">
+			{errorMessage}
+		</div>
+	</div>
+</template>

@@ -1,0 +1,22 @@
+<template>
+    <div class="placement-bar">
+        <div class="column yoobi">
+            <h3>Yoobi</h3>
+            <template if:true={isVestingEmpty}>
+                <p>Vesting__c is empty</p>
+            </template>
+            <template if:true={isFunctieDeskundigeEmpty}>
+                <p>Functie_deskundige__c is empty</p>
+            </template>
+        </div>
+        <div class="column business-central">
+            <h3>Business Central</h3>
+            <template if:true={isCostCenterEmpty}>
+                <p>Cost_center__c is empty</p>
+            </template>
+            <template if:true={isNotesEmpty}>
+                <p>Notes__c is empty</p>
+            </template>
+        </div>
+    </div>
+</template>

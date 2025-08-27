@@ -1,0 +1,11 @@
+.sizeBig{
+    width: 90rem !important;
+    max-width: 90rem !important;
+    height: 90rem !important;
+}
+.THIS .richText{
+    min-height:100rem;
+}
+:host {
+    --sds-c-textarea-sizing-min-height: 40rem;
+}

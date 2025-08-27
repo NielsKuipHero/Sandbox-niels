@@ -1,0 +1,26 @@
+<template>
+	<template lwc:if={loading}>
+		<lightning-spinner variant="brand" size="large"></lightning-spinner>
+	</template>
+	<template lwc:else>
+		<div class={variantClass}>
+			<div class="slds-grid slds-grid_align-spread slds-p-bottom_x-small">
+				<span>Progressie</span>
+
+				<span>
+					<template lwc:if={complete}>
+						<lightning-icon icon-name="utility:check" size="x-small" class="complete-icon"></lightning-icon>
+					</template>
+
+					<template lwc:else></template>
+
+					<strong class="slds-m-left_xx-small">{current}/{total}</strong>
+				</span>
+			</div>
+
+			<div class="slds-progress-bar slds-progress-bar_circular">
+				<span class={progressbarClass} style={progressbarPercentage}></span>
+			</div>
+		</div>
+	</template>
+</template>

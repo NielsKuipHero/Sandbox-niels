@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Create_Timesheets_for_Placements_Action_1</name>
+        <label>Create Timesheets for Placements Action 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>TimesheetCreatorInvocable</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Create_Timesheets_for_Placement_Success</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Assign_Timesheet_Creation_Error_Message</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>placementId</name>
+            <value>
+                <elementReference>recordId.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>TimesheetCreatorInvocable</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <assignments>
+        <name>Assign_Not_eligible_Error</name>
+        <label>Assign Not eligible Error</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ErrorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Timesheets cannot be generated. Placement does not have &quot;Hero Portal&quot; as &quot;Timesheet Registration Via&quot;.  </stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Timesheets_for_Placement_Failed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Timesheet_Creation_Error_Message</name>
+        <label>Assign Timesheet Creation Error Message</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>ErrorMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TimesheetCreationErrorTXT</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Timesheets_for_Placement_Failed</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Is_Placement_Eligible_for_Timesheets</name>
+        <label>Is Placement Eligible for Timesheets</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Not_eligible_Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Placement_is_Eligibile</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>recordId.Time_registration_via__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hero portal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Timesheets_for_Placement</targetReference>
+            </connector>
+            <label>Placement is Eligibile</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>Time {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Timesheets - Create Timesheets for Placement</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Create_Timesheets_for_Placement</name>
+        <label>Create Timesheets for Placement</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Timesheets_for_Placements_Action_1</targetReference>
+        </connector>
+        <fields>
+            <name>Confirmation_Message</name>
+            <fieldText>&lt;p&gt;Do you want to create timesheets for this placement? &lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Create_Timesheets_for_Placement_Success</name>
+        <label>Create Timesheets for Placement - Success</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Success_Message</name>
+            <fieldText>&lt;p&gt;Timesheets successfully created&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Timesheets_for_Placement_Failed</name>
+        <label>Timesheets for Placement - Failed</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Copy_1_of_Success_Message</name>
+            <fieldText>&lt;p&gt;Timesheets not created. The following error occurred:&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!ErrorMessage}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_Placement_Eligible_for_Timesheets</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>TimesheetCreationErrorTXT</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;Timesheets not created. The following error occurred:&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;{!$Flow.FaultMessage}&lt;/p&gt;</text>
+    </textTemplates>
+    <variables>
+        <name>ErrorMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Placement__c</objectType>
+    </variables>
+</Flow>

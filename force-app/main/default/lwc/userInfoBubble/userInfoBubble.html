@@ -1,0 +1,20 @@
+<template>
+    <template if:true={showComponent}>
+        <div class="user-menu-container">
+            <lightning-button 
+                variant="brand" 
+                label="Account" 
+                title="Account Menu" 
+                onclick={toggleMenu} 
+                class="user-circle">
+            </lightning-button>
+            
+            <div class={submenuClass}>
+                <div class="submenu-content">
+                    <div class="user-name">{userName}</div>
+                    <button class="logout-button" onclick={handleLogout}>{logoutLabel}</button>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

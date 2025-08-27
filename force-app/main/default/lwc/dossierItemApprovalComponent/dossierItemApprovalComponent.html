@@ -1,0 +1,63 @@
+<template>
+    <lightning-card title={labels.title}>
+        <c-edit-form
+            lwc:ref="dossierItemPage"
+            record-id={dossierItemId}
+            object-api-name="Dossier_item__c"
+            layout-name={fillableFieldsLayoutName}
+            record-ids-by-relationship-to-base-object={recordIdsByRelationshipToBaseObject}
+        ></c-edit-form>
+        <template lwc:if={showButtons}>
+            <div class="slds-p-left_medium slds-p-right_medium">
+                <lightning-input 
+                    lwc:ref="comment" 
+                    type="text" 
+                    label={labels.comment}
+                ></lightning-input>
+            </div>
+            <div slot="footer" class="slds-clearfix">
+                <lightning-button 
+                    variant="brand" 
+                    label={labels.approve} 
+                    onclick={handleApproveClick} 
+                    class="slds-var-m-left_x-small slds-float_right"
+                ></lightning-button>
+                <lightning-button 
+                    variant="neutral" 
+                    label={labels.reject} 
+                    onclick={handleRejectClick} 
+                    class="slds-var-m-left_x-small slds-float_right"
+                ></lightning-button>
+            </div>
+        </template>
+    </lightning-card>
+
+    <template if:true={showRejectModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeRejectModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">{labels.close}</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title slds-hyphenate">{labels.reject}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <c-edit-form
+                        lwc:ref="rejectForm" 
+                        layout-name={rejectFormLayoutName}
+                        record-id={dossierItemId} 
+                        object-api-name={objectApiName}
+                        view-mode="fields"
+                        component-mode="edit"
+                    ></c-edit-form>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={closeRejectModal}>{labels.cancel}</button>
+                    <button class="slds-button slds-button_brand" onclick={confirmReject}>{labels.reject}</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

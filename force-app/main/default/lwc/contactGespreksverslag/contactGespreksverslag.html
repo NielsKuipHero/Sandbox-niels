@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Gespreksverslag" icon-name="standard:past_chat" icon-size="large">
+        <div class="slds-card__body_inner slds-var-p-left_medium slds-var-p-right_medium slds-var-p-bottom_medium">
+            <div class="slds-text-heading_small slds-border_top slds-var-p-top_xx-small slds-var-p-bottom_xx-small">
+                <b>Nieuw gesprek vastleggen</b>
+            </div>
+            <lightning-input class="" type="text" value={contactName} label="Gesprek gehad met" required="true" disabled="true"></lightning-input>
+            <lightning-combobox class="slds-p-top_xx-small" value={contactType} label="Contact type" onchange={handleContactTypeChange} options={contactTypeOptions}> </lightning-combobox>
+            <div class="slds-p-top_xx-small">
+                Notitie
+            </div>
+            <lightning-input-rich-text label="Notitie" class="slds-p-top_xx-small" onchange={handleNoteChange} value={note} formats="font, bold, italic, underline, strike,
+            list, indent, align, link, image, clean, code, code-block, background, header">     
+            </lightning-input-rich-text>
+            <lightning-input class="slds-p-top_small" data-id="toggle1" type="toggle" label="Taak voor Sales Support??" onchange={changeTaakVoorSalesSupport} checked={taakVoorSalesSupport} message-toggle-active="" message-toggle-inactive="" ></lightning-input>
+<!--        <lightning-input class="slds-p-top_small" data-id="toggle1" type="toggle" label="Nieuwsbrief?" onchange={changeToggle} checked={nieuwsbrief} message-toggle-active="" message-toggle-inactive="" ></lightning-input>-->   
+            <lightning-combobox class="slds-p-top_xx-small" value={fanVanAZ} label="Fan van AZ?" onchange={handleFanVanAZChange} options={fanVanAZOptions}> </lightning-combobox>
+            <lightning-combobox class="slds-p-top_xx-small slds-p-bottom_medium" value={fanVanAndereClub} label="Fan van andere club?" onchange={handleFanVanAndereClubChange} options={fanVanAndereClubOptions}> </lightning-combobox>
+        
+    <c-interesse-overzicht-contact record-id={recordId}></c-interesse-overzicht-contact>
+
+    <div class="slds-grid slds-grid_align-center">
+        <template if:true={loading}>
+            <lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+        </template> 
+        <div class="slds-col slds-p-top_small">
+            <lightning-button variant="brand" label="Opslaan" onclick={handleSave} class=""></lightning-button>
+        </div>
+        </div>
+    </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,40 @@
+:root {
+	/* Defaults */
+	--hero-brand-blue: #073889;
+	--hero-brand-blue-rgb: 7, 56, 137;
+	--hero-brand-orange: #f46015;
+	--hero-brand-orange-rgb: 244, 96, 21;
+
+	--color-brand: var(--slds-g-color-brand-base-50);
+	--color-brand-rgb: 1, 118, 211;
+	--color-brand-softer: var(--slds-g-color-brand-base-60);
+	--color-brand-softer-rgb: 27, 150, 255;
+	--color-brand-softest: var(--slds-g-color-brand-base-80);
+	--color-brand-softest-rgb: 170, 203, 255;
+
+	--color-success: var(--slds-g-color-success-base-50);
+	--color-success-rgb: 46, 132, 74;
+	--color-success-softer: var(--slds-g-color-success-base-60);
+	--color-success-softer-rgb: 59, 167, 85;
+	--color-success-softest: var(--slds-g-color-success-base-80);
+	--color-success-softest-rgb: 145, 219, 139;
+
+	--color-error: var(--slds-g-color-error-base-50);
+	--color-error-rgb: 234, 0, 30;
+	--color-error-softer: var(--slds-g-color-error-base-60);
+	--color-error-softer-rgb: 254, 92, 76;
+	
+	--color-warning: var(--slds-g-color-warning-base-50);
+	--color-warning-rgb: 169, 100, 4;
+	--color-warning-softer: var(--slds-g-color-warning-base-60);
+	--color-warning-softer-rgb: 221, 122, 1;
+	
+	/* Status Colors */
+	--color-status-approved: var(--color-success);
+	--color-status-approved-rgb: var(--color-success-rgb);
+	--color-status-submitted: var(--color-brand);
+	--color-status-submitted-rgb: var(--color-brand-rgb);
+	--color-status-rejected: var(--color-error);
+	--color-status-rejected-rgb: var(--color-error-rgb);
+	--color-status-cancelled: var(--slds-g-color-neutral-base-50);
+}

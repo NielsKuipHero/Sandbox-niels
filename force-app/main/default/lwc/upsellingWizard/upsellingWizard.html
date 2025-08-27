@@ -1,0 +1,556 @@
+<template>
+    <template if:true={loading}>
+        <div class="slds-is-relative slds-p-around_large">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="slds-card slds-card_boundary skeleton-card"></div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="slds-card slds-card_boundary skeleton-card"></div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <div class="slds-card slds-card_boundary skeleton-card"></div>
+                </div>
+            </div>
+        </div>
+    </template>
+    
+    <template if:false={loading}>
+        <template if:true={hasData}>
+            <div class="slds-p-around_medium slds-p-horizontal_large slds-is-relative">
+                <!-- Progress indicator removed for simplified flow -->
+
+                <h1 class="slds-text-heading_large slds-text-align_center slds-m-bottom_large">{label.HERO_PREMIUM}</h1>
+                
+                                
+
+            <template if:true={showBundles}>
+                <div class="step-container step-container--active">
+                    <h2 class="slds-text-heading_large slds-text-align_center slds-m-bottom_large">{label.SELECT_PREMIUM_PACKAGE}</h2>
+                    
+                    <!-- Horizontal Bundle Cards -->
+                    <div class="slds-grid slds-wrap slds-gutters bundle-grid">
+                        <template for:each={bundleCards} for:item="bundle">
+                            <div key={bundle.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4">
+                                <div class={bundle.cardClass}
+                                     data-bundle-id={bundle.Id} 
+                                     onclick={handleBundleCardClick}
+                                     role="button" 
+                                     tabindex="0">
+                                    
+                                    <div class="slds-card__header">
+                                        <div class="slds-grid slds-grid_align-spread">
+                                            <div class="slds-col">
+                                                <h3 class="slds-text-heading_medium">{bundle.cleanDescription}</h3>
+                                            </div>
+                                            <div class="slds-col slds-no-flex">
+                                                <template if:true={bundle.isSelected}>
+                                                    <lightning-icon icon-name="utility:check" size="small" variant="success"></lightning-icon>
+                                                </template>
+                                                <template if:false={bundle.isSelected}>
+                                                    <div class="selection-indicator"></div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                        <template if:true={bundle.isHighlighted}>
+                                            <div class="slds-m-top_small">
+                                                <div class="slds-badge slds-badge_brand highlight-badge">{label.FEATURED}</div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                    
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <template if:true={bundle.Is_make_your_own_choice_bundle__c}>
+                                            <p class="slds-text-body_regular slds-text-color_weak">Build your own custom package by selecting individual services that meet your specific needs.</p>
+                                        </template>
+                                        <template if:false={bundle.Is_make_your_own_choice_bundle__c}>
+                                            <div class="service-list">
+                                                <h4 class="slds-text-heading_x-small slds-m-bottom_x-small">{label.INCLUDED_SERVICES}</h4>
+                                                <template for:each={bundle.services} for:item="service">
+                                                    <div key={service.Id} class="slds-media slds-media_small slds-m-bottom_x-small">
+                                                        <div class="slds-media__figure">
+                                                            <lightning-icon icon-name="utility:check" size="xx-small" variant="success"></lightning-icon>
+                                                        </div>
+                                                        <div class="slds-media__body">
+                                                            <p class="slds-text-body_small"><strong>{service.Name}</strong></p>
+                                                            <p class="slds-text-body_x-small slds-text-color_weak">{service.cleanDescription}</p>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </template>
+                                        <!-- Bundle price footer -->
+                                        <template if:false={bundle.Is_make_your_own_choice_bundle__c}>
+                                            <div class="bundle-price-footer">
+                                                <div class="slds-text-align_right">
+                                                    <span class="price-badge">{bundle.totalPriceFormatted}</span>
+                                                    <template if:true={bundle.Discount__c}>
+                                                        <span class="bundle-discount">(-{bundle.priceFormatted})</span>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:true={validationErrors.bundle}>
+                        <div class="slds-form-element__help slds-text-color_error slds-text-align_center slds-m-top_medium">{validationErrors.bundle}</div>
+                    </template>
+                    
+                    <div class="slds-m-top_large slds-text-align_right">
+                        <lightning-button 
+                            variant="destructive-text" 
+                            label={label.NOT_INTERESTED} 
+                            onclick={handleNotInterestedFromPlacements}
+                            disabled={isUiBusy}
+                            class="slds-m-right_small">
+                        </lightning-button>
+                        <lightning-button 
+                            variant="brand" 
+                            label={label.NEXT} 
+                            onclick={handleNextFromBundles}
+                            disabled={isUiBusy}
+                            class="slds-button_stretch-sm">
+                        </lightning-button>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showServices}>
+                <div class="step-container step-container--active">
+                    <h2 class="slds-text-heading_large slds-text-align_center slds-m-bottom_large">Select Your Services</h2>
+                    
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <template for:each={servicesByCategory} for:item="category">
+                            <div key={category.key} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <div class="slds-card slds-card_boundary step-card">
+                                    <div class="slds-card__header slds-grid">
+                                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                            <div class="slds-media__figure">
+                                                <lightning-icon icon-name="utility:apps" size="small" variant="brand"></lightning-icon>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <h2 class="slds-card__header-title slds-text-heading_small">{category.label}</h2>
+                                            </div>
+                                        </header>
+                                    </div>
+                                    <div class="slds-card__body slds-card__body_inner">
+                                        <template if:true={category.isPaymentTerms}>
+                                            <template for:each={category.items} for:item="service">
+                                                <div key={service.Id} class="slds-box slds-box_x-small slds-m-bottom_x-small service-option">
+                                                    <label class="slds-radio">
+                                                        <input type="radio" name="paymentTerm" value={service.Id} checked={service.isSelected} onchange={handlePaymentTermRadioChange} onclick={stopEventPropagation} />
+                                                        <span class="slds-radio_faux"></span>
+                                                        <span class="slds-form-element__label">
+                                                            <div class="slds-grid slds-grid_align-spread">
+                                                                <div class="slds-col">
+                                                                    <div class="slds-text-body_small slds-text-color_default">{service.Name}</div>
+                                                                    <div class="slds-text-body_x-small slds-text-color_weak">{service.cleanDescription}</div>
+                                                                </div>
+                                                                <div class="slds-col slds-no-flex">
+                                                                    <span class="slds-badge slds-badge_brand price-badge">{service.priceFormatted}</span>
+                                                                </div>
+                                                            </div>
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </template>
+                                        </template>
+                                        <template if:false={category.isPaymentTerms}>
+                                            <template for:each={category.items} for:item="service">
+                                                <div key={service.Id} class="slds-box slds-box_x-small slds-m-bottom_x-small service-option">
+                                                    <label class="slds-checkbox">
+                    						<input type="checkbox" value={service.Id} checked={service.isSelected} onchange={handleOtherServiceCheckboxChange} onclick={stopEventPropagation} />
+                                                        <span class="slds-checkbox_faux"></span>
+                                                        <span class="slds-form-element__label">
+                                                            <div class="slds-grid slds-grid_align-spread">
+                                                                <div class="slds-col">
+                                                                    <div class="slds-text-body_small slds-text-color_default">{service.Name}</div>
+                                                                    <div class="slds-text-body_x-small slds-text-color_weak">{service.cleanDescription}</div>
+                                                                </div>
+                                                                <div class="slds-col slds-no-flex slds-text-align_right">
+                                                                    <span class="service-price">{service.priceFormatted}</span>
+                                                                </div>
+                                                            </div>
+                                                        </span>
+                                                    </label>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                    
+                    <template if:true={validationErrors.services}>
+                        <div class="slds-form-element__help slds-text-color_error slds-text-align_center slds-m-top_medium">{validationErrors.services}</div>
+                    </template>
+                    
+                    <div class="slds-m-top_large services-footer">
+                        <div class="slds-text-align_right">
+                            <template if:true={hasSelectedServices}>
+                                <div class="services-total-box">
+                                    <div class="services-total-label">{label.TOTAL_SELECTED_PER_HOUR}</div>
+                                    <div class="services-total-amount">{selectedServicesTotalFormatted}</div>
+                                </div>
+                            </template>
+                            <div class="slds-m-top_small">
+                                <lightning-button 
+                                    label={label.BACK} 
+                                    onclick={handleBack}
+                                    disabled={isUiBusy}
+                                    class="slds-m-right_small">
+                                </lightning-button>
+                                <lightning-button 
+                                    variant="brand" 
+                                    label={label.NEXT} 
+                                    onclick={handleNextFromServices}
+                                    disabled={isUiBusy}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showPlacements}>
+                <div class="step-container step-container--active">
+                    <h2 class="slds-text-heading_large slds-text-align_center slds-m-bottom_large">Select Placements & Review</h2>
+                    
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <!-- 1/3 - Placement Selection -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+                            <div class="slds-card slds-card_boundary step-card step-card--placements">
+                                <div class="slds-card__header slds-grid">
+                                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon icon-name="standard:assignment" size="small" variant="brand"></lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h2 class="slds-card__header-title slds-text-heading_small">Select Placements</h2>
+                                        </div>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">
+                                    <template for:each={placementCards} for:item="placement">
+                                        <div key={placement.Id} 
+                                             class="slds-box slds-box_x-small slds-m-bottom_small placement-card"
+                                             data-placement-id={placement.Id} 
+                                             onclick={handlePlacementCardClick}
+                                             role="button" 
+                                             tabindex="0">
+                                            
+                                            <div class="slds-grid slds-grid_align-spread">
+                                                <div class="slds-col">
+                                                    <h4 class="slds-text-body_regular slds-m-bottom_x-small">{placement.Display_name__c}</h4>
+                                                    <p class="slds-text-body_small slds-text-color_weak">{placement.Professional_name__c}</p>
+                                                </div>
+                                                <div class="slds-col slds-no-flex">
+                                                    <template if:true={placement.isSelected}>
+                                                        <lightning-icon icon-name="utility:check" size="small" variant="success"></lightning-icon>
+                                                    </template>
+                                                    <template if:false={placement.isSelected}>
+                                                        <div class="selection-indicator"></div>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    
+                                    <template if:false={placementCards.length}>
+                                        <div class="slds-text-align_center slds-p-around_medium">
+                                            <p class="slds-text-body_regular slds-text-color_weak">No placements available</p>
+                                        </div>
+                                    </template>
+                                    
+                                    <template if:true={validationErrors.placement}>
+                                        <div class="slds-form-element__help slds-text-color_error slds-m-top_small">{validationErrors.placement}</div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2/3 - Summary & Live Pricing -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                            <div class="slds-card slds-card_boundary step-card step-card--summary">
+                                <div class="slds-card__header slds-grid">
+                                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon icon-name="utility:preview" size="small" variant="success"></lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h2 class="slds-card__header-title slds-text-heading_small">Package Summary & Pricing</h2>
+                                        </div>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">
+                                    <!-- Selected Bundle Info -->
+                                    <template if:true={selectedBundle}>
+                                        <div class="slds-m-bottom_medium">
+                                            <h3 class="slds-text-heading_x-small slds-m-bottom_small">Selected Package</h3>
+                                            <div class="slds-media">
+                                                <div class="slds-media__figure">
+                                                    <lightning-icon icon-name="utility:check" size="small" variant="success"></lightning-icon>
+                                                </div>
+                                                <div class="slds-media__body">
+                                                    <h4 class="slds-text-body_regular">{selectedBundle.cleanDescription}</h4>
+                                                    <template if:true={selectedBundle.Discount__c}>
+                                                        <p class="slds-text-body_small slds-text-color_success slds-m-top_x-small">
+                                                            <lightning-icon icon-name="utility:discount" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                                            Bundle discount: {selectedBundle.priceFormatted}
+                                                        </p>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                    
+                                    <!-- Live Pricing -->
+                                    <template if:true={livePricing.hasSelections}>
+                                        <div class="slds-m-bottom_medium">
+                                            <h3 class="slds-text-heading_x-small slds-m-bottom_small">Price Breakdown</h3>
+                                            <div class="pricing-breakdown">
+                                                <template for:each={livePricing.breakdown} for:item="item">
+                                                    <div key={item.name} class="slds-grid slds-grid_align-spread slds-p-vertical_x-small">
+                                                        <div class="slds-col">
+                                                            <span class="slds-text-body_small">{item.name}</span>
+                                                        </div>
+                                                        <div class="slds-col slds-no-flex">
+                                                            <span class="slds-text-body_small">{item.priceFormatted}</span>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                                <div class="slds-border_top slds-p-top_small slds-m-top_small">
+                                                    <div class="slds-grid slds-grid_align-spread">
+                                                        <div class="slds-col">
+                                                            <span class="slds-text-heading_small">Total per hour</span>
+                                                        </div>
+                                                        <div class="slds-col slds-no-flex">
+                                                            <span class="slds-text-heading_small price-highlight">{livePricing.totalFormatted}</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-text-body_x-small slds-text-color_weak slds-m-top_x-small">
+                                                        Applied to {livePricing.selectedPlacements} selected placement(s)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <div class="slds-m-top_large slds-grid slds-grid_align-spread">
+                        <div class="slds-col">
+                            <lightning-button 
+                                label="Back" 
+                                onclick={handleBack}
+                                class="slds-button_stretch-sm">
+                            </lightning-button>
+                        </div>
+                        <div class="slds-col slds-no-flex slds-grid slds-gutters">
+                            <div class="slds-col">
+                                <lightning-button 
+                                    variant="destructive-text" 
+                                    label="Not Interested" 
+                                    onclick={handleNotInterestedFromPlacements}
+                                    class="slds-button_stretch-sm">
+                                </lightning-button>
+                            </div>
+                            <div class="slds-col">
+                                <lightning-button 
+                                    variant="brand" 
+                                    label="Continue" 
+                                    onclick={handleNextFromPlacements}
+                                    class="slds-button_stretch-sm">
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Step 2 removed - services now integrated into selection step -->
+
+            <template if:true={showReceipt}>
+                <div class="step-container step-container--active">
+                    <h2 class="slds-text-heading_large slds-text-align_center slds-m-bottom_large">Order Summary</h2>
+                    
+                    <div class="slds-grid slds-wrap slds-gutters">
+                        <!-- Selected Bundle Info -->
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-card slds-card_boundary step-card receipt-card">
+                                <div class="slds-card__header slds-grid">
+                                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon icon-name="standard:product" size="small" variant="brand"></lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h3 class="slds-card__header-title slds-text-heading_small">Selected Package</h3>
+                                        </div>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">
+                                    <template if:true={selectedBundle}>
+                                        <div class="slds-media">
+                                            <div class="slds-media__figure">
+                                                <lightning-icon icon-name="utility:check" size="small" variant="success"></lightning-icon>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <h4 class="slds-text-heading_small">{selectedBundle.cleanDescription}</h4>
+                                                <template if:true={selectedBundle.Discount__c}>
+                                                    <p class="slds-text-body_small slds-text-color_success slds-m-top_x-small">
+                                                        <lightning-icon icon-name="utility:discount" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                                        Bundle discount: {selectedBundle.priceFormatted}
+                                                    </p>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Services & Pricing -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+                            <div class="slds-card slds-card_boundary step-card receipt-card">
+                                <div class="slds-card__header slds-grid">
+                                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon icon-name="utility:apps" size="small" variant="info"></lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h3 class="slds-card__header-title slds-text-heading_small">Premium Services</h3>
+                                        </div>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">
+                                    
+                                    <!-- Total Cost Summary -->
+                                    <div class="slds-box slds-theme_success slds-m-top_medium total-summary">
+                                        <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                            <div class="slds-col">
+                                                <h4 class="slds-text-heading_medium">Total Cost per Hour</h4>
+                                                <p class="slds-text-body_small">Applied to selected placements</p>
+                                            </div>
+                                            <div class="slds-col slds-no-flex">
+                                                <div class="slds-text-heading_large price-highlight">{computedTotalFormatted}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selected Placements -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+                            <div class="slds-card slds-card_boundary step-card receipt-card">
+                                <div class="slds-card__header slds-grid">
+                                    <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                                        <div class="slds-media__figure">
+                                            <lightning-icon icon-name="standard:assignment" size="small" variant="brand"></lightning-icon>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <h3 class="slds-card__header-title slds-text-heading_small">Applied to Placements</h3>
+                                        </div>
+                                    </header>
+                                </div>
+                                <div class="slds-card__body slds-card__body_inner">
+                                    <template for:each={placementCards} for:item="placement">
+                                        <template if:true={placement.isSelected}>
+                                            <div key={placement.Id} class="slds-media slds-p-bottom_small">
+                                                <div class="slds-media__figure">
+                                                    <lightning-icon icon-name="utility:check" size="small" variant="success"></lightning-icon>
+                                                </div>
+                                                <div class="slds-media__body">
+                                                    <h4 class="slds-text-body_regular">{placement.Display_name__c}</h4>
+                                                    <p class="slds-text-body_small slds-text-color_weak">{placement.Professional_name__c}</p>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    
+                                    <div class="slds-box slds-theme_shade slds-m-top_medium">
+                                        <div class="slds-text-align_center">
+                                            <p class="slds-text-body_small"><strong>{selectedPlacementIds.length}</strong> placement(s) selected</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="slds-m-top_x-large">
+                        <div class="slds-grid slds-grid_align-spread slds-gutters">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-button 
+                                    label={label.BACK_TO_SELECTION} 
+                                    onclick={handleBack}
+                                    disabled={isUiBusy}
+                                    class="slds-button_stretch">
+                                </lightning-button>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                <lightning-button 
+                                    variant="brand" 
+                                    label={label.CONFIRM_PLACE_ORDER} 
+                                    onclick={handleSave} 
+                                    disabled={isUiBusy}
+                                    class="slds-button_stretch">
+                                    <template if:true={saving}>
+                                        <lightning-spinner size="small" class="slds-m-right_x-small"></lightning-spinner>
+                                    </template>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showDone}>
+                <div class="step-container step-container--complete">
+                    <div class="slds-align_absolute-center slds-p-around_xx-large">
+                        <div class="slds-text-align_center">
+                            <div class="slds-m-bottom_large">
+                                <lightning-icon icon-name="utility:success" size="large" variant="success" class="success-icon"></lightning-icon>
+                            </div>
+                            <h2 class="slds-text-heading_medium slds-m-bottom_medium">Thank You!</h2>
+                            <p class="slds-text-body_regular">We have successfully registered your premium service selection.</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Toast Notifications -->
+            <template if:true={showToast}>
+                <div class="slds-notify_container slds-is-relative">
+                    <div class={toast.className} role="status">
+                        <span class="slds-assistive-text">{toast.variant}</span>
+                        <div class="slds-notify__content">
+                            <h2 class="slds-text-heading_small">{toast.message}</h2>
+                        </div>
+                        <div class="slds-notify__close">
+                            <lightning-button-icon icon-name="utility:close" onclick={handleToastClose} variant="bare-inverse" size="large"></lightning-button-icon>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            </div>
+            <template if:true={transitioning}>
+                <div class="transition-overlay"></div>
+            </template>
+        </template>
+
+        
+    </template>
+</template>

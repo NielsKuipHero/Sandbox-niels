@@ -1,0 +1,19 @@
+/* Hacks */
+
+.phase-bar .tooltip,
+.phase-bar .tooltip .slds-form-element__icon,
+.phase-bar .tooltip .slds-form-element__icon .slds-button {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.phase-bar .tooltip .slds-form-element__icon .slds-button:focus {
+	box-shadow: none;
+}
+
+.phase-bar .tooltip .slds-form-element__icon .slds-button svg {
+	display: none;
+}

@@ -1,0 +1,31 @@
+<template>
+	<template lwc:if={valid}>
+		<div class={variantClass}>
+			<div class={phaseBarClass}>
+				<template for:each={phases} for:item="p">
+					<div key={p.label} class="phase-part" style={p.width}>
+						<div class="phase-info">
+							<span class="phase-label slds-truncate">{p.label}</span>
+
+							<span class="phase-progression">
+								<template lwc:if={p.complete}>
+									<lightning-icon icon-name="utility:check" size="x-small" class="complete-icon"></lightning-icon>
+								</template>
+
+								<template lwc:else>
+									{p.current}/{p.total}
+								</template>
+							</span>
+						</div>
+
+						<div class="phase-percentage-bar">
+							<div class={p.classList} style={p.progression}></div>
+						</div>
+						
+						<!-- <lightning-helptext content={p.label} class="tooltip"></lightning-helptext> -->
+					</div>
+				</template>
+			</div>
+		</div>
+	</template>
+</template>

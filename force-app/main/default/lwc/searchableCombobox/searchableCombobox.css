@@ -1,0 +1,29 @@
+:host(.no-form-element-margin) .slds-form-element {
+	margin-bottom: 0;
+}
+
+:host { 
+	--slds-c-input-spacing-horizontal-start: 30px;
+}
+
+/* .slds-dropdown {
+	position: absolute;
+	z-index: 7000;
+	background-color: white;
+	border: 1px solid #dddbda;
+	border-radius: 0.25rem;
+	box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+	margin-top: 0.25rem;
+	max-height: 15rem;
+	overflow-y: auto;
+	width: 100%;
+}
+
+.slds-listbox__item {
+	cursor: pointer;
+	padding: 0.5rem;
+}
+
+.slds-listbox__item:hover {
+	background-color: #f3f2f2;
+} */

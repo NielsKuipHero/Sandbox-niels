@@ -1,0 +1,216 @@
+<template>
+    <lightning-card title={title}>
+        <div class="slds-p-left_small slds-p-bottom_small slds-p-right_small  ">
+            <template if:true={showDirectieAkkoordScherm}>
+                <lightning-radio-group class="validateDirectieAkkoord" value={directieAkkoord} label="Directie akkoord?" options={directieAkkoordOptions} onchange={handleDirectieAkkoordChange} required ="true"></lightning-radio-group>
+                <template if:true={directieAkkoordBool}>
+                    <div class="slds-col slds-p-top_small">
+                        <lightning-button variant="brand" label="Volgende" onclick={handleVolgendeDirectieAkkoord} class=""></lightning-button>
+                    </div>
+                </template>
+                <template if:false={directieAkkoordBool}>
+                    <br/>Voordat je verder kan gaan met deze aanvraag, is er een akkoord nodig vanuit de directie.
+                </template>
+            </template>
+            <template if:true={startScherm}>
+                <lightning-radio-group class="validateStartScherm" value={functieProfiel} label="Heb je het functieprofiel al scherp?" options={functieProfielOptions} onchange={handleFunctieProfielChange} required ="true"></lightning-radio-group>
+                <template if:true={functieProfielNietScherp}>
+                    <div class="slds-p-top_xx-small">
+                        Onze recruiters helpen je hier graag mee. Plan hier je belmoment in.
+                    </div> 
+                    <lightning-radio-group class="validateStartScherm" value={belMomentZSM} label="Wanneer wil je gebeld worden?" options={belMomentZSMOptions} onchange={handleBelMomentZSMChange} required ="true"></lightning-radio-group>
+                    <template if:false={belMomentIsZSM}>
+                        <lightning-input class="validateStartScherm" type="text" field-level-help="Bv. Aankomende vrijdag, morgenochtend of 01-01-2022 11:30" value={belMoment} onchange={handleBelMomentChange} label="Vul hier de datum en tijd in dat u terug gebeld wil worden" required="true"></lightning-input>
+                        <div class="slds-p-top_xx-small">
+                            Een belmoment inplannen kan op werkdagen tussen 08:30 en 17:00.
+                        </div> 
+                    </template>                       
+                    <div class="slds-p-top_xx-small">
+                        Door op volgende te drukken wordt een terugbelverzoek verzonden.
+                    </div>                    
+                </template>
+                <div class="slds-col slds-p-top_small">
+                    <lightning-button variant="brand" label="Volgende" onclick={handleVolgendeStartScherm} class=""></lightning-button>
+                </div>
+            </template>
+            <template if:true={voorkeurskandidaatScherm}>
+                <lightning-radio-group class="validateVoorkeurskandidaat" value={voorkeursKandidaatCheckbox} label="Is er een voorkeurskandidaat?" options={voorkeursKandidaatCheckboxOptions} onchange={handleVoorkeursKandidaatCheckboxChange} required ="true"></lightning-radio-group>
+                <template if:true={voorkeursKandidaatJa}>
+                    <lightning-input class="validateVoorkeurskandidaat" type="text" value={voorkeursKandidaatName} onchange={handlevoorkeursKandidaatNameChange} label="Naam voorkeurskandidaat" required="true"></lightning-input>
+                    <lightning-input class="validateVoorkeurskandidaat" type="email" value={voorkeursKandidaatEmail} onchange={handleEmailVoorkeursKandidaatChange} label="E-mailadres leverancier en/of voorkeurskandidaat" required="true"></lightning-input>
+                    <lightning-input class="validateVoorkeurskandidaat" type="tel" value={voorkeursKandidaatTel} onchange={handleVoorkeursKandidaatTelChange} label="Telefoonnummer leverancier en/of voorkeurskandidaat" required="true"></lightning-input>
+                    <lightning-input class="validateVoorkeurskandidaat" type="String" value={voorkeursKandidaatTarief} onchange={handlevoorkeursKandidaatUurTariefChange} label="Indicatie uurtarief (Let op: het definitieve tarief wordt onderhandeld door Hero!)" field-level-help="Bv. 60, 90-100, 140 tot 150." required="true"></lightning-input>
+                    <lightning-file-upload
+                        name="fileUploader"
+                        accept=".doc, .png, .jpg, .jpeg, .docx, .pdf, .mov, .ogg, .mpg, .mp4, .mp3, .wav"
+                        onuploadfinished={handleUploadAttachmentFinished}
+                        label="CV voorkeurskandidaat"
+                        multiple>
+                    </lightning-file-upload>
+                    <template for:each={documentsAttachment} for:item="doc" for:index="index">
+                        <div key={doc.documentId}>
+                            <lightning-icon id={doc.documentId} onclick={handleDeleteFileAttachment} icon-name="utility:clear" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>
+                            <lightning-icon icon-name="utility:attach" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>{doc.name}
+                        </div>
+                    </template>
+                </template>
+
+                <div class="slds-grid slds-grid_align-center">
+                    <div class="slds-col slds-p-right_small slds-p-top_small">
+                        <lightning-button variant="brand-outline" label="Terug" onclick={handleVorigeVoorkeurskandidaat} class=""></lightning-button>
+                    </div>
+                    <div class="slds-col slds-p-top_small">
+                        <lightning-button variant="brand" label="Volgende" onclick={handleVolgendeVoorkeurskandidaat} class=""></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <template if:true={vacatureScherm}>
+                <lightning-input class="validateVacature" type="text" value={functieTitel} max-length="80" onchange={handleFunctieTitelChange} label="Functietitel" required="true"></lightning-input>
+                <lightning-textarea class="validateVacature slds-p-top_xx-small" value={functieEisen} label="Functie-eisen" onchange={handleFunctieEisenChange} required="true"></lightning-textarea>
+                <template if:true={showKostenplaatsVelden}>
+                    <lightning-input class="validateVacature" type="text" value={kostenPlaats} onchange={handleKostenPlaatsChange} label="Kostenplaats"></lightning-input>
+                </template>
+                <lightning-textarea class="validateVacature slds-p-top_xx-small" value={werkzaamheden} label="Werkzaamheden" onchange={handleWerkzaamhedenChange} required="true"></lightning-textarea>
+                <lightning-input class="validateVacature slds-p-top_xx-small" value={standplaats} type="text" onchange={handleStandplaatsChange} label="Standplaats" required="true"></lightning-input>
+                <template if:false={voorkeursKandidaatCheckboxShow}>  
+                    <lightning-input class="validateVacature slds-p-top_xx-small" value={uurTarief} field-level-help="Bv. 40 tot 60, 60/100, 100 tot 150. Mag ook leeg blijven." type="String" onchange={handleUurTariefChange} label="Indicatie uurtarief (van - tot)"></lightning-input>
+                </template>
+                <lightning-combobox class="validateVacature slds-p-top_xx-small" value={aantalUren} label="Aantal uren per week" onchange={handleAantalUrenChange} options={aantalUrenOptions} required="true"> </lightning-combobox>
+                <lightning-input class="validateVacature slds-p-top_xx-small" value={startDatum} type="date" label="Startdatum" onchange={handleStartDatumChange} required="true"></lightning-input>
+                <lightning-input class="validateVacature" type="text" value={duurOpdracht} field-level-help="Bv. 1 week, 2 maanden, 3 jaar" onchange={handleDuurOpdrachtChange} label="Duur van de opdracht" required="true"></lightning-input>
+                <lightning-radio-group class="validateVacature slds-form-element__label" value={mogelijkheidVerlengen} label="Er is een mogelijkheid om de plaatsing te verlengen" options={mogelijkheidVerlengenOptions} onchange={handleMogelijkheidVerlengenChange} required ="true"></lightning-radio-group>
+                <template if:true={mogelijkheidVerlengenBoolean}>
+                    <lightning-input class="validateVacature" type="text" value={duurVerlenging} field-level-help="Bv. 1 week, 2 maanden, 3 jaar" onchange={handleDuurVerlengingChange} label="Duur verlenging" required="true"></lightning-input>
+                </template>
+                
+                <template if:true={showMogelijkheidOvernemen}>
+                    <lightning-radio-group class="validateVacature slds-form-element__label" value={mogelijkheidOvernemen} label="Er is een mogelijkheid tot overname door NWZ (termijn nader te bepalen)" options={mogelijkheidOvernemenOptions} onchange={handleMogelijkheidOvernemenChange} required ="true"></lightning-radio-group>
+                </template>
+
+                <template if:true={showDeadlineInleverenCVs}>
+                    <lightning-input class="validateVacature slds-p-top_xx-small" max={startDatum} value={deadlineCV} type="date" label="Deadline aanleveren CV's" onchange={handleDeadlineChange} required="true" ></lightning-input>
+                </template>
+                <lightning-textarea class="validateVacature slds-p-top_xx-small" value={aanvulling} label="Aanvullende informatie" onchange={handleAanvullingChange}></lightning-textarea>
+                <lightning-file-upload
+                    name="fileUploader"
+                    accept=".doc, .png, .jpg, .jpeg, .docx, .pdf, .mov, .ogg, .mpg, .mp4, .mp3, .wav"
+                    onuploadfinished={handleUploadAttachmentFinished}
+                    label="Aanvullende documenten"
+                    multiple>
+                </lightning-file-upload>
+                <template for:each={documentsAttachment} for:item="doc" for:index="index">
+                    <div key={doc.documentId}>
+                        <lightning-icon id={doc.documentId} onclick={handleDeleteFileAttachment} icon-name="utility:clear" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>
+                        <lightning-icon icon-name="utility:attach" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>{doc.name}
+                    </div>
+                </template>
+                <div class="slds-grid slds-grid_align-center">
+                    <div class="slds-col slds-p-right_small slds-p-top_small">
+                        <lightning-button variant="brand-outline" label="Terug" onclick={handleVorigeVacature} class=""></lightning-button>
+                    </div>
+                    <div class="slds-col slds-p-top_small">
+                        <lightning-button variant="brand" label="Volgende" onclick={handleVolgendeVacature} class=""></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <template if:true={opdrachtgeverScherm}>
+                <lightning-input class="validateOpdrachtgever" type="text" value={contactpersoon} onchange={handleContactpersoonChange} label="Contactpersoon" required="true"></lightning-input>
+                <lightning-input class="validateOpdrachtgever" type="email" value={emailContactPersoon} onchange={handleEmailContactPersoonChange} label="E-mailadres contactpersoon/inhurende manager" required="true"></lightning-input>
+                <lightning-input class="validateOpdrachtgever" type="tel" value={telContactPersoon} onchange={handleTelContactPersoonChange} label="Telefoonnummer contactpersoon/inhurende manager" required="true"></lightning-input>
+                <template if:true={showGoedkeurderVelden}>
+                    <lightning-combobox class="validateGoedkeurder slds-p-top_xx-small" value={goedkeurderNaam1} label="Naam urengoedkeurder 1" onchange={handleGoedkeurderNaam1Change} options={goedkeurders1} required="true"> </lightning-combobox>
+                    <lightning-input class="validateGoedkeurder slds-p-top_xx-small" type="email" value={goedkeurderEmail1} onchange={handleGoedkeurderEmail1Change} label="Email urengoedkeurder 1" read-only="true"></lightning-input>
+                    <lightning-combobox class="validateGoedkeurder slds-p-top_xx-small" value={goedkeurderNaam2} label="Naam urengoedkeurder 2" onchange={handleGoedkeurderNaam2Change} options={goedkeurders2} required="true"> </lightning-combobox>
+                    <lightning-input class="validateGoedkeurder slds-p-top_xx-small" type="email" value={goedkeurderEmail2} onchange={handleGoedkeurderEmail2Change} label="Email urengoedkeurder 2" read-only="true"></lightning-input>
+                    <lightning-combobox class="validateGoedkeurder slds-p-top_xx-small" value={tekeningsBevoegdeNaam} label="Naam tekeningsbevoegde" onchange={handleTekeningsBevoegdeNaamChange} options={goedkeurders3} required="true"> </lightning-combobox>
+                    <lightning-input class="validateOpdrachtgever slds-p-top_xx-small" type="email" value={tekeningsBevoegdeEmail} onchange={handleTekeningsBevoegdeEmailChange} label="Email tekeningsbevoegde" read-only="true"></lightning-input>
+                </template>
+                <div class="slds-grid slds-grid_align-center">
+                    <div class="slds-col slds-p-right_small slds-p-top_small">
+                        <lightning-button variant="brand-outline" label="Terug" onclick={handleVorigeOpdrachtgever} class=""></lightning-button>
+                    </div>
+                    <div class="slds-col slds-p-top_small">
+                        <lightning-button variant="brand" label="Volgende" onclick={handleVolgendeOpdrachtgever} class=""></lightning-button>
+                    </div>
+                </div>
+            </template>
+            <template if:true={validatieScherm}>
+                <div class="slds-p-top_xx-small slds-p-left_xx-small">
+                    Onderstaande gegevens worden naar Hero verzonden als u op 'Volgende' klikt.
+                </div> 
+                <div class="slds-p-around_small slds-grid slds-grid_vertical">
+                    <template if:true={voorkeursKandidaatJa}>
+                        <div class="slds-col slds-text-heading_small">Voorkeurskandidaat</div>
+                        <div class="slds-col slds-grid slds-p-top_x-small"><div class="slds-size_4-of-12"> Naam:&nbsp;</div><div class="slds-col slds-size_9-of-12">{voorkeursKandidaatName}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Email leverancier en/of voorkeurskandidaat: &nbsp;</div><div class="slds-col slds-size_8-of-12">{voorkeursKandidaatEmail}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Telefoonnummer leverancier en/of voorkeurskandidaat:: &nbsp;</div><div class="slds-col slds-size_8-of-12">{voorkeursKandidaatTel}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Tariefindicatie: &nbsp;</div><div class="slds-col slds-size_8-of-12">&#8364;{voorkeursKandidaatTarief}</div></div><br>
+                    </template>
+                    <div class="slds-col slds-text-heading_small">Aanvraaggegevens</div>
+                    <div class="slds-col slds-grid slds-p-top_x-small"><div class="slds-size_4-of-12"> Functie:&nbsp;</div><div class="slds-col slds-size_9-of-12">{functieTitel}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Functie-eisen: &nbsp;</div><div class="slds-col slds-size_8-of-12">{functieEisen}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Kostenplaats: &nbsp;</div><div class="slds-col slds-size_8-of-12">{kostenPlaats}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Werkzaamheden: &nbsp;</div><div class="slds-col slds-size_8-of-12">{werkzaamheden}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Standplaats: &nbsp;</div><div class="slds-col slds-size_8-of-12">{standplaats}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Uurtarief: &nbsp;</div><div class="slds-col slds-size_8-of-12">&#8364;{uurTarief}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Uren per week: &nbsp;</div><div class="slds-col slds-size_8-of-12">{aantalUren}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Startdatum: &nbsp;</div><div class="slds-col slds-size_8-of-12"><p><lightning-formatted-date-time value={startDatum} day="2-digit" month="2-digit" year="numeric"></lightning-formatted-date-time></p></div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Duur opdracht: &nbsp;</div><div class="slds-col slds-size_8-of-12">{duurOpdracht}</div></div>
+                    <template if:true={showMogelijkheidOvernemen}>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Mogelijkheid overnemen: &nbsp;</div><div class="slds-col slds-size_8-of-12">{mogelijkheidOvernemen}</div></div>
+                    </template>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Mogelijkheid verlengen: &nbsp;</div><div class="slds-col slds-size_8-of-12">{mogelijkheidVerlengen}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Duur verlenging evt.: &nbsp;</div><div class="slds-col slds-size_8-of-12">{duurVerlenging}</div></div>
+                    <template if:true={showDeadlineInleverenCVs}>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Deadline CV: &nbsp;</div><div class="slds-col slds-size_8-of-12"><p><lightning-formatted-date-time value={deadlineCV} day="2-digit" month="2-digit" year="numeric"></lightning-formatted-date-time></p></div></div>
+                    </template>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Aanvulling: &nbsp;</div><div class="slds-col slds-size_8-of-12">{aanvulling}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12"> Aanvullende documenten: &nbsp;</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_5-of-12"> 
+                        <template for:each={documentsAttachment} for:item="doc" for:index="index">
+                            <div key={doc.documentId}>
+                                <lightning-icon icon-name="utility:attach" alternative-text="User" size="xx-small" class="slds-p-top_xx-small slds-p-right_small"></lightning-icon>{doc.name}
+                            </div>
+                        </template> 
+                    </div></div>
+                    <div class="slds-col slds-text-heading_small slds-p-top_small">Contactpersoon opdrachtgever</div>
+                    <div class="slds-col slds-grid slds-p-top_x-small"><div class="slds-size_4-of-12"> Contactpersoon:</div><div class="slds-col slds-size_8-of-12">{contactpersoon}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12">E-mail contactpersoon: </div><div class="slds-col slds-size_9-of-12">{emailContactPersoon}</div></div>
+                    <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Tel. contactpersoon:</div><div class="slds-col slds-size_9-of-12">{telContactPersoon}</div></div>
+                    <template if:true={showGoedkeurderVelden}>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Naam goedkeurder 1:</div><div class="slds-col slds-size_9-of-12">{goedkeurderNaam1}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Email goedkeurder 1:</div><div class="slds-col slds-size_9-of-12">{goedkeurderEmail1}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Naam goedkeurder 2:</div><div class="slds-col slds-size_9-of-12">{goedkeurderNaam2}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Email goedkeurder 2:</div><div class="slds-col slds-size_9-of-12">{goedkeurderEmail2}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Naam tekeningsbevoegde:</div><div class="slds-col slds-size_9-of-12">{tekeningsBevoegdeNaam}</div></div>
+                        <div class="slds-col slds-grid"><div class="slds-size_4-of-12">Email tekeningsbevoegde:</div><div class="slds-col slds-size_9-of-12">{tekeningsBevoegdeEmail}</div></div>
+                    </template>
+                    <div class="slds-grid slds-grid_align-center">
+                        <div class="slds-col slds-p-right_small slds-p-top_small">
+                            <lightning-button variant="brand-outline" label="Terug" onclick={handleVorigeValidatie} class=""></lightning-button>
+                        </div>
+                        <div class="slds-p-top_small">
+                            <lightning-button variant="brand" label="Akkoord" onclick={handleVolgendeValidatie} class=""></lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template if:true={thankYouPage}>
+                <div class="slds-p-top_xx-small slds-p-left_xx-small">
+                    Bedankt voor het indienen van de aanvraag! We gaan er zo snel mogelijk mee aan de slag.
+                    <div class="slds-grid slds-grid_align-center">
+                        <div class="slds-col slds-p-right_small slds-p-top_small">
+                            <lightning-button variant="brand-outline" label="Terug naar Home" onclick={handleBackToHome} class=""></lightning-button>
+                        </div>
+                        <div class="slds-p-top_small">
+                            <lightning-button variant="brand" label="Nog een aanvraag" onclick={handleBackToAanvraag} class=""></lightning-button>
+                        </div>
+                    </div>
+                </div> 
+            </template>
+            <template if:true={loading}>
+                <lightning-spinner variant="brand" size="large"> </lightning-spinner>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,292 @@
+<template>
+    <!-- Tabs -->
+    <template lwc:if={asTabs}>
+        <lightning-tabset lwc:if={asTabs}>
+            <c-error-panel error={error}>
+            </c-error-panel>
+            <template for:each={visibleSections} for:item="section">
+                <lightning-tab key={section.id} label={section.label} class={section.class}>
+                    <template lwc:if={section}>
+                        <lightning-record-view-form record-id={recordId} object-api-name={objectName}>
+                            <div class="slds-grid slds-gutters">
+                                <template for:each={section.columns} for:item="column">
+                                    <div class={column.class} key={column.columnId}>
+                                        <template for:each={column.fields} for:item="field">
+                                            <template lwc:if={field.isAddress}>
+                                                <label key={field.fieldId}
+                                                    class="slds-form-element__label slds-size_12-of-12"
+                                                    for={field.fieldId}>{field.addressLabel}</label>
+                                                <div key={field.fieldId} class="slds-grid slds-wrap slds-gutters">
+
+                                                    <!-- Current address value -->
+                                                    <div class={field.cssClass}>
+                                                        <template lwc:if={field.usePicklistValues}>
+                                                            <lightning-formatted-address street={field.value.street}
+                                                                city={field.value.city}
+                                                                country={field.value.countryCode}
+                                                                province={field.value.provinceCode}
+                                                                postal-code={field.value.postalCode} read-only>
+                                                            </lightning-formatted-address>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <lightning-formatted-address street={field.value.street}
+                                                                city={field.value.city} country={field.value.country}
+                                                                province={field.value.province}
+                                                                postal-code={field.value.postalCode} read-only>
+                                                            </lightning-formatted-address>
+                                                        </template>
+                                                    </div>
+
+                                                    <!-- Old value section -->
+                                                    <div class={field.oldCssClass}>
+                                                        <template lwc:if={field.usePicklistValues}>
+                                                            <lightning-formatted-address street={field.oldValue.street}
+                                                                city={field.oldValue.city}
+                                                                country={field.oldValue.countryCode}
+                                                                province={field.oldValue.provinceCode}
+                                                                postal-code={field.oldValue.postalCode} read-only>
+                                                            </lightning-formatted-address>
+                                                        </template>
+                                                        <template lwc:else>
+                                                            <lightning-formatted-address street={field.oldValue.street}
+                                                                city={field.oldValue.city}
+                                                                country={field.oldValue.country}
+                                                                province={field.oldValue.province}
+                                                                postal-code={field.oldValue.postalCode} read-only>
+                                                            </lightning-formatted-address>
+                                                        </template>
+                                                    </div>
+
+                                                </div>
+                                            </template>
+                                            <template lwc:else>
+                                                <label key={field.fieldId}
+                                                    class="slds-form-element__label slds-size_12-of-12"
+                                                    for={field.fieldId}>{field.label}</label>
+                                                <div key={field.fieldId}
+                                                    class="slds-grid slds-wrap slds-gutters slds-gutters_medium">
+                                                    <!-- Current field value -->
+                                                    <div class={field.cssClass}>
+                                                        <div class="slds-form-element__static">{field.value}
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Old value section -->
+                                                    <div class={field.oldCssClass}>
+                                                        <div class="slds-form-element__static">{field.oldValue}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-record-view-form>
+                    </template>
+                </lightning-tab>
+            </template>
+        </lightning-tabset>
+    </template>
+
+    <!-- Sections -->
+    <template lwc:if={asSections}>
+        <c-error-panel error={error}>
+        </c-error-panel>
+        <template for:each={visibleSections} for:item="section">
+            <template lwc:if={asSections}>
+                <section key={section.id} class={section.class}>
+                    <div class="slds-section__title">
+                        <button aria-expanded={section.isOpen} class="slds-button slds-section__title-action"
+                            data-id={section.id} onclick={toggleSection}>
+                            <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left"
+                                aria-hidden="true">
+                                <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#switch">
+                                </use>
+                            </svg>
+                            <span class="slds-truncate" title={section.label}>
+                                {section.label}
+                            </span>
+                        </button>
+                    </div>
+                    <div class="slds-section__content slds-m-left_small slds-m-right_small">
+
+                        <template lwc:if={section}>
+                            <lightning-record-view-form record-id={recordId} object-api-name={objectName}>
+                                <div class="slds-grid">
+                                    <template for:each={section.columns} for:item="column">
+                                        <div class={column.class} key={column.columnId}>
+                                            <template for:each={column.fields} for:item="field">
+                                                <div key={field.fieldId}>
+                                                    <template lwc:if={field.isAddress}>
+                                                        <label class="slds-form-element__label slds-size_12-of-12"
+                                                            for={field.fieldId}>{field.addressLabel}</label>
+                                                        <div class="slds-grid slds-wrap slds-gutters">
+
+                                                            <!-- Current address value -->
+                                                            <div class={field.cssClass}>
+                                                                <template lwc:if={field.usePicklistValues}>
+                                                                    <lightning-formatted-address
+                                                                        street={field.value.street}
+                                                                        city={field.value.city}
+                                                                        country={field.value.countryCode}
+                                                                        province={field.value.provinceCode}
+                                                                        postal-code={field.value.postalCode} read-only>
+                                                                    </lightning-formatted-address>
+                                                                </template>
+                                                                <template lwc:else>
+                                                                    <lightning-formatted-address
+                                                                        street={field.value.street}
+                                                                        city={field.value.city}
+                                                                        country={field.value.country}
+                                                                        province={field.value.province}
+                                                                        postal-code={field.value.postalCode} read-only>
+                                                                    </lightning-formatted-address>
+                                                                </template>
+                                                            </div>
+
+                                                            <!-- Old value section -->
+                                                            <div class={field.oldCssClass}>
+                                                                <template lwc:if={field.usePicklistValues}>
+                                                                    <lightning-formatted-address
+                                                                        street={field.oldValue.street}
+                                                                        city={field.oldValue.city}
+                                                                        country={field.oldValue.countryCode}
+                                                                        province={field.oldValue.provinceCode}
+                                                                        postal-code={field.oldValue.postalCode}
+                                                                        read-only>
+                                                                    </lightning-formatted-address>
+                                                                </template>
+                                                                <template lwc:else>
+                                                                    <lightning-formatted-address
+                                                                        street={field.oldValue.street}
+                                                                        city={field.oldValue.city}
+                                                                        country={field.oldValue.country}
+                                                                        province={field.oldValue.province}
+                                                                        postal-code={field.oldValue.postalCode}
+                                                                        read-only>
+                                                                    </lightning-formatted-address>
+                                                                </template>
+                                                            </div>
+
+                                                        </div>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <label class="slds-form-element__label slds-size_12-of-12"
+                                                            for={field.fieldId}>{field.label}</label>
+                                                        <div
+                                                            class="slds-grid slds-wrap slds-gutters slds-gutters_medium">
+                                                            <!-- Current field value -->
+                                                            <div class={field.cssClass}>
+                                                                <div class="slds-form-element__static">{field.value}
+                                                                </div>
+                                                            </div>
+
+                                                            <!-- Old value section -->
+                                                            <div class={field.oldCssClass}>
+                                                                <div class="slds-form-element__static">{field.oldValue}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-record-view-form>
+                        </template>
+                    </div>
+                </section>
+            </template>
+        </template>
+    </template>
+
+
+    <!-- Fields -->
+    <template lwc:if={asFields}>
+        <c-error-panel error={error}>
+        </c-error-panel>
+        <template for:each={visibleSections} for:item="section">
+            <div key={section.id}>
+
+                <template lwc:if={section}>
+                    <lightning-record-view-form record-id={recordId} object-api-name={objectName}>
+                        <div class="slds-grid slds-gutters">
+                            <template for:each={section.columns} for:item="column">
+                                <div class={column.class} key={column.columnId}>
+                                    <template for:each={column.fields} for:item="field">
+                                        <template lwc:if={field.isAddress}>
+                                            <label key={field.fieldId}
+                                                class="slds-form-element__label slds-size_12-of-12"
+                                                for={field.fieldId}>{field.addressLabel}</label>
+                                            <div key={field.fieldId} class="slds-grid slds-wrap slds-gutters">
+
+                                                <!-- Current address value -->
+                                                <div class={field.cssClass}>
+                                                    <template lwc:if={field.usePicklistValues}>
+                                                        <lightning-formatted-address street={field.value.street}
+                                                            city={field.value.city} country={field.value.countryCode}
+                                                            province={field.value.provinceCode}
+                                                            postal-code={field.value.postalCode} read-only>
+                                                        </lightning-formatted-address>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <lightning-formatted-address street={field.value.street}
+                                                            city={field.value.city} country={field.value.country}
+                                                            province={field.value.province}
+                                                            postal-code={field.value.postalCode} read-only>
+                                                        </lightning-formatted-address>
+                                                    </template>
+                                                </div>
+
+                                                <!-- Old value section -->
+                                                <div class={field.oldCssClass}>
+                                                    <template lwc:if={field.usePicklistValues}>
+                                                        <lightning-formatted-address street={field.oldValue.street}
+                                                            city={field.oldValue.city}
+                                                            country={field.oldValue.countryCode}
+                                                            province={field.oldValue.provinceCode}
+                                                            postal-code={field.oldValue.postalCode} read-only>
+                                                        </lightning-formatted-address>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <lightning-formatted-address street={field.oldValue.street}
+                                                            city={field.oldValue.city} country={field.oldValue.country}
+                                                            province={field.oldValue.province}
+                                                            postal-code={field.oldValue.postalCode} read-only>
+                                                        </lightning-formatted-address>
+                                                    </template>
+                                                </div>
+
+                                            </div>
+                                        </template>
+                                        <template lwc:else>
+                                            <label key={field.fieldId}
+                                                class="slds-form-element__label slds-size_12-of-12"
+                                                for={field.fieldId}>{field.label}</label>
+                                            <div key={field.fieldId}
+                                                class="slds-grid slds-wrap slds-gutters slds-gutters_medium">
+                                                <!-- Current field value -->
+                                                <div class={field.cssClass}>
+                                                    <div class="slds-form-element__static">{field.value}
+                                                    </div>
+                                                </div>
+
+                                                <!-- Old value section -->
+                                                <div class={field.oldCssClass}>
+                                                    <div class="slds-form-element__static">{field.oldValue}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-record-view-form>
+                </template>
+            </div>
+        </template>
+    </template>
+</template>

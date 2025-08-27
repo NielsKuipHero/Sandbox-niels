@@ -1,0 +1,88 @@
+:host(.portal-upload) .file-list > div {
+	margin-bottom: .5rem;
+}
+
+:host(.portal-upload) .file-info-container {
+	font-size: 1.1rem;
+	/* vertical-align: -5px; */
+}
+
+/* :host(.portal-upload) .upload-list .file-list .slds-col .slds-truncate.file-name {
+	vertical-align: -.6rem;
+} */
+
+.upload-list {
+	padding: .5rem 0;
+}
+
+.upload-list .file-list {
+	margin-top: .5rem;
+}
+
+.upload-list .file-list .slds-col {
+	position: relative;
+	/* white-space: normal; */
+}
+
+.upload-list .file-list .slds-col .slds-progress-bar__value {
+    transition: width .5s ease-in-out;
+}
+
+.upload-list .file-container {
+	display: flex;
+	gap: .5rem;
+	align-items: center;
+}
+
+.upload-list .file-container .file-info-container {
+	display: flex;
+	flex-direction: column;
+}
+
+.upload-list .file-container.uploading .file-info-container {
+	flex : 1;
+}
+
+.upload-list .file-container.uploaded .file-info-container {
+	min-width: 0;
+	flex: 0 1 auto;
+}
+
+.upload-list .file-container .action-buttons{
+	display: flex;
+	flex-direction: row;
+	gap: .25rem;
+	align-items: center;
+}
+
+.preview-button,
+.delete-button {
+	cursor: pointer;
+	padding: 1px 2px;
+}
+
+.preview-button:active,
+.delete-button:active {
+	box-shadow: inset 0 0 3px rgba(0, 0, 0, .1);
+    outline: 1px solid var(--slds-g-color-border-base-1, #c9c9c9);
+}
+
+.preview-button:hover {
+	--sds-c-icon-color-foreground-default: var(--color-brand);
+}
+
+.preview-button:focus,
+.preview-button:active {
+	--sds-c-icon-color-background: var(--color-brand);
+	--sds-c-icon-color-foreground-default: #fff;
+}
+
+.delete-button:hover {
+	--sds-c-icon-color-foreground-default: var(--color-error);
+}
+
+.delete-button:focus,
+.delete-button:active {
+	--sds-c-icon-color-background: var(--color-error);
+	--sds-c-icon-color-foreground-default: #fff;
+}

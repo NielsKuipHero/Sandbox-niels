@@ -1,0 +1,4 @@
+.complete-icon {
+	margin-left: .25rem;
+	--slds-c-icon-color-foreground-default: var(--slds-g-color-success-base-50);
+}

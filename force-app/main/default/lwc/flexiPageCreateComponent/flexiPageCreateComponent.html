@@ -1,0 +1,53 @@
+<template>
+
+    <template lwc:if={loaded}>
+        <!-- Tabs -->
+        <template lwc:if={asTabs}>
+            <lightning-tabset lwc:if={asTabs}>
+                <c-error-panel error={error}></c-error-panel>
+                <template for:each={visibleSections} for:item="section">
+                    <lightning-tab key={section.id} label={section.label} class={section.class}>
+                        <c-flexi-page-create-template object-name={objectName} onfieldchange={handleFieldChange}
+                            section={section}></c-flexi-page-create-template>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+
+        <!-- Sections -->
+        <template lwc:if={asSections}>
+            <c-error-panel error={error}></c-error-panel>
+            <template for:each={visibleSections} for:item="section">
+                <template lwc:if={asSections}>
+                    <section key={section.id} class={section.class}>
+                        <div class="slds-section__title">
+                            <button aria-expanded={section.isOpen} class="slds-button slds-section__title-action"
+                                data-id={section.id} onclick={toggleSection}>
+                                <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left"
+                                    aria-hidden="true">
+                                    <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                                </svg>
+                                <span class="slds-truncate" title={section.label}>{section.label}</span>
+                            </button>
+                        </div>
+                        <div class="slds-section__content slds-m-left_small slds-m-right_small">
+                            <c-flexi-page-create-template object-name={objectName} onfieldchange={handleFieldChange}
+                                section={section}></c-flexi-page-create-template>
+                        </div>
+                    </section>
+                </template>
+            </template>
+        </template>
+
+        <!-- Fields -->
+        <template lwc:if={asFields}>
+            <c-error-panel error={error}></c-error-panel>
+            <template for:each={visibleSections} for:item="section">
+                <div key={section.id}>
+                    <c-flexi-page-create-template object-name={objectName} onfieldchange={handleFieldChange}
+                        section={section}></c-flexi-page-create-template>
+                </div>
+            </template>
+        </template>
+    </template>
+</template>

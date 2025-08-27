@@ -1,0 +1,11 @@
+<template>
+    <lightning-card title="Upsert Flexipage">
+        <div class="slds-card__body_inner slds-var-p-left_medium slds-var-p-right_medium slds-var-p-bottom_medium">
+            <lightning-input label="Object name" value={objectName} onchange={handleObjectNameChange}></lightning-input>
+            <lightning-input label="Flexipage name" value={layoutName} onchange={handleLayoutNameChange}></lightning-input>
+        </div>
+        <div class="slds-card__footer">
+            <lightning-button label="Submit" onclick={handleSubmit}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

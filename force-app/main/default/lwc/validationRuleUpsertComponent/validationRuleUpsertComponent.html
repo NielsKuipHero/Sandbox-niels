@@ -1,0 +1,10 @@
+<template>
+    <lightning-card title="Upsert validation rules">
+        <div class="slds-card__body_inner slds-var-p-left_medium slds-var-p-right_medium slds-var-p-bottom_medium">
+            <lightning-input lwc:ref="objectNameInput" label="Object name" value={objectName} onchange={handleObjectNameChange}></lightning-input>
+        </div>
+        <div class="slds-card__footer">
+            <lightning-button label="Submit" onclick={handleSaveClick}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

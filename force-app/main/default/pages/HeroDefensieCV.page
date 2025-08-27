@@ -1,0 +1,962 @@
+<apex:page controller="CVController" sidebar="false" contentType="application/msword#Hero CV {! candidate.Fancy_Name__c }.doc" cache="true">
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns:v="urn:schemas-microsoft-com:vml" rel="nofollow">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<style>
+			p.MsoNoSpacing, li.MsoNoSpacing, div.MsoNoSpacing{
+				mso-style-priority:1;
+				mso-style-unhide:no;
+				mso-style-qformat:yes;
+				mso-style-parent:"";
+				margin:0cm;
+				mso-pagination:widow-orphan;
+				font-size:10.0pt;
+				font-family:"Aptos",sans-serif;
+				mso-ascii-font-family:Aptos;
+				mso-ascii-theme-font:minor-latin;
+				mso-fareast-font-family:Aptos;
+				mso-fareast-theme-font:minor-latin;
+				mso-hansi-font-family:Aptos;
+				mso-hansi-theme-font:minor-latin;
+				mso-bidi-font-family:"Arial",sans-serif;
+				mso-bidi-theme-font:minor-bidi;
+				mso-font-kerning:1.0pt;
+				mso-ligatures:standardcontextual;
+				mso-fareast-language:EN-US;
+			}
+
+			v\:* {behavior:url(#default#VML);}
+			o\:* {behavior:url(#default#VML);}
+			w\:* {behavior:url(#default#VML);}
+			.shape {behavior:url(#default#VML);}
+
+			@page SectionTitle{
+				margin: 0.75in 0.75in 0.50in 0.75in;
+				size: 595.45pt 841.7pt;
+				mso-page-orientation: Portrait;
+				mso-title-page: yes;
+				mso-header-margin: 0;
+				mso-first-header: h1;
+				mso-footer-margin: 0;
+				mso-first-footer: f1; 
+			}
+
+			@page Section{
+				margin: 0.75in 0.75in 0.50in 0.75in;
+				size: 595.45pt 841.7pt;
+				mso-page-orientation: Portrait;
+				mso-header-margin: 0;
+				mso-header: h2;
+				mso-footer-margin: 0;
+				mso-footer: f1;
+			}
+
+			div.sectionTitle{
+				page:SectionTitle;
+			}
+
+			div.section{
+				page:Section;
+			}
+
+			p.header{
+				margin: 0 -0.75in 0.75in;
+			}
+
+			p.footer{
+				margin: 0.50in 0 0;
+				text-align: right;
+			}
+
+			body{
+				font-family: "Arial",sans-serif;
+				font-size: 10pt;
+			}
+
+			h1{
+				color: #073889;
+				font-size: 16pt;
+			}
+
+			strong{
+				color: #073889;
+				font-size: 10pt;
+			}
+
+			p,
+			ul{
+				line-height: 125%;
+			}
+
+			table.table-striped,
+			table.table-striped td{
+				cell-spacing: 0;
+				border-spacing: 0;
+				border: none;
+				border-collapse: collapse;
+			}
+			
+			table.table-striped td{
+				mso-border-top-alt: solid #073889 .5pt;
+				mso-border-bottom-alt: solid #073889 .5pt;
+				mso-border-left-alt: solid #073889 .5pt;
+				mso-border-right-alt: solid #073889 .5pt;
+				mso-border-alt: solid #073889 .5pt;
+			}
+
+			.table-header-lg-separate{
+				color:white;
+				mso-ansi-font-weight: bold;
+				mso-bidi-font-weight: bold;
+			}
+
+			.table-header-lg-separate td{
+				background:#073889;
+				padding: 3pt 6pt;
+				font-size: 11pt;
+			}
+
+			table.table-striped .row-placeholder {
+				mso-border-top-alt: solid #ffffff .5pt;
+				mso-border-bottom-alt: solid #ffffff .5pt;
+				mso-border-left-alt: solid #ffffff .5pt;
+				mso-border-right-alt: solid #ffffff .5pt;
+				mso-border-alt: solid #ffffff .5pt;
+			}
+
+			table.table-striped .table-header-lg{
+				/* mso-tstyle-shading-themecolor: accent1;
+				mso-themecolor: background1; */
+				/* mso-yfti-irow:-1;
+				mso-yfti-firstrow:yes;
+				mso-yfti-lastfirstrow:yes; */
+				/* mso-style-unhide: no;
+				mso-tstyle-shading: #2f383c */
+
+				mso-table-condition: first-row;
+				mso-ansi-font-weight: bold;
+				mso-bidi-font-weight: bold;
+
+				color:white;
+			}
+
+			table.table-striped .table-header-lg td{
+				background:#073889;
+				padding: 3pt 6pt;
+				font-size: 11pt;
+			}
+
+			table.table-striped .table-header-sm{
+				/* mso-table-condition:first-row;
+				mso-tstyle-shading-themecolor:accent1;
+				mso-themecolor:background1; */
+				/* mso-style-unhide: no;
+				mso-tstyle-shading: #2f383c; */
+
+				mso-ansi-font-weight: bold;
+				mso-bidi-font-weight: bold;
+
+				color:black;
+			}
+
+			table.table-striped .table-header-sm td{
+				/* mso-border-themecolor: accent4;
+				mso-border-top-themecolor:accent4;
+				mso-border-left-themecolor: accent4;
+				mso-border-bottom-themecolor: accent4;
+				mso-background-themecolor: accent4; */
+
+				/* mso-border-top-alt: solid #9ecae2;
+				mso-border-left-alt: solid #9ecae2 .5pt;
+				mso-border-bottom-alt: solid #9ecae2 .5pt; */
+
+				/* border: solid #9ecae2 1.0pt; */
+				background:#9ecae2;
+				padding: 2pt 4pt;
+				font-size: 10pt;
+			}
+
+			table.table-striped .even-row{
+				/* mso-border-left-themecolor: accent4;
+				mso-border-bottom-themecolor: accent4;
+				mso-border-top-themecolor: accent4;
+				mso-border-top-themecolor: accent4;
+				mso-border-left-themecolor: accent4;
+				mso-border-bottom-themecolor: accent4; */
+
+                /* mso-style-unhide: no;
+            	mso-tstyle-border-top: .5pt solid #156082;
+                mso-tstyle-border-bottom: .5pt solid #156082;
+                mso-tstyle-border-insideh: cell-none; */
+
+				/* mso-border-top-alt: solid #e9f3f8 .5pt;
+				mso-border-top-alt: solid #e9f3f8 .5pt;
+				mso-border-left-alt: solid #e9f3f8 .5pt;
+				mso-border-bottom-alt: solid #e9f3f8 .5pt; */
+
+				padding: 2pt 4pt;
+				font-size: 10pt;
+			}
+
+			table.table-striped .odd-row{
+				/* mso-border-bottom-themecolor: accent4;
+				mso-border-right-themecolor: accent4;
+				mso-border-top-themecolor: accent4;
+				mso-border-top-themecolor: accent4;
+				mso-border-bottom-themecolor: accent4;
+				mso-border-right-themecolor: accent4;
+				mso-background-themecolor: accent4; */
+
+				mso-table-condition: odd-row;
+                /* mso-style-unhide: no;
+            	mso-tstyle-border-top: .5pt solid #156082;
+                mso-tstyle-border-bottom: .5pt solid #156082;
+                mso-tstyle-border-insideh: cell-none;
+
+				mso-border-top-alt: solid #e9f3f8 .5pt;
+				mso-border-top-alt: solid #e9f3f8 .5pt;
+				mso-border-bottom-alt: solid #e9f3f8 .5pt;
+				mso-border-right-alt: solid #e9f3f8 .5pt; */
+				
+				background: #e9f3f8;
+				padding: 2pt 4pt;
+				font-size: 10pt;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="sectionTitle">
+			<table style="margin-left:10in;">
+				<tr style="height:1pt; mso-height-rule:exactly">
+					<td>
+						<div style="mso-element:header;" id="h1">
+							<p class="header" style="margin-bottom: -1in;">
+								<apex:image id="HeaderLogoMain" width="150" height="150" url="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033XzE&operationContext=DELIVERY&contentId=05TAZ00000BFUlj&page=0&d=/a/AZ000000PNAi/nYgtvErftpDP3Qyhkj3zu9mcLwLajQfKpWHLN.Nvkeo&oid=00D0X000000skBf&dpt=null&viewId=" />
+							</p>
+						</div>
+
+						&nbsp;
+					</td>
+
+					<td>
+						<div style="mso-element:footer" id="f1">
+							<p class="footer">
+								<p class="MsoNormal" align="right" style="
+									margin-top: 0;
+									margin-bottom: 7.3pt;
+									margin-right: -1cm;
+									margin-left: 0cm;
+									text-align: right;
+								">
+									<!--[if gte vml 1]>
+										<v:shapetype id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+											<v:stroke joinstyle="miter"/>
+											<v:formulas>
+												<v:f eqn="if lineDrawn pixelLineWidth 0"/>
+												<v:f eqn="sum @0 1 0"/>
+												<v:f eqn="sum 0 0 @1"/>
+												<v:f eqn="prod @2 1 2"/>
+												<v:f eqn="prod @3 21600 pixelWidth"/>
+												<v:f eqn="prod @3 21600 pixelHeight"/>
+												<v:f eqn="sum @0 0 1"/>
+												<v:f eqn="prod @6 1 2"/>
+												<v:f eqn="prod @7 21600 pixelWidth"/>
+												<v:f eqn="sum @8 21600 0"/>
+												<v:f eqn="prod @7 21600 pixelHeight"/>
+												<v:f eqn="sum @10 21600 0"/>
+											</v:formulas>
+											<v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+											<o:lock v:ext="edit" aspectratio="t"/>
+										</v:shapetype>
+										<v:shape id="Afbeelding_x0020_1" o:spid="_x0000_s1026" type="#_x0000_t75"
+											style="
+												position: absolute;
+												right: 0;
+												text-align: left;
+												margin-right: 0;
+												margin-top: -0.21cm;
+												width: 19.1cm;
+												height: 1cm;
+												z-index: -251658240;
+												visibility: visible;
+												mso-wrap-style: square;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-wrap-distance-left: 9pt;
+												mso-wrap-distance-top: 0;
+												mso-wrap-distance-right: 9pt;
+												mso-wrap-distance-bottom: 0;
+												mso-position-horizontal: left;
+												mso-position-horizontal-relative: margin;
+												mso-position-vertical: absolute;
+												mso-position-vertical-relative: text;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-width-relative: page;
+												mso-height-relative: page;
+											">
+											<v:imagedata src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000036PcO&operationContext=DELIVERY&contentId=05TAZ00000BS2Bi&page=0&d=/a/AZ000000QB2c/.IaRV66aZuPEn5BqyqBs1m2_ZZ3F0ojdzAY.w_ckhuI&oid=00D0X000000skBf&dpt=null&viewId=" o:title=""/>
+											<w:wrap anchorx="margin"/>
+										</v:shape>
+									<![endif]-->
+									<span width="750" height="auto" style="
+										mso-ignore: vglayout;
+										position: absolute;
+										z-index: -1895825408;
+										right: 0px;
+										margin-left: -0px;
+										margin-top: 0;
+										width: 1587px;
+										height: 113px;
+									">
+										<img width="698" height="auto" v:shapes="Afbeelding_x0020_1" src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000036PcO&operationContext=DELIVERY&contentId=05TAZ00000BS2Bi&page=0&d=/a/AZ000000QB2c/.IaRV66aZuPEn5BqyqBs1m2_ZZ3F0ojdzAY.w_ckhuI&oid=00D0X000000skBf&dpt=null&viewId=" />
+									</span>
+								</p>
+							</p>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="section">
+			<!-- header/footer:
+			This element will appears in your main document (unless you save in a separate HTML),
+			therefore, we move it off the page (left 50 inches) and relegate its height
+			to 1pt by using a table with 1 exact-height row
+			-->
+			<table style="margin-left:10in;">
+				<tr style="height:1pt; mso-height-rule:exactly">
+					<td>
+						<div style="mso-element:header;" id="h2">
+							<p class="header" style="margin-bottom: 0.1in;">
+								<apex:image id="HeaderLogo" width="100" height="100" url="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000033XzE&operationContext=DELIVERY&contentId=05TAZ00000BFUlj&page=0&d=/a/AZ000000PNAi/nYgtvErftpDP3Qyhkj3zu9mcLwLajQfKpWHLN.Nvkeo&oid=00D0X000000skBf&dpt=null&viewId=" />
+							</p>
+						</div>
+
+						&nbsp;
+					</td>
+
+					<td>
+						<div style="mso-element:footer" id="f1">
+							<p class="footer">
+								<p class="MsoNormal" align="right" style="
+									margin-top: 0;
+									margin-bottom: 7.3pt;
+									margin-right: -1cm;
+									margin-left: 0cm;
+									text-align: right;
+								">
+									<!--[if gte vml 1]>
+										<v:shapetype id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+											<v:stroke joinstyle="miter"/>
+											<v:formulas>
+												<v:f eqn="if lineDrawn pixelLineWidth 0"/>
+												<v:f eqn="sum @0 1 0"/>
+												<v:f eqn="sum 0 0 @1"/>
+												<v:f eqn="prod @2 1 2"/>
+												<v:f eqn="prod @3 21600 pixelWidth"/>
+												<v:f eqn="prod @3 21600 pixelHeight"/>
+												<v:f eqn="sum @0 0 1"/>
+												<v:f eqn="prod @6 1 2"/>
+												<v:f eqn="prod @7 21600 pixelWidth"/>
+												<v:f eqn="sum @8 21600 0"/>
+												<v:f eqn="prod @7 21600 pixelHeight"/>
+												<v:f eqn="sum @10 21600 0"/>
+											</v:formulas>
+											<v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+											<o:lock v:ext="edit" aspectratio="t"/>
+										</v:shapetype>
+										<v:shape id="Afbeelding_x0020_1" o:spid="_x0000_s1026" type="#_x0000_t75"
+											style="
+												position: absolute;
+												right: 0;
+												text-align: left;
+												margin-right: 0;
+												margin-top: -0.21cm;
+												width: 19.1cm;
+												height: 1cm;
+												z-index: -251658240;
+												visibility: visible;
+												mso-wrap-style: square;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-wrap-distance-left: 9pt;
+												mso-wrap-distance-top: 0;
+												mso-wrap-distance-right: 9pt;
+												mso-wrap-distance-bottom: 0;
+												mso-position-horizontal: left;
+												mso-position-horizontal-relative: margin;
+												mso-position-vertical: absolute;
+												mso-position-vertical-relative: text;
+												mso-width-percent: 0;
+												mso-height-percent: 0;
+												mso-width-relative: page;
+												mso-height-relative: page;
+											">
+											<v:imagedata src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000036PcO&operationContext=DELIVERY&contentId=05TAZ00000BS2Bi&page=0&d=/a/AZ000000QB2c/.IaRV66aZuPEn5BqyqBs1m2_ZZ3F0ojdzAY.w_ckhuI&oid=00D0X000000skBf&dpt=null&viewId=" o:title=""/>
+											<w:wrap anchorx="margin"/>
+										</v:shape>
+									<![endif]-->
+									<span width="750" height="auto" style="
+										mso-ignore: vglayout;
+										position: absolute;
+										z-index: -1895825408;
+										right: 0px;
+										margin-left: -0px;
+										margin-top: 0;
+										width: 1587px;
+										height: 113px;
+									">
+										<img width="698" height="auto" v:shapes="Afbeelding_x0020_1" src="https://heroint.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068AZ0000036PcO&operationContext=DELIVERY&contentId=05TAZ00000BS2Bi&page=0&d=/a/AZ000000QB2c/.IaRV66aZuPEn5BqyqBs1m2_ZZ3F0ojdzAY.w_ckhuI&oid=00D0X000000skBf&dpt=null&viewId=" />
+									</span>
+								</p>
+							</p>
+						</div>
+					</td>
+				</tr>
+			</table>
+
+			<p class="MsoNoSpacing" style="font-size: 28pt; color: #073889; font-weight: bold; line-height: 100%; margin-left: 40pt;">{! candidate.Fancy_Name__c }</p>
+
+			<apex:outputpanel rendered="{!if(candidate.Textkernel1__CurrentJob__c!=null,true,false)}">
+				<p class="MsoNoSpacing" style="font-size: 20pt; color: #073889; line-height: 100%; margin-left: 40pt;">{! candidate.Textkernel1__CurrentJob__c }</p>
+			</apex:outputpanel>
+
+			<br/>
+
+			<table wborder="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-2" class="table-header-lg">
+					<td colspan="4">Toelichting eisen</td>
+				</tr>
+				
+				<tr style="mso-yfti-irow:-1" class="table-header-sm">
+					<td width="200">Eis</td>
+					<td width="20">J/N</td>
+					<td>Toelichting</td>
+					<td width="20">Pag.</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:0" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:1" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:2" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:3" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:4" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:5" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:6" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:7" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:8" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:9" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+			</table>
+
+			<br/><br/>
+
+			<table border="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-2" class="table-header-lg">
+					<td colspan="4">Toelichting wensen</td>
+				</tr>
+				
+				<tr style="mso-yfti-irow:-1" class="table-header-sm">
+					<td width="200">Wens</td>
+					<td width="20">J/N</td>
+					<td>Toelichting</td>
+					<td width="20">Pag.</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:0" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:1" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:2" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:3" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:4" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:5" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:6" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:7" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:8" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:9" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+			</table>
+
+			<apex:outputpanel rendered="{!if(candidate.Textkernel1__SummaryAmbitionSection__c!=null,true,false)}">
+				<br/><br/>
+
+				<table border="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+					<tr style="mso-yfti-irow:-1" class="table-header-lg">
+						<td>Profiel</td>
+					</tr>
+
+					<tr style="mso-yfti-irow:0" class="odd-row">
+						<td>{! candidate.Textkernel1__SummaryAmbitionSection__c }</td>
+					</tr>
+				</table>
+			</apex:outputpanel>
+
+			<br/><br/>
+
+			<p style="line-height: 100%;">&nbsp;</p>
+			<!-- <h1>Vaardigheden</h1> -->
+
+			<!-- <table wborder="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-2" class="table-header-lg">
+					<td colspan="3">Vaardigheden</td>
+				</tr>
+				
+				<tr style="mso-yfti-irow:-1" class="table-header-sm">
+					<td>IT</td>
+					<td>Professioneel</td>
+					<td>Persoonlijk</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+				
+				<apex:repeat value="{!groupedSkillLists}" var="value">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<td>{! value['IT'] }</td>
+						<td>{! value['Professional'] }</td>
+						<td>{! value['Soft'] }</td>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+			</table> -->
+
+
+
+			<table wborder="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-1" class="table-header-lg">
+					<td colspan="3">IT vaardigheden</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+				
+				<apex:repeat value="{!skillsITGrouped3PerRow}" var="list">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<apex:repeat value="{!list}" var="value">
+							<td>{! value }</td>
+						</apex:repeat>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+
+				<tr>
+					<td class="row-placeholder" colspan="3">{! blankCell }</td>
+				</tr>
+
+				<tr class="table-header-lg">
+					<td colspan="3">Professionele vaardigheden</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+
+				<apex:repeat value="{!skillsProfessionalGrouped3PerRow}" var="list">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<apex:repeat value="{!list}" var="value">
+							<td>{! value }</td>
+						</apex:repeat>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+
+				<tr>
+					<td class="row-placeholder" colspan="3">{! blankCell }</td>
+				</tr>
+
+				<tr class="table-header-lg">
+					<td colspan="3">Persoonlijke vaardigheden</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+
+				<apex:repeat value="{!skillsSoftGrouped3PerRow}" var="list">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<apex:repeat value="{!list}" var="value">
+							<td>{! value }</td>
+						</apex:repeat>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+
+				<tr>
+					<td class="row-placeholder" colspan="3">{! blankCell }</td>
+				</tr>
+
+				<tr class="table-header-lg">
+					<td colspan="3">Talen</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+
+				<apex:repeat value="{!skillsLanguageGrouped3PerRow}" var="list">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<apex:repeat value="{!list}" var="value">
+							<td>{! value }</td>
+						</apex:repeat>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+			</table>
+
+			
+			<!-- <table>
+				<tr>
+					<td><strong>IT vaardigheden</strong></td>
+				</tr>
+				<tr>
+					<td>
+						<ul>
+							<apex:repeat value="{!skillsIT}" var="value">
+								<li>
+									{! value }
+								</li>
+							</apex:repeat>
+						</ul>
+					</td>
+				</tr>
+			</table>
+			
+			<table>
+				<tr>
+					<td><strong>Professionele vaardigheden</strong></td>
+				</tr>
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skillsProfessional}" var="value">
+									<li>
+										{! value }
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+			</table>
+
+			<table>
+				<tr>
+					<td><strong>Persoonlijke vaardigheden</strong></td>
+				</tr>
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skillsSoft}" var="value">
+									<li>
+										{! value }
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+			</table> -->
+			
+			<!-- <table>
+				<tr>
+					<td><strong>Talen</strong></td>
+				</tr>
+					<tr>
+						<td>
+							<ul>
+								<apex:repeat value="{!skillsLanguage}" var="value">
+									<li>
+										{! value }
+									</li>
+								</apex:repeat>
+							</ul>
+						</td>
+					</tr>
+			</table> -->
+
+			<br/><br/>
+
+			<table border="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-2" class="table-header-lg">
+					<td colspan="3">Ervaring - beknopt</td>
+				</tr>
+				
+				<tr style="mso-yfti-irow:-1" class="table-header-sm">
+					<td>Periode</td>
+					<td>Organisatie</td>
+					<td>Functie</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+
+				<apex:repeat value="{!experience}" var="value">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<td>{! value.Text_to_place_in_CV__c }</td>
+						<td>{! value.Textkernel1__Organization__c }</td>
+						<td>{! value.Textkernel1__JobTitle__c }</td>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+			</table>
+
+			<br/><br/>
+
+			<table border="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-1" class="table-header-lg">
+					<td>Opleidingen</td>
+					<td>Instituut</td>
+					<td width="100">Jaar</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+
+				<apex:repeat value="{!education}" var="value">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<td>{! value.Textkernel1__DegreeName__c }</td>
+						<td>{! value.Textkernel1__Institute__c }</td>
+						<td>{! value.Text_to_place_in_CV__c }</td>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+			</table>
+
+			<br/><br/>
+
+			<table wborder="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-1" class="table-header-lg">
+					<td>Certificaten</td>
+					<td width="100">Jaar</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:0" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:1" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:2" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:3" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:4" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:5" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:6" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:7" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:8" class="odd-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+
+				<tr style="mso-yfti-irow:9" class="even-row">
+					<td>{! blankCell }</td>
+					<td>{! blankCell }</td>
+				</tr>
+			</table>
+
+			<br/><br/>
+			
+			<table border="0" cellspacing="0" cellpadding="0" width="100%">
+				<tr class="table-header-lg-separate">
+					<td colspan="2">Ervaring - uitgebreid</td>
+				</tr>
+				
+				<apex:repeat value="{!experience}" var="value">
+					<tr>
+						<td width="20"><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif; font-weight: bold; color: #073889;'>Opdrachtgever</span></p></td>
+						<td><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif;'>{! value.Textkernel1__Organization__c }</span></p></td>
+					</tr>
+
+					<tr>
+						<td width="20"><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif; font-weight: bold; color: #073889;'>Periode</span></p></td>
+						<td><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif;'>{! value.Text_to_place_in_CV__c }</span></p></td>
+					</tr>
+
+					<tr>
+						<td width="20"><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif; font-weight: bold; color: #073889;'>Functie</span></p></td>
+						<td><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif;'>{! value.Textkernel1__JobTitle__c }</span></p></td>
+					</tr>
+
+					<tr>
+						<td width="20"><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif; font-weight: bold; color: #073889;'>Tools/methodieken</span></p></td>
+						<td><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif;'></span></p></td>
+					</tr>
+
+					<tr>
+						<td colspan="2" width="100%"><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif; font-weight: bold; color: #073889;'>Werkzaamheden</span></p></td>
+					</tr>
+
+					<tr>
+						<td colspan="2" width="100%"><p style='line-height:normal'><span style='font-size: 10pt; font-family: "Arial",sans-serif;'>{! value.Textkernel1__Description__c }</span></p></td>
+					</tr>
+
+					<tr><td colspan="2">&nbsp;</td></tr>
+				</apex:repeat>
+			</table>
+
+			<!-- <table border="1" cellspacing="0" cellpadding="0" width="100%" class="table-striped">
+				<tr style="mso-yfti-irow:-2" class="table-header-lg">
+					<td colspan="3">Ervaring</td>
+				</tr>
+				
+				<tr style="mso-yfti-irow:-1" class="table-header-sm">
+					<td>Periode</td>
+					<td>Organisatie</td>
+					<td>Functie</td>
+				</tr>
+
+				<apex:variable var="rowNum" value="{!0}" />
+
+				<apex:repeat value="{!experience}" var="value">
+					<tr style="mso-yfti-irow:{!rowNum}" class="{!IF(MOD(rowNum, 2) == 0, 'odd-row', 'even-row')}">
+						<td>{! value.Text_to_place_in_CV__c }</td>
+						<td>{! value.Textkernel1__Organization__c }</td>
+						<td>{! value.Textkernel1__JobTitle__c }</td>
+					</tr>
+
+					<apex:variable var="rowNum" value="{!rowNum + 1}"/>
+				</apex:repeat>
+			</table> -->
+		</div>
+	</body>
+</html>
+</apex:page>

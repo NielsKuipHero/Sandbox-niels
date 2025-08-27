@@ -1,0 +1,11 @@
+<template>
+    <lightning-button label="Open Flow Modal test" onclick={openFlowModal}></lightning-button>
+
+    <!-- Conditionally render the flowModal component -->
+    <template if:true={isFlowModalOpen}>
+        <c-flow-modal 
+            flow-api-name="Approvals_Recall_Approvals_for_Record_s" 
+            flow-input-variables={flowInputVars}>
+        </c-flow-modal>
+    </template>
+</template>

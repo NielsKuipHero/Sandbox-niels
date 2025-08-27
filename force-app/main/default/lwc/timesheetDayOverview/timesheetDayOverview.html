@@ -1,0 +1,103 @@
+<template>
+	<!-- Modal version -->
+	<template lwc:if={isModal}>
+		<template lwc:if={isOpen}>
+			<section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_large">
+				<div class="slds-modal__container">
+					<button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" onclick={handleClose}>
+						<svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+							<use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+						</svg>
+						<span class="slds-assistive-text">Cancel and close</span>
+					</button>
+					<div class="slds-modal__header">
+						<h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">
+							Day Registration 
+							<template lwc:if={dayData}>
+								- {dayData.dayName} {dayData.dayNumber}
+							</template>
+						</h1>
+					</div>
+					<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+						<!-- List of registrations for this day -->
+						<div class="slds-p-around_medium">
+							<template lwc:if={registrations.length}>
+								<ul class="slds-has-dividers_bottom-space">
+									<template for:each={registrations} for:item="registration" for:index="index">
+										<li key={registration.id} class="slds-item registration-item" data-index={index} onclick={handleRegistrationClick}>
+											<div class="slds-grid slds-gutters">
+												<div class="slds-col slds-size_1-of-3">
+													<p>{registration.costCenter}</p>
+												</div>
+												<div class="slds-col slds-size_1-of-3">
+													<p>{registration.type}</p>
+												</div>
+												<div class="slds-col slds-size_1-of-3">
+													<p>{registration.hours} hours</p>
+												</div>
+											</div>
+										</li>
+									</template>
+								</ul>
+							</template>
+							
+							<template if:false={registrations.length}>
+								<div class="slds-text-align_center slds-p-around_medium">
+									<p>No registrations for this day yet.</p>
+								</div>
+							</template>
+							
+							<div class="slds-text-align_center slds-m-top_medium">
+								<lightning-button 
+									label="Add Registration" 
+									icon-name="utility:add" 
+									onclick={handleAddRegistration}>
+								</lightning-button>
+							</div>
+						</div>
+					</div>
+
+					<div class="slds-modal__footer">
+						<lightning-button 
+							label="Cancel" 
+							variant="neutral" 
+							onclick={handleClose} 
+							class="slds-m-right_x-small">
+						</lightning-button>
+						
+						<lightning-button 
+							label="Save" 
+							variant="brand" 
+							onclick={handleClose}>
+						</lightning-button>
+					</div>
+				</div>
+			</section>
+			<div class="slds-backdrop slds-backdrop_open" onclick={handleBackdropClick}></div>
+		</template>
+	</template>
+	
+	<!-- Regular component version -->
+	<template lwc:else>
+		<div class="day-container">
+			<div class="day-header">
+				<template lwc:if={dayData}>
+					<h3>{dayData.dayName} {dayData.dayNumber}</h3>
+				</template>
+				<template lwc:else>
+					<h3>Day Overview</h3>
+				</template>
+			</div>
+			<div class="day-content">
+				<!-- Summary of registrations for this day -->
+				<template lwc:if={registrations.length}>
+					<p>{registrations.length} registrations</p>
+					<p>Total: {totalHours} hours</p>
+				</template>
+				<template lwc:else>
+					<p>No registrations</p>
+				</template>
+			</div>
+		</div>
+	</template>
+</template>

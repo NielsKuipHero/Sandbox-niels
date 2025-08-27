@@ -1,0 +1,74 @@
+Beste {firstNameToMailTo}, <br/>
+<br/>
+{introtext}<br/>
+<br/>
+<b>Persoonsgegevens Inzet</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Voornaam: &nbsp;</td><td style="border: none;"> {firstName}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Achternaam: &nbsp;</td><td style="border: none;"> {lastName}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email: &nbsp;</td><td style="border: none;"> {email}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Geboortedatum:&nbsp; </td><td style="border: none;"> {geboorteDatum}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Telefoonnummer:&nbsp; </td><td style="border: none;"> {phone}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Inzet is: &nbsp;</td><td style="border: none;"> {inzetType}</td></tr>
+</table>    
+<br/>
+<b>Functiegegevens</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Functie: &nbsp;</td><td style="border: none;"> {functie}</td></tr>
+    <tr style="border: none;"><td style="border: none;">VOG: &nbsp;</td><td style="border: none;"> {vog}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Plaats van werkzaamheden:&nbsp; </td><td style="border: none;"> {plaatsWerkzaamheden}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Startdatum:&nbsp; </td><td style="border: none;"> {startDatum}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Einddatum:&nbsp; </td><td style="border: none;"> {eindDatum}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Uren per week:&nbsp; </td><td style="border: none;"> {urenPerWeek}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Uurtarief: &nbsp;</td><td style="border: none;">&#8364 {uurTarief}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Reiskostenvergoeding: &nbsp;</td><td style="border: none;"> {reiskostenVergoeding}</td></tr>
+    {startKilometerVergoeding}
+    <tr style="border: none;"><td style="border: none;">Kilometervergoeding: &nbsp;</td><td style="border: none;">&#8364 {kilometerVergoeding}</td></tr>
+    {eindeKilometerVergoeding}
+    <tr style="border: none;"><td style="border: none;">Eventuele afspraken m.b.t. meerkosten:&nbsp; </td><td style="border: none;"> {afspraken}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Eventuele bijzonderheden t.a.v. de inzet: &nbsp;</td><td style="border: none;"> {bijzonderheden}</td></tr>
+</table>    
+<br/>
+<b>Administratie</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Kostenplaats: &nbsp;</td><td style="border: none;"> {kostenplaats}</td></tr>
+    {startGrootboekRekeningEnKostendrager}
+    <tr style="border: none;"><td style="border: none;">Grootboekrekening: &nbsp;</td><td style="border: none;"> {grootboekRekening}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Kostendrager: &nbsp;</td><td style="border: none;"> {kostendrager}</td></tr>
+    {eindeGrootboekRekeningEnKostendrager}
+</table>
+<br/>
+{startBureau}
+<b>Bureaugegevens</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Naam bureau:&nbsp; </td><td style="border: none;"> {bureauNaam}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Voornaam contact:&nbsp; </td><td style="border: none;"> {voornaamContact}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Achternaam contact:&nbsp; </td><td style="border: none;"> {achternaamContact}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email contact:&nbsp; </td><td style="border: none;"> {emailContact}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Telefoon contact:&nbsp; </td><td style="border: none;"> {telefoonContact}</td></tr>
+</table>    
+{eindBureau}
+<br/>
+<b>Contactpersoon Opdrachtgever</b>
+<table style="border-collapse: collapse; border: none;">
+    <tr style="border: none;"><td style="border: none;">Opdrachtgever:&nbsp; </td><td style="border: none;">{naamOpdrachtgever}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Contactpersoon:&nbsp; </td><td style="border: none;"> {contactpersoon}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Emailadres:&nbsp; </td><td style="border: none;"> {emailContactPersoon}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Telefoonnummer:&nbsp; </td><td style="border: none;"> {telContactPersoon}</td></tr>
+    {startGoedkeurdervelden}
+    <tr style="border: none;"><td style="border: none;">Naam goedkeurder 1::&nbsp; </td><td style="border: none;"> {goedkeurderNaam1}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email goedkeurder 1:&nbsp; </td><td style="border: none;"> {goedkeurderEmail1}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Naam goedkeurder 2:&nbsp; </td><td style="border: none;"> {goedkeurderNaam2}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email goedkeurder 2:&nbsp; </td><td style="border: none;"> {goedkeurderEmail2}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Naam tekeningsbevoegde:&nbsp; </td><td style="border: none;"> {tekeningsBevoegdeNaam}</td></tr>
+    <tr style="border: none;"><td style="border: none;">Email tekeningsbevoegde:&nbsp; </td><td style="border: none;"> {tekeningsBevoegdeEmail}</td></tr>
+    {eindeGoedkeurdervelden}
+</table> 
+<br/>
+Met vriendelijke groet,<br/>
+<br/>
+Hero<br/>
+<br/>
+Contractbeheer<br/>
+<br/>
+085 - 222 1919

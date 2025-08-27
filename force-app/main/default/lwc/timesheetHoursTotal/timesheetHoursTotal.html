@@ -1,0 +1,47 @@
+<template>
+	<template lwc:if={groupedHours}>
+		<h3 class="slds-text-heading_medium slds-m-bottom_small">{labels.hours}</h3>
+
+		<template for:each={groupedHours} for:item="ratePercentage">
+			<div key={ratePercentage.name} class="slds-m-bottom_xx-small">
+				<div class="slds-grid">
+					<div class="slds-col slds-size_4-of-6">
+						<p><strong>{ratePercentage.name}</strong></p>
+					</div>
+
+					<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+						<p title={labels.totalHours}><strong><lightning-formatted-number maximum-fraction-digits="2" value={ratePercentage.totalHours}></lightning-formatted-number></strong></p>
+					</div>
+				</div>
+
+				<template lwc:if={ratePercentage.specifications.length}>
+					<div class="specification-container">
+						<template for:each={ratePercentage.specifications} for:item="spec">
+							<div key={spec.name} class="slds-grid specification-row">
+								<div class="slds-col slds-size_4-of-6">
+									<p>{spec.name}:</p>
+								</div>
+
+								<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+									<p><lightning-formatted-number maximum-fraction-digits="2" value={spec.hours}></lightning-formatted-number></p>
+								</div>
+							</div>
+						</template>
+					</div>
+				</template>
+			</div>
+		</template>
+		
+		<div class="slds-grid slds-border_top">
+			<div class="slds-col slds-size_4-of-6">
+				<p><strong>{labels.total}:</strong></p>
+			</div>
+
+			<div class="slds-col slds-size_2-of-6" style="text-align: right;">
+				<p><strong><lightning-formatted-number maximum-fraction-digits="2" value={totalHours}></lightning-formatted-number></strong></p>
+			</div>
+		</div>
+
+		<div class="slds-m-bottom_medium"></div>
+	</template>
+</template>

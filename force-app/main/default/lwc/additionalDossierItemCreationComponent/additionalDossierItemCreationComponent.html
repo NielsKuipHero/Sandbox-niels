@@ -1,0 +1,22 @@
+<template>
+    <lightning-modal-header label="Create Dossier Item"></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+            <span class="slds-assistive-text">warning</span>
+            <span class="slds-icon_container slds-icon-utility-warning slds-m-right_x-small">
+                <lightning-icon icon-name="utility:warning" size="small" variant="inverse"></lightning-icon>
+            </span>
+            <h2>Het aanmaken van een dossier item op deze manier is bedoeld voor uitzonderingen die alleen voor deze 
+                specifieke plaatsing gelden. Als je een wijziging hebt doorgevoerd op de plaatsing (bijvoorbeeld een nieuwe leverancier)
+                genereer dan de dossier items opnieuw.
+            </h2>
+        </div>
+        <div class="slds-p-top_medium">
+            <lightning-combobox label="Definition" options={dossierItemDefinitions} value={selectedDefinitionId} onchange={handleDefinitionChange}></lightning-combobox>
+        </div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+        <lightning-button variant="brand" label="Create" onclick={handleCreateDossierItem} class="slds-m-left_x-small"></lightning-button>
+    </lightning-modal-footer>
+</template>

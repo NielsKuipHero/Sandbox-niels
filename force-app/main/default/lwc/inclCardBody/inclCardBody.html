@@ -1,0 +1,12 @@
+<template>
+	<div class="slds-card__body slds-card__body_inner">
+		<template lwc:if={loading}>
+			<div style="height:6rem;position:relative">
+				<lightning-spinner variant="brand" size="large"></lightning-spinner>
+			</div>
+		</template>
+		<template lwc:else>
+			<slot></slot>
+		</template>
+	</div>
+</template>

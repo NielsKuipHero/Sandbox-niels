@@ -1,0 +1,113 @@
+<template>
+	<lightning-spinner lwc:if={loading} variant="brand" size="large"></lightning-spinner>
+	<!-- <div lwc:else class="tile">
+		<div class="slds-grid slds-gutters">
+			<template for:each={filters} for:item="filter">
+				<div key={filter.name} class="slds-col slds-size_1-of-3">
+					<lightning-combobox
+						name={filter.name}
+						label={filter.label}
+						value={filter.value}
+						placeholder={filter.placeholder}
+						options={filter.options}
+						onchange={filter.handler}
+						disabled={filter.disabled}
+					></lightning-combobox>
+				</div>
+			</template>
+		</div>
+	</div> -->
+
+	<div class="flexbox-wrapper spacing-fix">
+		<div>
+			<lightning-input
+				type="toggle"
+				label={uploadModeToggleLabel}
+				checked={uploadModeToggleState}
+				onchange={handleUploadModeToggle}
+				message-toggle-active=""
+				message-toggle-inactive=""
+				class="form-margin-fix"
+			></lightning-input>
+		</div>
+	</div>
+
+	<template lwc:if={hasVendorItems}>
+		<template for:each={items.itemsForVendor} for:item="i" for:index="index">
+			<c-dossier-item-tile 
+				key={i.Id}
+				item={i}
+				onitemtoggle={handleItemToggle}
+				onsubmit={handleSubmit}
+				onrecall={handleRecall}
+				onfileadded={handleFileAdded}
+				onfiledeleted={handleFileDeleted}
+				onfilesetfordeletion={handleFileSetForDeletion}
+				index={index}
+			></c-dossier-item-tile>
+		</template>
+	</template>
+
+	<!-- Generic template for wrapper items (placements and professionals) -->
+	<template for:each={wrapperCollections} for:item="collection">
+		<template for:each={collection.wrappers} for:item="wrapper">
+			<div key={wrapper.itemId} class={wrapper.tileClass} data-wrapper-id={wrapper.itemId} data-wrapper-type={collection.type} data-professional-ids={wrapper.professionalIds} data-placement-ids={wrapper.placementIds} data-statusses={wrapper.statusses}>
+				<div class="tile-header">
+					<div class="tile-header-info">
+						<h4 class="header-info-container" 
+							onclick={handleSectionToggle} 
+							data-collapse-id={wrapper.itemId} 
+							data-tile-type={collection.type} 
+							data-expanded={wrapper.expanded}>
+							<div class="title-container">
+								<template lwc:if={wrapper.expanded}>
+									<lightning-icon icon-name="utility:chevronup" size="small" class="chevron-button"></lightning-icon>
+								</template>
+								<template lwc:else>
+									<lightning-icon icon-name="utility:chevrondown" size="small" class="chevron-button"></lightning-icon>
+								</template>
+								
+								<div class="tile-title slds-truncate" title={wrapper.itemName}>{wrapper.itemName}</div>
+								<template if:true={wrapper.relatedName}>
+									<div class="tile-subtitle slds-truncate" title={wrapper.relatedName}>{wrapper.relatedName}</div>
+								</template>
+
+								
+								<div lwc:if={wrapper.openItemsBadgeVisible} class="slds-badge" title={wrapper.openItems}>
+									{wrapper.openItems}
+								</div>
+								
+								<div lwc:if={wrapper.submittedItemsBadgeVisible} class="slds-badge badge-submitted" title={wrapper.submittedItems}>
+									{wrapper.submittedItems}
+								</div>
+								
+								<div lwc:if={wrapper.approvedItemsBadgeVisible} class="slds-badge badge-approved" title={wrapper.approvedItems}>
+									{wrapper.approvedItems}
+								</div>
+							</div>
+						</h4>
+					</div>
+					
+					<div class={wrapper.tileBodyClass}>
+						<template for:each={wrapper.items} for:item="item">
+							<div key={item.Id} class="subtile" data-professional-id={item.professionalId} data-placement-id={item.placementId} data-status={item.status}>
+								<c-dossier-item-tile
+									item={item}
+									onitemtoggle={handleItemToggle}
+									onsubmit={handleSubmit}
+									onrecall={handleRecall}
+									onfileadded={handleFileAdded}
+									onfiledeleted={handleFileDeleted}
+									onfilesetfordeletion={handleFileSetForDeletion}
+									onfileprogress={handleFileProgress}
+									onfileerror={handleFileError}
+									oncancel={handleCancel}
+								></c-dossier-item-tile>
+							</div>
+						</template>
+					</div>
+				</div>
+			</div>
+		</template>
+	</template>
+</template>

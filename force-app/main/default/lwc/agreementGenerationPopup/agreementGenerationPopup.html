@@ -1,0 +1,408 @@
+<template>
+    <!-- Remove slds-size_medium and update button class -->
+    <div class="generate-button">
+        <lightning-button variant="brand" label={labels.generateAgreements} title={labels.generateAgreements}
+            onclick={openModal} icon-name="utility:add">
+        </lightning-button>
+    </div>
+
+    <!-- Modal Container -->
+    <template lwc:if={isModalOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class={modalContainerClass}>
+                <!-- Modal Header -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                            size="small">
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        {modalHeader}
+                    </h2>
+                </header>
+
+                <!-- Modal Content -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <template lwc:if={loading}>
+                        <lightning-spinner variant="brand" size="large"></lightning-spinner>
+                    </template>
+
+                    <div class="screen-container">
+                        <!-- Main Content -->
+                        <div>
+                            <template lwc:if={showExtensionView}>
+                                <div style="min-height: 400px;" class="screen-container">
+                                    <!-- Extension Screen -->
+                                    <template if:false={modalState.showGenerateScreen}>
+                                        <div class={existingScreenClass}>
+                                            <div class="slds-p-around_medium">
+                                                <!-- Extension Form Fields -->
+                                                <div class="slds-grid slds-gutters slds-p-bottom_medium">
+                                                    <div class="slds-col">
+                                                        <lightning-input type="date" label={labels.startDate}
+                                                            value={startDate} onchange={handleFormDataChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                    <div class="slds-col">
+                                                        <lightning-input type="date" label={labels.endDate}
+                                                            value={endDate} onchange={handleFormDataChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-gutters slds-p-bottom_medium">
+                                                    <div class="slds-col">
+                                                        <lightning-input type="number" formatter="currency" step="0.01"
+                                                            label={labels.hiredRate} value={rateValue}
+                                                            onchange={handleFormDataChange} class={purchaseRateClass}>
+                                                        </lightning-input>
+                                                    </div>
+                                                    <div class="slds-col">
+                                                        <lightning-input type="number" formatter="currency" step="0.01"
+                                                            label={labels.salesRate} value={salesRateValue}
+                                                            onchange={handleFormDataChange} class={salesRateClass}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </div>
+                                                <div class="slds-grid slds-gutters slds-p-bottom_medium">
+                                                    <div class="slds-col">
+                                                        <lightning-input type="text" label={labels.hoursPerWeek}
+                                                            value={hoursValue} onchange={handleFormDataChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                    <div class="slds-col">
+                                                        <lightning-input type="text"
+                                                            label={placementFields.functionProfessional}
+                                                            value={functionProfessionalValue}
+                                                            onchange={handleFormDataChange}>
+                                                        </lightning-input>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Existing Agreements Table -->
+                                                <template if:true={existingAgreements.length}>
+                                                    <div class="table-container">
+                                                        <table
+                                                            class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                                                            <thead>
+                                                                <tr class="slds-line-height_reset">
+                                                                    <th scope="col" class="slds-text-align_center"
+                                                                        style="width: 50px;">
+                                                                        <lightning-input type="checkbox"
+                                                                            checked={selectAll}
+                                                                            onchange={handleSelectAll}>
+                                                                        </lightning-input>
+                                                                    </th>
+                                                                    <th scope="col">Contract type</th>
+                                                                    <th scope="col">{labels.startDate}</th>
+                                                                    <th scope="col">{labels.endDate}</th>
+                                                                    <th scope="col">{labels.agreementName}</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <template for:each={existingAgreements}
+                                                                    for:item="agreement">
+                                                                    <tr key={agreement.id}>
+                                                                        <td class="slds-text-align_center">
+                                                                            <lightning-input type="checkbox"
+                                                                                checked={agreement.selected}
+                                                                                onchange={handleAgreementSelect}
+                                                                                data-id={agreement.id}>
+                                                                            </lightning-input>
+                                                                        </td>
+                                                                        <td>{agreement.type}</td>
+                                                                        <td>
+                                                                            <lightning-formatted-date-time
+                                                                                value={agreement.startDate}
+                                                                                year="numeric" month="2-digit"
+                                                                                day="2-digit" day-first>
+                                                                            </lightning-formatted-date-time>
+                                                                        </td>
+                                                                        <td>
+                                                                            <lightning-formatted-date-time
+                                                                                value={agreement.endDate} year="numeric"
+                                                                                month="2-digit" day="2-digit" day-first>
+                                                                            </lightning-formatted-date-time>
+                                                                        </td>
+                                                                        <td>{agreement.name}</td>
+                                                                    </tr>
+                                                                </template>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </template>
+                                                <template if:false={existingAgreements.length}>
+                                                    <div class="slds-text-align_center">
+                                                        {labels.noExistingAgreements}
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <!-- Generate Screen for Extension -->
+                                    <template if:true={modalState.showGenerateScreen}>
+                                        <div class={generateScreenClass}>
+                                            <div class="slds-p-around_medium">
+                                                <div class="table-container">
+                                                    <table
+                                                        class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                                                        <thead>
+                                                            <tr class="slds-line-height_reset">
+                                                                <th scope="col">Contract type</th>
+                                                                <th scope="col" title="Actions"
+                                                                    class="slds-text-align_center"></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <template for:each={visibleRows} for:item="row">
+                                                                <tr key={row.id} class={row.fadeOut}>
+                                                                    <td class="slds-align-top">
+                                                                        <div class="slds-is-relative">
+                                                                            <span
+                                                                                class="slds-text-link_reset">{row.label}</span>
+                                                                            <div class="slds-hide" data-id={row.id}>
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td class="slds-align-top slds-text-align_center">
+                                                                        <lightning-button-icon
+                                                                            icon-name="utility:delete"
+                                                                            alternative-text="Remove" title="Remove"
+                                                                            onclick={handleRowRemoval}
+                                                                            data-name={row.name} variant="bare">
+                                                                        </lightning-button-icon>
+                                                                    </td>
+                                                                </tr>
+                                                            </template>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="slds-p-top_small">
+                                                    <lightning-combobox name="contractType" label="Add Contract Type"
+                                                        variant="label-hidden" placeholder={labels.selectAgreementType}
+                                                        options={availableOptions} onchange={handleDropdownChange}
+                                                        disabled={isDropdownDisabled}>
+                                                    </lightning-combobox>
+                                                </div>
+
+                                                <!-- 4 Party Fields Section -->
+                                                <template if:true={show4PartyFields}>
+                                                    <div class="slds-box slds-m-top_medium slds-theme_shade">
+                                                        <div class="slds-is-relative">
+                                                            <template if:true={isLoading}>
+                                                                <div class="slds-p-around_medium slds-is-relative"
+                                                                    style="min-height: 100px;">
+                                                                    <lightning-spinner alternative-text="Loading"
+                                                                        size="small" variant="brand">
+                                                                    </lightning-spinner>
+                                                                </div>
+                                                            </template>
+                                                            <div class={contentClass}>
+                                                                <lightning-record-edit-form 
+                                                                    object-api-name="Agreement__c">
+                                                                    <div class="slds-grid slds-gutters">
+                                                                        <div class="slds-col">
+                                                                            <lightning-input-field
+                                                                                field-name="Third_party_signatory__c"
+                                                                                data-field-name="thirdPartySignatoryId"
+                                                                                onchange={handleFieldChange}
+                                                                                required>
+                                                                            </lightning-input-field>
+                                                                        </div>
+                                                                        <div class="slds-col">
+                                                                            <lightning-input-field
+                                                                                field-name="Third_party_agreement_approver__c"
+                                                                                data-field-name="thirdPartyApproverId"
+                                                                                onchange={handleFieldChange}
+                                                                                required>
+                                                                            </lightning-input-field>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="slds-grid slds-gutters slds-p-top_small">
+                                                                        <div class="slds-col">
+                                                                            <lightning-input-field
+                                                                                field-name="Third_party__c"  
+                                                                                data-field-name="thirdPartyId"
+                                                                                onchange={handleFieldChange}
+                                                                                required>
+                                                                            </lightning-input-field>
+                                                                        </div>
+                                                                    </div>
+                                                                </lightning-record-edit-form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <!-- Generate Screen for Non-Extension -->
+                            <template lwc:else>
+                                <div style="min-height: 400px;" class="screen-container">
+                                    <div class="slds-p-around_medium">
+                                        <!-- Remove the form fields and only keep the contract type table -->
+                                        <div class="table-container">
+                                            <table
+                                                class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset">
+                                                        <th scope="col">Contract type</th>
+                                                        <th scope="col" title="Actions" class="slds-text-align_center">
+                                                        </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={visibleRows} for:item="row">
+                                                        <tr key={row.id} class={row.fadeOut}>
+                                                            <td class="slds-align-top">
+                                                                <div class="slds-is-relative">
+                                                                    <span
+                                                                        class="slds-text-link_reset">{row.label}</span>
+                                                                    <div class="slds-hide" data-id={row.id}></div>
+                                                                </div>
+                                                            </td>
+                                                            <td class="slds-align-top slds-text-align_center">
+                                                                <lightning-button-icon icon-name="utility:delete"
+                                                                    alternative-text="Remove" title="Remove"
+                                                                    onclick={handleRowRemoval} data-name={row.name}
+                                                                    variant="bare">
+                                                                </lightning-button-icon>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="slds-p-top_small">
+                                            <lightning-combobox name="contractType" label="Add Contract Type"
+                                                variant="label-hidden" placeholder={labels.selectAgreementType}
+                                                options={availableOptions} onchange={handleDropdownChange}
+                                                disabled={isDropdownDisabled}>
+                                            </lightning-combobox>
+                                        </div>
+
+                                        <!-- Keep the 4 Party Fields section -->
+                                        <template if:true={show4PartyFields}>
+                                            <div class="slds-box slds-m-top_medium slds-theme_shade">
+                                                <div class="slds-is-relative">
+                                                    <template if:true={isLoading}>
+                                                        <div class="slds-p-around_medium slds-is-relative"
+                                                            style="min-height: 100px;">
+                                                            <lightning-spinner alternative-text="Loading" size="small"
+                                                                variant="brand">
+                                                            </lightning-spinner>
+                                                        </div>
+                                                    </template>
+                                                    <div class={contentClass}>
+                                                        <lightning-record-edit-form object-api-name="Agreement__c">
+                                                            <div class="slds-grid slds-gutters">
+                                                                <div class="slds-col">
+                                                                    <lightning-input-field
+                                                                        field-name="Third_party_signatory__c"
+                                                                        data-field-name="thirdPartySignatoryId"
+                                                                        onchange={handleFieldChange}
+                                                                        required>
+                                                                    </lightning-input-field>
+                                                                </div>
+                                                                <div class="slds-col">
+                                                                    <lightning-input-field
+                                                                        field-name="Third_party_agreement_approver__c"
+                                                                        data-field-name="thirdPartyApproverId"
+                                                                        onchange={handleFieldChange}
+                                                                        required>
+                                                                    </lightning-input-field>
+                                                                </div>
+                                                            </div>
+                                                            <div class="slds-grid slds-gutters slds-p-top_small">
+                                                                <div class="slds-col">
+                                                                    <lightning-input-field 
+                                                                        field-name="Third_party__c"
+                                                                        data-field-name="thirdPartyId"
+                                                                        onchange={handleFieldChange}
+                                                                        required>
+                                                                    </lightning-input-field>
+                                                                </div>
+                                                            </div>
+                                                        </lightning-record-edit-form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <footer class="slds-modal__footer">
+                    <div class="slds-grid slds-grid_align-spread">
+                        <div>
+                            <template lwc:if={showExtensionView}>
+                                <template if:false={modalState.showGenerateScreen}>
+                                    <lightning-button variant="neutral" label={labels.generateAgreements}
+                                        title={labels.generateAgreements} onclick={showGenerateContractsScreen}>
+                                    </lightning-button>
+                                </template>
+                                <template if:true={modalState.showGenerateScreen}>
+                                    <lightning-button variant="neutral" label={labels.back}
+                                        title="Return to existing agreements" onclick={showExistingAgreementsScreen}
+                                        icon-name="utility:chevronleft" icon-position="left">
+                                    </lightning-button>
+                                </template>
+                            </template>
+                            <!-- Add the Extend button when NOT in extension view mode but has existing agreements and is active -->
+                            <template lwc:else>
+                                <template if:true={hasExistingAgreements}>
+                                    <template if:true={isPlacementActive}>
+                                        <lightning-button variant="neutral" label="Extend"
+                                            title="Extend existing agreements" onclick={showExistingAgreementsScreen}>
+                                        </lightning-button>
+                                    </template>
+                                </template>
+                            </template>
+                        </div>
+                        <div>
+                            <template lwc:if={showExtensionView}>
+                                <template if:false={modalState.showGenerateScreen}>
+                                    <button class="slds-button slds-button_brand" onclick={handleGenerateExtensions}
+                                        disabled={isExistingGenerateDisabled}
+                                        title={labels.generateExtensions}>
+                                        {labels.generateExtensions}
+                                    </button>
+                                </template>
+                                <template if:true={modalState.showGenerateScreen}>
+                                    <button class="slds-button slds-button_brand" onclick={handleGenerateNewAgreements}
+                                        disabled={isNewGenerateDisabled} title={labels.generateAgreements}>
+                                        {labels.generateAgreements}
+                                    </button>
+                                </template>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-is-relative">
+                                    <button class="slds-button slds-button_brand" onclick={handleGenerateNewAgreements}
+                                        disabled={isNewGenerateDisabled} title={labels.generateAgreements}>
+                                        {labels.generateAgreements}
+                                    </button>
+                                    <template if:true={modalState.loading}>
+                                        <lightning-spinner alternative-text="Loading" size="small" variant="brand">
+                                        </lightning-spinner>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

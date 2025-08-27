@@ -1,0 +1,16 @@
+<template>
+    <lightning-card>
+        <h3 slot="title">
+            <lightning-icon icon-name="utility:info" size="small" class="slds-p-horizontal_small"></lightning-icon>
+            {labels.instructions}
+        </h3>
+        <div class="slds-p-horizontal_small">
+            <c-view-form
+                record-id={recordId}
+                layout-name="Dossier_item_instructions"
+                object-api-name="Dossier_item__c"
+                read-only=true
+            ></c-view-form>
+        </div>
+    </lightning-card>
+</template>

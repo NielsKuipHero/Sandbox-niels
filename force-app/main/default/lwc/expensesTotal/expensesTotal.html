@@ -1,0 +1,32 @@
+<template>
+    <template lwc:if={expenses}>
+            <!-- <div class="slds-p-top_x-small"> -->
+        <div class="slds-text-heading_small">{labels.title}</div>
+        <div class="slds-p-top_x-small">
+            <template for:each={expenses} for:item="expense">
+                <!-- <h3>{expense.expenseType}</h3> -->
+                <div class="slds-form_horizontal slds-form slds-grid slds-wrap" key={expense.expenseType}>
+                    <div class="slds-size_4-of-6">
+                        <p><i>{expense.expenseType}:</i></p>
+                    </div>
+                    
+                    <div class="slds-size_2-of-6" style="text-align: right;">
+                        <lightning-formatted-number format-style="currency" currency-code="EUR" currency-display-as="symbol" value={expense.totalExpenses}></lightning-formatted-number>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <div class="slds-m-top_x-small slds-border_top"></div>
+        
+        <div class="slds-p-top_x-small slds-form_horizontal slds-form slds-grid slds-wrap">
+            <div class="slds-size_4-of-6">
+                <strong>{labels.total}:</strong>
+            </div>
+
+            <div class="slds-size_2-of-6" style="text-align: right;">
+                 <strong><lightning-formatted-number format-style="currency" currency-code="EUR" currency-display-as="symbol" value={totalExpenses}></lightning-formatted-number></strong>
+            </div>
+        </div>
+    </template>
+</template>
